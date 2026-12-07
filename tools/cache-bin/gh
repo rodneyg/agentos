@@ -1,0 +1,10 @@
+#!/bin/bash
+# Caching gh shim (tools/lookup_cache.py). Runners put tools/cache-bin first on PATH. Reads hit the 5 min / 1 h cache,
+# everything else is exec'd to the real gh untouched. AQ_CACHE_BYPASS=1 or `gh --no-cache ...` skips the cache.
+# Any failure of the cache layer falls back to the real gh.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -f "$HERE/../lookup_cache.py" ]; then
+  exec /usr/bin/python3 "$HERE/../lookup_cache.py" gh -- "$@"
+fi
+for g in /opt/homebrew/bin/gh /usr/local/bin/gh; do [ -x "$g" ] && exec "$g" "$@"; done
+echo "gh not found" >&2; exit 127

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.stall-detector</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>__HOME__/agent-queue/tools/stall_detector.py</string>
+		<string>--queue</string>
+		<string>__HOME__/agent-queue</string>
+			</array>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/agent-queue/stall-detector.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/agent-queue/stall-detector.stdout.log</string>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/agent-queue</string>
+</dict>
+</plist>
+

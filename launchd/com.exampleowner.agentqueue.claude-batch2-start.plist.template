@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.exampleowner.agentqueue.claude-batch2-start</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/agent-queue/tools/claude_batch2_start.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/agent-queue</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>17</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/agent-queue/dispatch/claude-batch2-start.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/agent-queue/dispatch/claude-batch2-start.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    <key>TZ</key>
+    <string>America/Detroit</string>
+    <key>AGENT_QUEUE</key>
+    <string>__HOME__/agent-queue</string>
+    <key>BROWSER</key>
+    <string>/usr/bin/true</string>
+  </dict>
+</dict>
+</plist>

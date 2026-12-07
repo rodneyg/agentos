@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Keep agent queue artifacts out of product commits."""
+
+import subprocess
+import sys
+
+
+QUEUE_FILES = {
+    b"ATTEMPTS.md",
+    b"RESULT.md",
+    b"CHECKPOINT.md",
+    b"VERIFIED.md",
+    b"fix.tsv",
+    b"codex.log",
+    # t1102u: these reached SafeDose main through cloud PRs (#533, #597, #598) and caused conflicts.
+    b"error.log",
+    b".metadata_never_index",
+    b"pr.tsv",
+    b"merge.tsv",
+    b"QUESTION.md",
+    b"attempts.json",
+    b"APPLY.log",
+    b"CLONE.log",
+    b"CHECKS.log",
+}
+
+
+def main():
+    # Compare staged paths with HEAD, or the empty tree for an initial commit.
+    # Disable rename detection so a rename into a queue filename counts as an addition.
+    diff = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=A", "--no-renames", "-z", "--"],
+        stdout=subprocess.PIPE,
+    )
+    if diff.returncode:
+        print("Git guard could not inspect the staged files.", file=sys.stderr)
+        return 1
+
+    blocked = []
+    for path in diff.stdout.split(b"\0"):
+        name = path.rsplit(b"/", 1)[-1]
+        if name in QUEUE_FILES or (name.startswith(b"pending-") and name.endswith(b".tsv")):
+            blocked.append(path)
+
+    if blocked:
+        print("Commit blocked. Unstage these agent queue files:", file=sys.stderr)
+        for path in blocked:
+            print(f"  {path.decode(errors='surrogateescape')!r}", file=sys.stderr)
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

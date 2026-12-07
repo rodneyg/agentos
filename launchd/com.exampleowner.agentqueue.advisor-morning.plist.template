@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.advisor-morning</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:__HOME__/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+		<key>AGENT_QUEUE</key>
+		<string>__HOME__/agent-queue</string>
+	</dict>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>__HOME__/agent-queue/tools/advisor_loop.py</string>
+		<string>--queue</string>
+		<string>__HOME__/agent-queue</string>
+		<string>run</string>
+		<string>--slot</string>
+		<string>morning</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>6</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>Nice</key>
+	<integer>10</integer>
+	<key>StandardOutPath</key>
+	<string>__HOME__/agent-queue/state/advisor/launchd-morning.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/agent-queue/state/advisor/launchd-morning.err.log</string>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/agent-queue</string>
+</dict>
+</plist>

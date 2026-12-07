@@ -1,0 +1,1685 @@
+{
+  "base": "https://olukai.com",
+  "scannedAt": "2026-11-22T22:36:34.085Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "results": [
+    {
+      "kind": "home",
+      "url": "https://olukai.com",
+      "status": 200,
+      "final": "https://olukai.com/",
+      "version": "4.14.1",
+      "title": "OluKai Hawaiian-Inspired, Premium Footwear - Official Site",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 12
+        },
+        {
+          "id": "video-caption",
+          "nodes": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "div[data-sku=\"10252-3363-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10252-3363-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.83 Stars - 3530\" aria-label=\"4.83 Stars - 3530\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10520-1313-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10520-1313-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.66 Stars - 507\" aria-label=\"4.66 Stars - 507\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10585-6C6C-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10585-6C6C-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.64 Stars - 285\" aria-label=\"4.64 Stars - 285\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "#swiper-wrapper-44c3411074f56aa08 > div[aria-label=\"4 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8147756843107\"] > .product-item__meta > .review-snippet > div[data-sku=\"10614-40FX-7\"][title=\"4.74 Stars - 42\"][aria-label=\"4.74 Stars - 42\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10614-40FX-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.74 Stars - 42\" aria-label=\"4.74 Stars - 42\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10465-3333-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10465-3333-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.75 Stars - 1366\" aria-label=\"4.75 Stars - 1366\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10252-6363-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10252-6363-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.83 Stars - 3530\" aria-label=\"4.83 Stars - 3530\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10585-4040-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10585-4040-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.64 Stars - 285\" aria-label=\"4.64 Stars - 285\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"8 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8080008478819\"] > .product-item__meta > .review-snippet > div[data-sku=\"10500-4833-7\"][title=\"4.25 Stars - 137\"][aria-label=\"4.25 Stars - 137\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10500-4833-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.25 Stars - 137\" aria-label=\"4.25 Stars - 137\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10110-4827-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10110-4827-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.81 Stars - 6687\" aria-label=\"4.81 Stars - 6687\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"10 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8116047183971\"] > .product-item__meta > .review-snippet > div[data-sku=\"10605-FX48-7\"][title=\"4.56 Stars - 43\"][aria-label=\"4.56 Stars - 43\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10605-FX48-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.56 Stars - 43\" aria-label=\"4.56 Stars - 43\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"11 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"4688360177763\"] > .product-item__meta > .review-snippet > div[data-sku=\"10613-VPFM-7\"][title=\"4.64 Stars - 631\"][aria-label=\"4.64 Stars - 631\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10613-VPFM-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.64 Stars - 631\" aria-label=\"4.64 Stars - 631\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10486-FXFX-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10486-FXFX-7\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.67 Stars - 1007\" aria-label=\"4.67 Stars - 1007\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20457-3419-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20457-3419-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.77 Stars - 1031\" aria-label=\"4.77 Stars - 1031\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20547-LRLR-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20547-LRLR-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.68 Stars - 351\" aria-label=\"4.68 Stars - 351\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20464-34V2-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20464-34V2-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.56 Stars - 939\" aria-label=\"4.56 Stars - 939\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20269-3434-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20269-3434-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.77 Stars - 1582\" aria-label=\"4.77 Stars - 1582\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20495-KNKN-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20495-KNKN-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.32 Stars - 315\" aria-label=\"4.32 Stars - 315\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"6 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8080272064611\"] > .product-item__meta > .review-snippet > div[data-sku=\"20579-3434-5\"][title=\"4.24 Stars - 21\"][aria-label=\"4.24 Stars - 21\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20579-3434-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.24 Stars - 21\" aria-label=\"4.24 Stars - 21\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"7 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8116108001379\"] > .product-item__meta > .review-snippet > div[data-sku=\"20581-34ZV-5\"][title=\"4.11 Stars - 36\"][aria-label=\"4.11 Stars - 36\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20581-34ZV-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.11 Stars - 36\" aria-label=\"4.11 Stars - 36\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".product-item__meta > .review-snippet > div[data-sku=\"20129-8787-5\"][title=\"4.65 Stars - 2211\"][aria-label=\"4.65 Stars - 2211\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20129-8787-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.65 Stars - 2211\" aria-label=\"4.65 Stars - 2211\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"9 / 12\"][carousel-visible=\"false\"][slide-visible=\"false\"] > product-item > .product-item.group\\/image[data-product-id=\"8080285794403\"] > .product-item__meta > .review-snippet > div[data-sku=\"20579-WLWL-5\"][title=\"4.24 Stars - 21\"][aria-label=\"4.24 Stars - 21\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20579-WLWL-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.24 Stars - 21\" aria-label=\"4.24 Stars - 21\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20269-WCWC-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20269-WCWC-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.77 Stars - 1582\" aria-label=\"4.77 Stars - 1582\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20547-TGTG-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20547-TGTG-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.68 Stars - 351\" aria-label=\"4.68 Stars - 351\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"20489-3434-5\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"20489-3434-5\" rating-snippet-batch=\"3\" style=\"color: var(--reviews...\" title=\"4.27 Stars - 183\" aria-label=\"4.27 Stars - 183\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".footer__credit--copyright > span"
+              ],
+              "html": "<span>© 2026 OluKai. All Rights Reserved.</span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(1) > a[href$=\"terms-and-conditions\"]"
+              ],
+              "html": "<a href=\"/pages/terms-and-conditions\"> Terms and Conditions </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(2) > a[href$=\"privacy-policy\"]"
+              ],
+              "html": "<a href=\"/pages/privacy-policy\"> Privacy Policy </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(3) > a[href$=\"accessibility-statement\"]"
+              ],
+              "html": "<a href=\"/pages/accessibility-statement\"> Accessibility </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "a[href$=\"#reopenBanner\"]"
+              ],
+              "html": "<a href=\"#reopenBanner\"> Your Privacy Choices </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".announcement[aria-label=\"1 / 3\"][data-swiper-slide-index=\"0\"] > a"
+              ],
+              "html": "<a href=\"/collections/wailea-holiday-giveaway\" aria-label=\"Announcement wailea holiday giveaway\"> <span class=\"inline-flex items-center gap-4 \"> Win the Gift of Hawai‘i Getaway | Shop To Enter </span> </a>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens shoes\"]"
+              ],
+              "html": "<a href=\"/collections/mens-shoes\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens shoes\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:aspect-\\[3\\/4\\].aspect-\\[3\\/4\\].w-auto:nth-child(2)"
+              ],
+              "html": "<a href=\"/collections/mens-slippers-and-house-shoes\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens slippers and house shoes\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens sandals flip flops\"]"
+              ],
+              "html": "<a href=\"/collections/mens-sandals-flip-flops\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens sandals flip flops\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens boots\"]"
+              ],
+              "html": "<a href=\"/collections/mens-boots\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens boots\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".py-md.aspect-\\[3\\/4\\][aria-label=\"Go to wailea holiday giveaway\"]"
+              ],
+              "html": "<a href=\"/collections/wailea-...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to wailea holiday...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:gap-sm.gap-xs.grid-cols-1:nth-child(1)"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to what is your s...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to how to clean olukai\"]"
+              ],
+              "html": "<a href=\"/pages/how-to-clean-...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to how to clean o...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:gap-sm.gap-xs.grid-cols-1:nth-child(3)"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to what do i do i...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:gap-sm.gap-xs.grid-cols-1:nth-child(4)"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to what is your r...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to commitment\"]"
+              ],
+              "html": "<a href=\"https://olukai.com/p...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to commitment\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to contact us\"]"
+              ],
+              "html": "<a href=\"https://olukai.com/p...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to contact us\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[data-product-link-position=\"42\"]"
+              ],
+              "html": "<a href=\"/products/mio-li-men...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to mio li mens at...\" data-product-link-po...=\"42\" data-impression-id=\"d8828d3d-c94f-4dfc-a...\" data-product-click-t...=\"true\" data-product-impress...=\"true\" data-above-fold=\"false\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[data-product-link-position=\"43\"]"
+              ],
+              "html": "<a href=\"/products/paniolo-wo...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to paniolo womens...\" data-product-link-po...=\"43\" data-impression-id=\"2663af7e-e64b-4cd4-8...\" data-product-click-t...=\"true\" data-product-impress...=\"true\" data-above-fold=\"false\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".py-xs[href$=\"download-olukai-app\"][aria-label=\"Go to download olukai app\"]"
+              ],
+              "html": "<a href=\"/pages/download-oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to download oluka...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "collection",
+      "url": "https://olukai.com/collections/wailea-holiday-giveaway",
+      "status": 200,
+      "final": "https://olukai.com/collections/wailea-holiday-giveaway",
+      "version": "4.14.1",
+      "title": "Holiday 2026 Grand Wailea Maui Giveaway – OluKai",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        },
+        {
+          "id": "video-caption",
+          "nodes": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".relative[data-index=\"1\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678649970787\"] > .product-item__meta > .review-snippet > div[data-sku=\"10252-3363-7\"][title=\"4.83 Stars - 3530\"][aria-label=\"4.83 Stars - 3530\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10252-3363-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.83 Stars - 3530\" aria-label=\"4.83 Stars - 3530\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"2\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678677102691\"] > .product-item__meta > .review-snippet > div[data-sku=\"10110-4827-7\"][title=\"4.81 Stars - 6687\"][aria-label=\"4.81 Stars - 6687\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10110-4827-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.81 Stars - 6687\" aria-label=\"4.81 Stars - 6687\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"3\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678677692515\"] > .product-item__meta > .review-snippet > div[data-sku=\"20110-4040-5\"][title=\"4.82 Stars - 3323\"][aria-label=\"4.82 Stars - 3323\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20110-4040-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.82 Stars - 3323\" aria-label=\"4.82 Stars - 3323\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"4\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"6558079680611\"] > .product-item__meta > .review-snippet > div[data-sku=\"10440-PVVI-7\"][title=\"4.63 Stars - 2372\"][aria-label=\"4.63 Stars - 2372\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10440-PVVI-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.63 Stars - 2372\" aria-label=\"4.63 Stars - 2372\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"5\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678666223715\"] > .product-item__meta > .review-snippet > div[data-sku=\"20433-4R4R-5\"][title=\"4.68 Stars - 849\"][aria-label=\"4.68 Stars - 849\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20433-4R4R-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.68 Stars - 849\" aria-label=\"4.68 Stars - 849\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"6\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"6854753943651\"] > .product-item__meta > .review-snippet > div[data-sku=\"10520-1313-7\"][title=\"4.66 Stars - 507\"][aria-label=\"4.66 Stars - 507\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10520-1313-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.66 Stars - 507\" aria-label=\"4.66 Stars - 507\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"7\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678614188131\"] > .product-item__meta > .review-snippet > div[data-sku=\"10101-SK63-7\"][title=\"4.71 Stars - 818\"][aria-label=\"4.71 Stars - 818\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10101-SK63-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.71 Stars - 818\" aria-label=\"4.71 Stars - 818\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"8\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"4678649282659\"] > .product-item__meta > .review-snippet > div[data-sku=\"10584-DEDE-7\"][title=\"4.82 Stars - 951\"][aria-label=\"4.82 Stars - 951\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10584-DEDE-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.82 Stars - 951\" aria-label=\"4.82 Stars - 951\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"9\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7538575278179\"] > .product-item__meta > .review-snippet > div[data-sku=\"20532-3333-5\"][title=\"4.69 Stars - 282\"][aria-label=\"4.69 Stars - 282\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20532-3333-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.69 Stars - 282\" aria-label=\"4.69 Stars - 282\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"10\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7597603586147\"] > .product-item__meta > .review-snippet > div[data-sku=\"10455-OXOX-7\"][title=\"4.69 Stars - 2050\"][aria-label=\"4.69 Stars - 2050\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10455-OXOX-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.69 Stars - 2050\" aria-label=\"4.69 Stars - 2050\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"11\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7647990382691\"] > .product-item__meta > .review-snippet > div[data-sku=\"20542-34GS-5\"][title=\"4.61 Stars - 175\"][aria-label=\"4.61 Stars - 175\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20542-34GS-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.61 Stars - 175\" aria-label=\"4.61 Stars - 175\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"12\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7581752524899\"] > .product-item__meta > .review-snippet > div[data-sku=\"20457-6A6A-5\"][title=\"4.77 Stars - 1031\"][aria-label=\"4.77 Stars - 1031\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20457-6A6A-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.77 Stars - 1031\" aria-label=\"4.77 Stars - 1031\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"13\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7835418099811\"] > .product-item__meta > .review-snippet > div[data-sku=\"10252-4048-7\"][title=\"4.83 Stars - 3530\"][aria-label=\"4.83 Stars - 3530\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10252-4048-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.83 Stars - 3530\" aria-label=\"4.83 Stars - 3530\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"14\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7835818229859\"] > .product-item__meta > .review-snippet > div[data-sku=\"10564-6CLR-7\"][title=\"4.6 Stars - 100\"][aria-label=\"4.6 Stars - 100\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10564-6CLR-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.6 Stars - 100\" aria-label=\"4.6 Stars - 100\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".relative[data-index=\"15\"][x-ref=\"productItem\"] > product-item > .product-item.group[data-product-id=\"7835819212899\"] > .product-item__meta > .review-snippet > div[data-sku=\"20551-PD20-5\"][title=\"3.86 Stars - 36\"][aria-label=\"3.86 Stars - 36\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20551-PD20-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"3.86 Stars - 36\" aria-label=\"3.86 Stars - 36\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-index=\"16\"] > product-item > .product-item.group[data-product-id=\"7835818426467\"] > .product-item__meta > .review-snippet > div[data-sku=\"20548-LRLR-5\"][title=\"4.48 Stars - 23\"][aria-label=\"4.48 Stars - 23\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"20548-LRLR-5\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.48 Stars - 23\" aria-label=\"4.48 Stars - 23\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#frame-frame_9XgD9B > .type-body.my-0.text-left"
+              ],
+              "html": "<p class=\"type-body text-left \n  my-0\" style=\"color:#ffffff; --color:#ffffff; \n\">",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.01 (foreground color: #ffffff, background color: #8d9c41, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  "#shopify-section-template--28125459349603__flex_ipYnJg > .section--flex.section"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".px-xl.lg\\:px-6xl.lg\\:py-lg > h1"
+              ],
+              "html": "<h1 class=\"type-headline \n \" style=\"color:#ffffff; --color:#ffffff; \n\">About Olukai</h1>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.98 (foreground color: #ffffff, background color: #8d9d41, font size: 24.8pt (33px), font weight: normal). Expected contrast ratio of 3:1",
+              "samples": [
+                [
+                  ".aspect-\\[4\\/3\\].layout-middle.content-item"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".px-xl.lg\\:px-6xl.lg\\:py-lg > .type-body"
+              ],
+              "html": "<p class=\"type-body \n \" style=\"color:#ffffff; --color:#ffffff; \n\">",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.98 (foreground color: #ffffff, background color: #8d9d41, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".aspect-\\[4\\/3\\].layout-middle.content-item"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--copyright > span"
+              ],
+              "html": "<span>© 2026 OluKai. All Rights Reserved.</span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(1) > a[href$=\"terms-and-conditions\"]"
+              ],
+              "html": "<a href=\"/pages/terms-and-conditions\"> Terms and Conditions </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(2) > a[href$=\"privacy-policy\"]"
+              ],
+              "html": "<a href=\"/pages/privacy-policy\"> Privacy Policy </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(3) > a[href$=\"accessibility-statement\"]"
+              ],
+              "html": "<a href=\"/pages/accessibility-statement\"> Accessibility </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "a[href$=\"#reopenBanner\"]"
+              ],
+              "html": "<a href=\"#reopenBanner\"> Your Privacy Choices </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "div[aria-label=\"1 / 3\"] > a"
+              ],
+              "html": "<a href=\"/collections/wailea-holiday-giveaway\" aria-label=\"Announcement wailea holiday giveaway\"> <span class=\"inline-flex items-center gap-4 \"> Win the Gift of Hawai‘i Getaway | Shop To Enter </span> </a>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".py-md.aspect-\\[3\\/4\\][href$=\"#shopnow\"]"
+              ],
+              "html": "<a href=\"#shopnow\" name=\"Content Item\" class=\"content-item relative flex w-full lg:w-full aspect-[3/4] lg:aspect-auto lg:hidden flex lg:flex flex-col layout-center layout-bottom layout-space-packed py-md px-0 gap-0 lg:py-0 lg:px-0 lg:gap-0 \n \" style=\"\n\" aria-label=\"Go to shopnow\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens shoes\"]"
+              ],
+              "html": "<a href=\"/collections/mens-shoes\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens shoes\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens sandals flip flops\"]"
+              ],
+              "html": "<a href=\"/collections/mens-sandals-flip-flops\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens sandals flip flops\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:w-1\\/4.lg\\:aspect-\\[3\\/4\\].aspect-\\[3\\/4\\]:nth-child(3)"
+              ],
+              "html": "<a href=\"/collections/mens-slippers-and-house-shoes\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens slippers and house shoes\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to mens boots\"]"
+              ],
+              "html": "<a href=\"/collections/mens-boots\" name=\"Content Item\" class=\"content-item relative flex w-auto lg:w-1/4 aspect-[3/4] lg:aspect-[3/4] flex lg:flex flex-col layout-left layout-bottom layout-space-packed \n \" style=\"\n\" aria-label=\"Go to mens boots\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:gap-sm.gap-xs.grid-cols-1:nth-child(1)"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to what is your s...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to how to clean olukai\"]"
+              ],
+              "html": "<a href=\"/pages/how-to-clean-...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to how to clean o...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to warranty\"]"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to warranty\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".lg\\:gap-sm.gap-xs.grid-cols-1:nth-child(4)"
+              ],
+              "html": "<a href=\"https://support.oluk...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to what is your r...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to commitment\"]"
+              ],
+              "html": "<a href=\"https://olukai.com/p...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to commitment\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "a[aria-label=\"Go to contact us\"]"
+              ],
+              "html": "<a href=\"https://olukai.com/p...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to contact us\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "url": "https://olukai.com/products/pahi-mens-leather-boots-black-fox",
+      "status": 200,
+      "final": "https://olukai.com/products/pahi-mens-leather-boots-black-fox?variant=44624946462819",
+      "version": "4.14.1",
+      "title": "Pāhi - Black / Fox | OluKai",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        },
+        {
+          "id": "duplicate-id-aria",
+          "nodes": 2
+        },
+        {
+          "id": "video-caption",
+          "nodes": 1
+        }
+      ],
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".product-header__bottom > .review-snippet > div[data-sku=\"10614-40FX-7\"][rating-snippet-batch=\"0\"][title=\"4.74 Stars - 42\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10614-40FX-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.74 Stars - 42\" aria-label=\"4.74 Stars - 42\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".R-ContentList__item.u-positionRelative.u-textLeft--all:nth-child(1) > .item__meta > .c-meta__authorDetails.u-marginBottom--md > .u-displayBlock > .R-LabelTag.R-LabelTag--sm.R-LabelTag--shopVerified"
+              ],
+              "html": "<div class=\"R-LabelTag R-LabelTag--sm R-LabelTag--shopVerified R-LabelTag--shopVerified--light\" aria-label=\"Review verified by shop\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".R-ContentList__item.u-positionRelative.u-textLeft--all:nth-child(3) > .item__meta > .c-meta__authorDetails.u-marginBottom--md > .u-displayBlock > .R-LabelTag.R-LabelTag--sm.R-LabelTag--shopVerified"
+              ],
+              "html": "<div class=\"R-LabelTag R-LabelTag--sm R-LabelTag--shopVerified R-LabelTag--shopVerified--light\" aria-label=\"Review verified by shop\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                ".R-ContentList__item.u-positionRelative.u-textLeft--all:nth-child(4) > .item__meta > .c-meta__authorDetails.u-marginBottom--md > .u-displayBlock > .R-LabelTag.R-LabelTag--sm.R-LabelTag--shopVerified"
+              ],
+              "html": "<div class=\"R-LabelTag R-LabelTag--sm R-LabelTag--shopVerified R-LabelTag--shopVerified--light\" aria-label=\"Review verified by shop\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "product-item[aria-label=\"1 / 1\"] > .product-item.group\\/image[data-product-id=\"\"] > .product-item__meta > .review-snippet > div[data-sku=\"10614-40FX-7\"][rating-snippet-batch=\"0\"][title=\"4.74 Stars - 42\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10614-40FX-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.74 Stars - 42\" aria-label=\"4.74 Stars - 42\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10110-4827-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10110-4827-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.81 Stars - 6687\" aria-label=\"4.81 Stars - 6687\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10440-DW25-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10440-DW25-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.63 Stars - 2372\" aria-label=\"4.63 Stars - 2372\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10472-DE18-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10472-DE18-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.79 Stars - 1985\" aria-label=\"4.79 Stars - 1985\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10486-FXFX-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10486-FXFX-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.67 Stars - 1007\" aria-label=\"4.67 Stars - 1007\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10440-PVVI-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10440-PVVI-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.63 Stars - 2372\" aria-label=\"4.63 Stars - 2372\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10455-WBWB-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10455-WBWB-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.69 Stars - 2050\" aria-label=\"4.69 Stars - 2050\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10472-4EKZ-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10472-4EKZ-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.79 Stars - 1985\" aria-label=\"4.79 Stars - 1985\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10472-PVVN-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10472-PVVN-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.79 Stars - 1985\" aria-label=\"4.79 Stars - 1985\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10554-ELWS-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10554-ELWS-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.71 Stars - 423\" aria-label=\"4.71 Stars - 423\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10455-WBDE-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10455-WBDE-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.69 Stars - 2050\" aria-label=\"4.69 Stars - 2050\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10110-4042-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10110-4042-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.81 Stars - 6687\" aria-label=\"4.81 Stars - 6687\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-sku=\"10455-OXOX-7\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet r...\" :data-sku=\"product.variants[0]....\" x-init=\"$nextTick(() => { $e...\" data-sku=\"10455-OXOX-7\" rating-snippet-batch=\"1\" style=\"color: var(--reviews...\" title=\"4.69 Stars - 2050\" aria-label=\"4.69 Stars - 2050\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[data-enhance-visible=\"\"] > .product-item__meta > .review-snippet > div[data-sku=\"10614-40FX-7\"][rating-snippet-batch=\"0\"][title=\"4.74 Stars - 42\"]"
+              ],
+              "html": "<div class=\"ruk-rating-snippet ruk_rating_snippet--loaded\" data-sku=\"10614-40FX-7\" rating-snippet-batch=\"0\" style=\"color: var(--reviews-star-color);\" title=\"4.74 Stars - 42\" aria-label=\"4.74 Stars - 42\" data-done=\"true\" data-retrieved=\"true\" tabindex=\"0\">",
+              "failure": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "samples": []
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".product-form__option--size.product-form__option[x-init=\"() => {\\a             \\a }\"] > .product-form__option-label-wrapper > div[x-show=\"option.name.handle() == 'size'\"] > .button--link[aria-label=\" size-guide\"][x-data=\"\"] > .button__text"
+              ],
+              "html": "<span class=\"button__text\">Size Guide</span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #ff4438, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                "#frame-d922477e-1b77-4eeb-8e07-2bdf9f48f72e > .button--large.button--primary[aria-label=\" add-to-cart\"] > .button__text"
+              ],
+              "html": "<span class=\"button__text\">ADD TO CART</span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #ffffff, background color: #ff4438, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  "#frame-d922477e-1b77-4eeb-8e07-2bdf9f48f72e > .button--large.button--primary[aria-label=\" add-to-cart\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(2) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(1)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Small </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(2) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(2)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> True </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(2) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(3)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Large </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(3) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(1)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Narrow </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(3) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(2)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Standard </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(3) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(3)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Wide </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(4) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(1)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Low </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(4) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(2)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> Standard </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".block-frame_irigcn > .accordion.collapse-padding[type=\"accordion\"] > .x-accordion-panel.rte.py-md > .grid-cols-5.gap-y-3.fit-guide:nth-child(4) > .progress-bar.gap-y-2.lg\\:col-span-4 > .progress-bar__labels.justify-between.flex > .progress-bar__label.text-gray-500.text-sm:nth-child(3)"
+              ],
+              "html": "<span class=\"progress-bar__label text-sm text-gray-500\"> High </span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 3.15 (foreground color: #919191, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": []
+            },
+            {
+              "target": [
+                ".footer__credit--copyright > span"
+              ],
+              "html": "<span>© 2026 OluKai. All Rights Reserved.</span>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(1) > a[href$=\"terms-and-conditions\"]"
+              ],
+              "html": "<a href=\"/pages/terms-and-conditions\"> Terms and Conditions </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(2) > a[href$=\"privacy-policy\"]"
+              ],
+              "html": "<a href=\"/pages/privacy-policy\"> Privacy Policy </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".footer__credit--link.footer__credit:nth-child(3) > a[href$=\"accessibility-statement\"]"
+              ],
+              "html": "<a href=\"/pages/accessibility-statement\"> Accessibility </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "a[href$=\"#reopenBanner\"]"
+              ],
+              "html": "<a href=\"#reopenBanner\"> Your Privacy Choices </a>",
+              "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.65 (foreground color: #919191, background color: #eeece1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "samples": [
+                [
+                  ".footer"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".announcement[aria-label=\"1 / 3\"][data-swiper-slide-index=\"0\"] > a"
+              ],
+              "html": "<a href=\"/collections/wailea-holiday-giveaway\" aria-label=\"Announcement wailea holiday giveaway\"> <span class=\"inline-flex items-center gap-4 \"> Win the Gift of Hawai‘i Getaway | Shop To Enter </span> </a>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".aspect-\\[3\\/4\\].py-md[aria-label=\"Go to wailea holiday giveaway\"]"
+              ],
+              "html": "<a href=\"/collections/wailea-...\" name=\"Content Item\" class=\"content-item relativ...\" style=\"\n\" aria-label=\"Go to wailea holiday...\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".aspect-\\[3\\/4\\][aria-label=\"Go to craft\"][href$=\"craft\"]"
+              ],
+              "html": "<a href=\"/pages/craft\" name=\"Content Item\" class=\"content-item relative flex container lg:container aspect-[3/4] lg:aspect-auto lg:hidden flex lg:flex flex-col layout-center layout-bottom layout-space-packed py-0 px-0 gap-0 lg:py-0 lg:px-0 lg:gap-0 \n \" style=\"\n\" aria-label=\"Go to craft\">",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                ".Pagination__item--outline"
+              ],
+              "html": "<div class=\"R-PaginationControls__item isActive Pagination__item--outline\" aria-label=\"current page1\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">1</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page2\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page2\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">2</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page3\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page3\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">3</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page4\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page4\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">4</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page5\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page5\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">5</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page6\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page6\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">6</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page7\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page7\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">7</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page8\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page8\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">8</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            },
+            {
+              "target": [
+                "div[aria-label=\"page9\"]"
+              ],
+              "html": "<div class=\"R-PaginationControls__item\" aria-label=\"page9\" role=\"button\" tabindex=\"0\" data-type=\"link\"><div aria-hidden=\"true\" class=\"R-TextHeading R-TextHeading--xxxs\" tabindex=\"-1\">9</div></div>",
+              "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+              "samples": []
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "tags": [
+            "cat.keyboard",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-7.1.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".field__buttons--colors-only.field__buttons--colors-swatch[aria-label=\"Color: Black / Fox\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" tabindex=\"0\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__buttons--colors-only.field__buttons--colors-swatch[aria-label=\"Color: Black / Fox\"] > input[value=\"Black / Fox\"][name=\"Color\"][data-custom=\"Black / Fox\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 7\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 7\"] > input[value=\"7\"][aria-label=\"7\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 8\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 8\"] > input[value=\"8\"][aria-label=\"8\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 8.5\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 8.5\"] > input[value=\"8.5\"][aria-label=\"8.5\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 9\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"0\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 9\"] > input[value=\"9\"][aria-label=\"9\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 9.5\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 9.5\"] > input[value=\"9.5\"][aria-label=\"9.5\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 10\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 10\"] > input[value=\"10\"][aria-label=\"10\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 10.5\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 10.5\"] > input[value=\"10.5\"][aria-label=\"10.5\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 11\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 11\"] > input[value=\"11\"][aria-label=\"11\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 11.5\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 11.5\"] > input[value=\"11.5\"][aria-label=\"11.5\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 12\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 12\"] > input[value=\"12\"][aria-label=\"12\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 13\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 13\"] > input[value=\"13\"][aria-label=\"13\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 14\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 14\"] > input[value=\"14\"][aria-label=\"14\"][name=\"Size\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 15\"]"
+              ],
+              "html": "<label class=\"field__button field_...\" :class=\"`${value.availabilit...\" :style=\"option.name.handle()...\" @mouseenter=\"option.name.handle()...\" @focus=\"(() => {\n    const a...\" :tabindex=\"option.selected_valu...\" role=\"radio\" :aria-checked=\"option.selected_valu...\" style=\"\" tabindex=\"-1\" ...>",
+              "failure": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them.",
+              "samples": [
+                [
+                  ".field__button--color-swatch.overflow-visible[aria-label=\"Size: 15\"] > input[value=\"15\"][aria-label=\"15\"][name=\"Size\"]"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258",
+            "EN-301-549v4",
+            "EN-9.2.5.8"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 1\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet swiper-pagination-bullet-active\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 1\" aria-current=\"true\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (9.5px by 9.5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 2\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 2\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 2\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 1\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 3\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 3\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 3\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 2\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 4\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 4\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 4\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 3\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 5\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 5\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 5\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 4\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 6\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 6\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 6\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 5\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 7\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 7\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 7\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 6\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 8\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 8\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 8\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 7\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 9\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 9\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 9\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 8\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 10\"]"
+                ]
+              ]
+            },
+            {
+              "target": [
+                "span[aria-label=\"Go to slide 10\"]"
+              ],
+              "html": "<span class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 10\"></span>",
+              "failure": "Fix any of the following:\n  Target has insufficient size (5px by 5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px instead of at least 24px.",
+              "samples": [
+                [
+                  "div[aria-label=\"1 / 10\"] > div:nth-child(2) > .object-center.object-contain[data-media-id=\"46539905728611\"]"
+                ],
+                [
+                  "span[aria-label=\"Go to slide 9\"]"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "cart",
+      "url": "https://olukai.com/cart",
+      "status": 404,
+      "final": "https://olukai.com/cart",
+      "error": "HTTP 404"
+    }
+  ]
+}

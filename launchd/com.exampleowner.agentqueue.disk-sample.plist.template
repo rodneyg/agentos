@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>AGENT_QUEUE</key>
+		<string>/Users/exampleowner/agent-queue</string>
+		<key>HOME</key>
+		<string>/Users/exampleowner</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.disk-sample</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>15</integer>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>/Users/exampleowner/agent-queue/tools/disk_guard.py</string>
+		<string>--sample</string>
+		<string>--refresh-growth</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/exampleowner/agent-queue/state/disk-sample.launchd.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/exampleowner/agent-queue/state/disk-sample.launchd.log</string>
+	<key>StartInterval</key>
+	<integer>600</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/exampleowner/agent-queue</string>
+</dict>
+</plist>

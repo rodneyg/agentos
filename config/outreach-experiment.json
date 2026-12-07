@@ -1,0 +1,109 @@
+{
+  "experiment_id": "exp-2026-11-24-decision-maker-vs-cx",
+  "updated_at_et": "2026-11-24 20:20 ET",
+  "evidence": {
+    "a11y_audit": {
+      "unique_sends": 330,
+      "cohort_age": {
+        "lt_24h": 152,
+        "h24_to_72h": 142,
+        "gte_72h": 36
+      },
+      "bounces": 14,
+      "unique_bounced_addresses": 7,
+      "inspected_gmail_replies": "9 flagged in SLA; 8/9 were CX helpdesk auto-acks or CX gatekeeper rejections, 0 positive interest, $0 paid"
+    },
+    "podcast_sponsor": {
+      "unique_sends": 31,
+      "cohort_age": {
+        "lt_24h": 1,
+        "h24_to_72h": 18,
+        "gte_72h": 12
+      },
+      "bounces": 2,
+      "human_replies": 1,
+      "feedback": "Momentous declined $150 sponsorship citing 33 YouTube subscribers and offered affiliate track instead"
+    },
+    "investor_reconnect": {
+      "unique_sends": 32,
+      "cohort_age": {
+        "lt_24h": 1,
+        "h24_to_72h": 0,
+        "gte_72h": 31
+      },
+      "bounces": 2,
+      "human_replies": 10
+    },
+    "vouch_outreach": {
+      "unique_sends": 7,
+      "cohort_age": {
+        "lt_24h": 0,
+        "h24_to_72h": 7,
+        "gte_72h": 0
+      },
+      "bounces": 0,
+      "human_replies": 0
+    }
+  },
+  "cx_queue_prefixes": [
+    "support",
+    "help",
+    "helpdesk",
+    "orders",
+    "customerservice",
+    "customercare",
+    "cs",
+    "care",
+    "service",
+    "customer.service",
+    "customersupport"
+  ],
+  "templates": {
+    "a11y-audit": {
+      "allocation_share": 0.15,
+      "max_daily": 10,
+      "batch_size": 5,
+      "exclude_cx_queues": true,
+      "hypothesis": "Removing CX ticket queues (support@, help@, orders@, customerservice@) and restricting a11y-audit to non-CX/compliance/founder/general store addresses eliminates helpdesk auto-ack waste and reveals true decision-maker reply rate."
+    },
+    "founder-technical-consulting": {
+      "allocation_share": 0.5,
+      "max_daily": 30,
+      "batch_size": 5,
+      "sources": [
+        "ES-FUNDED-CONSULT",
+        "ES-VIBECODE-RESCUE",
+        "ES-CONTRACT-POSTS",
+        "ES-STALE-APPS-REBUILD",
+        "T-10109",
+        "T-10154"
+      ],
+      "exclude_cx_queues": true,
+      "hypothesis": "Direct founder/CTO/engineering outreach tied to public pain signals (vibecode breakage, App Store rejection, newly funded web-only teams, agent reliability sprints) will achieve >=10% positive human reply rate vs 0% on generic Shopify CX queues."
+    },
+    "warm-and-partners": {
+      "allocation_share": 0.35,
+      "max_daily": 20,
+      "batch_size": 5,
+      "sources": [
+        "investor-catchup",
+        "reconnect",
+        "ES-AGENCY-SUBCONTRACT",
+        "ES-AFFILIATE-PARTNER",
+        "T-14367"
+      ],
+      "hypothesis": "Warm reconnects (~31% reply rate), agency subcontracting, and affiliate/cross-promo tracks outperform cold cash podcast sponsorship asks while Beat The Odds subscriber count is <250."
+    },
+    "podcast-sponsor": {
+      "allocation_share": 0.0,
+      "max_daily": 0,
+      "paused": true,
+      "resume_when": "Beat The Odds YouTube subscribers >= 250; use affiliate/cross-promo partners in the interim"
+    }
+  },
+  "evaluation_criteria": {
+    "min_mature_sends_72h_per_arm": 15,
+    "target_positive_human_reply_rate": 0.1,
+    "max_hard_bounce_rate": 0.05
+  }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>WATCHDOG_EXECUTE</key>
+		<string>1</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.watchdog</string>
+	<key>Program</key>
+	<string>__HOME__/agent-queue/WatchdogRunner.app/Contents/MacOS/WatchdogRunner</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/agent-queue/WatchdogRunner.app/Contents/MacOS/WatchdogRunner</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/agent-queue/watchdog.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/agent-queue/watchdog.stdout.log</string>
+	<key>StartInterval</key>
+	<integer>60</integer>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/agent-queue</string>
+</dict>
+</plist>

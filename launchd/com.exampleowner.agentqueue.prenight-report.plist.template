@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.prenight-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/nice</string><string>-n</string><string>10</string>
+    <string>/usr/bin/python3</string>
+    <string>/Users/exampleowner/agent-queue/tools/prenight_report.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/exampleowner</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>TZ</key><string>America/Detroit</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>25</integer></dict>
+  <key>RunAtLoad</key><false/>
+  <key>WorkingDirectory</key><string>/Users/exampleowner/agent-queue</string>
+  <key>StandardOutPath</key><string>/Users/exampleowner/agent-queue/state/com.exampleowner.agentqueue.prenight-report.out.log</string>
+  <key>StandardErrorPath</key><string>/Users/exampleowner/agent-queue/state/com.exampleowner.agentqueue.prenight-report.err.log</string>
+</dict>
+</plist>

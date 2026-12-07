@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.autopause</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>__HOME__/agent-queue/autopause.sh</string></array>
+  <key>WorkingDirectory</key><string>__HOME__/agent-queue</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>55</integer></dict>
+  <key>RunAtLoad</key><false/>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>__HOME__</string></dict>
+  <key>StandardOutPath</key><string>__HOME__/agent-queue/autopause.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/agent-queue/autopause.log</string>
+</dict>
+</plist>

@@ -1,0 +1,2937 @@
+{
+  "generated_at_et": "2026-11-24 21:17 ET",
+  "stale_days": 30,
+  "agents": {
+    "Claude": {
+      "version": "2.1.331 (Claude Code)",
+      "version_at": "2026-11-24T21:17:01-05:00",
+      "skills": {
+        "coding_prs": {
+          "score": 20.0,
+          "successes": 2,
+          "failures": 8,
+          "blocked": 0,
+          "verify_pass": 2,
+          "verify_total": 10,
+          "verify_pass_rate": 0.2,
+          "median_time_min": 0.2,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [
+            "run ended MISSING"
+          ],
+          "last_tried": "2026-11-24T21:16:10-05:00",
+          "last_result": "fail",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T12:26:14-05:00",
+              "result": "success",
+              "task_id": "T-13603 / trial1-safedose-pr"
+            },
+            {
+              "at": "2026-11-24T12:42:41-05:00",
+              "result": "success",
+              "task_id": "T-13603 / trial4-refactor"
+            },
+            {
+              "at": "2026-11-24T21:08:27-05:00",
+              "result": "fail",
+              "task_id": "T-14754",
+              "duration_min": 0.2
+            },
+            {
+              "at": "2026-11-24T21:10:12-05:00",
+              "result": "fail",
+              "task_id": "T-14755",
+              "duration_min": 0.15
+            },
+            {
+              "at": "2026-11-24T21:10:12-05:00",
+              "result": "fail",
+              "task_id": "T-14756",
+              "duration_min": 0.15
+            },
+            {
+              "at": "2026-11-24T21:11:28-05:00",
+              "result": "fail",
+              "task_id": "T-14757",
+              "duration_min": 0.2
+            },
+            {
+              "at": "2026-11-24T21:11:28-05:00",
+              "result": "fail",
+              "task_id": "T-14758",
+              "duration_min": 0.2
+            },
+            {
+              "at": "2026-11-24T21:14:27-05:00",
+              "result": "fail",
+              "task_id": "T-14759",
+              "duration_min": 0.3
+            },
+            {
+              "at": "2026-11-24T21:14:27-05:00",
+              "result": "fail",
+              "task_id": "T-14760",
+              "duration_min": 0.28
+            },
+            {
+              "at": "2026-11-24T21:16:10-05:00",
+              "result": "fail",
+              "task_id": "T-14761",
+              "duration_min": 0.32
+            }
+          ]
+        },
+        "research": {
+          "score": 100.0,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 1,
+          "verify_total": 1,
+          "verify_pass_rate": 1.0,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": "2026-11-24T12:32:48-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T12:32:48-05:00",
+              "result": "success",
+              "task_id": "T-13603 / trial2-research"
+            }
+          ]
+        },
+        "browser_web": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "email_gmail": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "sheets_drive": {
+          "score": 100.0,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 1,
+          "verify_total": 1,
+          "verify_pass_rate": 1.0,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": "2026-11-24T12:35:00-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T12:35:00-05:00",
+              "result": "success",
+              "task_id": "T-13603 / trial5-mcp"
+            }
+          ]
+        },
+        "linear": {
+          "score": 0.0,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 1,
+          "verify_pass": 0,
+          "verify_total": 1,
+          "verify_pass_rate": 0.0,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": "2026-11-24T12:33:51-05:00",
+          "last_result": "blocked",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T12:33:51-05:00",
+              "result": "blocked",
+              "task_id": "T-13603 / trial3-linear"
+            }
+          ]
+        },
+        "linkedin": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "writing": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "ops_scripts": {
+          "score": 80.0,
+          "successes": 4,
+          "failures": 1,
+          "blocked": 0,
+          "verify_pass": 4,
+          "verify_total": 5,
+          "verify_pass_rate": 0.8,
+          "median_time_min": 1.59,
+          "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab",
+          "known_blockers": [
+            "run ended MISSING"
+          ],
+          "last_tried": "2026-11-24T21:16:10-05:00",
+          "last_result": "fail",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-21T03:34:57-05:00",
+              "result": "success",
+              "task_id": "T-9697",
+              "duration_min": 1.68
+            },
+            {
+              "at": "2026-11-21T13:47:09-05:00",
+              "result": "success",
+              "task_id": "T-10708",
+              "duration_min": 1.5
+            },
+            {
+              "at": "2026-11-21T17:25:14-05:00",
+              "result": "success",
+              "task_id": "T-10926",
+              "duration_min": 4.82
+            },
+            {
+              "at": "2026-11-24T12:24:23-05:00",
+              "result": "success",
+              "task_id": "T-13603 / trial6-ops"
+            },
+            {
+              "at": "2026-11-24T21:16:10-05:00",
+              "result": "fail",
+              "task_id": "T-14862",
+              "duration_min": 0.15
+            }
+          ]
+        }
+      },
+      "cost_limits": "Max 5x plan; 90% weekly ceiling on the Mini lane; no usage credits; Gmail reads use Mini tools/gmail_read.py / econ_fetch_google.mjs (no claude.ai Gmail OAuth needed); Linear is not used (Task Board is source of truth); ordinary green-CI PRs may be squash-merged except Phantom Audio Lab"
+    },
+    "Codex": {
+      "version": null,
+      "version_at": null,
+      "skills": {
+        "coding_prs": {
+          "score": 73.6,
+          "successes": 1219,
+          "failures": 96,
+          "blocked": 341,
+          "verify_pass": 1219,
+          "verify_total": 1732,
+          "verify_pass_rate": 0.704,
+          "median_time_min": 3.0,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "verify failed after RUN_OK",
+            "backfill",
+            "verify script bug: cloud_run.py wrote fix.tsv, VERIFY.sh requires pr.tsv (silent test -f exit in 0.02 s); work itself delivered",
+            "attempt 2 verify-only: pr.tsv rebuilt from the delivered PR after fixing the cloud_run.py output contract",
+            "verify script bug: cloud_run.py wrote fix.tsv, VERIFY.sh requires pr.tsv; work delivered",
+            "verify script bug: VERIFY.sh accepted only an OPEN PR; PR #503 was merged by rodneyg at 8:55 AM ET, right before verify ran",
+            "attempt 2 verify-only: VERIFY.sh now accepts OPEN or MERGED",
+            "work failed: Codex Cloud returned an empty diff and cloud_run.py reported SUCCESS anyway (now FAILED); verify correctly failed",
+            "run ended FAILED",
+            "run ended MISSING",
+            "PR evidence not collected for this task; states unverified",
+            "blocked results are never PASS",
+            "RESULT status is 'FAILED'",
+            "repeated remerges churn PR #27 head",
+            "each main merge reopens it",
+            "4 min",
+            "-",
+            "no real photo set",
+            "Vercel deployment Queued/Building/Canceled-superseded at the 5-min limit was reported BLOCKED",
+            "3 of 6 diffs did not apply to current main (stale cloud env snapshot while Mini merged PRs in parallel)",
+            "none",
+            "dependabot.yml check QUEUED forever",
+            "5-min poll ends"
+          ],
+          "last_tried": "2026-11-24T21:07:17-05:00",
+          "last_result": "fail",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T18:28:07-05:00",
+              "result": "deferred",
+              "task_id": "T-14085",
+              "duration_min": 4.27
+            },
+            {
+              "at": "2026-11-24T18:34:11-05:00",
+              "result": "fail",
+              "task_id": "T-14084",
+              "duration_min": 10.35
+            },
+            {
+              "at": "2026-11-24T18:35:16-05:00",
+              "result": "success",
+              "task_id": "T-14098",
+              "duration_min": 9.37
+            },
+            {
+              "at": "2026-11-24T19:27:20-05:00",
+              "result": "fail",
+              "task_id": "T-14084",
+              "duration_min": 5.55
+            },
+            {
+              "at": "2026-11-24T19:29:57-05:00",
+              "result": "success",
+              "task_id": "T-14247",
+              "duration_min": 1.68
+            },
+            {
+              "at": "2026-11-24T19:35:24-05:00",
+              "result": "success",
+              "task_id": "T-13514",
+              "duration_min": 2.17
+            },
+            {
+              "at": "2026-11-24T19:36:49-05:00",
+              "result": "success",
+              "task_id": "T-14245",
+              "duration_min": 3.68
+            },
+            {
+              "at": "2026-11-24T20:09:54-05:00",
+              "result": "success",
+              "task_id": "T-14413",
+              "duration_min": 0.97
+            },
+            {
+              "at": "2026-11-24T20:30:41-05:00",
+              "result": "success",
+              "task_id": "T-14265",
+              "duration_min": 1.67
+            },
+            {
+              "at": "2026-11-24T20:32:57-05:00",
+              "result": "deferred",
+              "task_id": "T-14553",
+              "duration_min": 2.2
+            },
+            {
+              "at": "2026-11-24T20:33:24-05:00",
+              "result": "success",
+              "task_id": "T-14546",
+              "duration_min": 2.58
+            },
+            {
+              "at": "2026-11-24T20:35:16-05:00",
+              "result": "success",
+              "task_id": "T-14544",
+              "duration_min": 4.5
+            },
+            {
+              "at": "2026-11-24T20:35:37-05:00",
+              "result": "success",
+              "task_id": "T-14545",
+              "duration_min": 4.83
+            },
+            {
+              "at": "2026-11-24T20:37:44-05:00",
+              "result": "success",
+              "task_id": "T-14547",
+              "duration_min": 2.73
+            },
+            {
+              "at": "2026-11-24T21:00:59-05:00",
+              "result": "fail",
+              "task_id": "T-14831",
+              "duration_min": 5.83
+            },
+            {
+              "at": "2026-11-24T21:01:21-05:00",
+              "result": "fail",
+              "task_id": "T-14827",
+              "duration_min": 6.22
+            },
+            {
+              "at": "2026-11-24T21:02:01-05:00",
+              "result": "fail",
+              "task_id": "T-14830",
+              "duration_min": 6.87
+            },
+            {
+              "at": "2026-11-24T21:02:36-05:00",
+              "result": "fail",
+              "task_id": "T-14832",
+              "duration_min": 6.53
+            },
+            {
+              "at": "2026-11-24T21:04:57-05:00",
+              "result": "success",
+              "task_id": "T-14831",
+              "duration_min": 1.52
+            },
+            {
+              "at": "2026-11-24T21:07:17-05:00",
+              "result": "fail",
+              "task_id": "T-14830",
+              "duration_min": 1.92
+            }
+          ]
+        },
+        "research": {
+          "score": 85.1,
+          "successes": 481,
+          "failures": 81,
+          "blocked": 3,
+          "verify_pass": 481,
+          "verify_total": 758,
+          "verify_pass_rate": 0.635,
+          "median_time_min": 1.35,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "verify failed after RUN_OK",
+            "run ended FAILED",
+            "run ended MISSING",
+            "no RESULT.md",
+            "hunt yielded 0 (nothing staged); completed, not verified",
+            "Computer Use is for research only and must not post, comment, message, or spam",
+            "beehiiv returns Cloudflare 403 to Mini curl",
+            "12 min",
+            "Greenhouse+Ashby/Lever/Rippling exhausted for fresh US-remote senior roles",
+            "reposts, location, new questions",
+            "T-751 Gmail via MetaMCP path not exposed",
+            "broad live-e2e hunt timed out",
+            "own-repos hunt missed stale Vercel status"
+          ],
+          "last_tried": "2026-11-24T21:13:54-05:00",
+          "last_result": "deferred",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T14:31:10-05:00",
+              "result": "deferred",
+              "task_id": "T-13788",
+              "duration_min": 1.77
+            },
+            {
+              "at": "2026-11-24T14:31:24-05:00",
+              "result": "deferred",
+              "task_id": "T-13787",
+              "duration_min": 2.0
+            },
+            {
+              "at": "2026-11-24T14:31:44-05:00",
+              "result": "deferred",
+              "task_id": "T-13789",
+              "duration_min": 2.32
+            },
+            {
+              "at": "2026-11-24T16:18:17-05:00",
+              "result": "deferred",
+              "task_id": "T-13929",
+              "duration_min": 1.73
+            },
+            {
+              "at": "2026-11-24T16:18:39-05:00",
+              "result": "success",
+              "task_id": "T-13928",
+              "duration_min": 2.1
+            },
+            {
+              "at": "2026-11-24T16:31:58-05:00",
+              "result": "deferred",
+              "task_id": "T-13980",
+              "duration_min": 2.12
+            },
+            {
+              "at": "2026-11-24T16:33:59-05:00",
+              "result": "deferred",
+              "task_id": "T-14000",
+              "duration_min": 1.75
+            },
+            {
+              "at": "2026-11-24T16:47:50-05:00",
+              "result": "deferred",
+              "task_id": "T-14017",
+              "duration_min": 2.38
+            },
+            {
+              "at": "2026-11-24T17:01:06-05:00",
+              "result": "deferred",
+              "task_id": "T-14023",
+              "duration_min": 2.08
+            },
+            {
+              "at": "2026-11-24T17:19:00-05:00",
+              "result": "success",
+              "task_id": "T-14028",
+              "duration_min": 1.52
+            },
+            {
+              "at": "2026-11-24T17:21:21-05:00",
+              "result": "deferred",
+              "task_id": "T-14029",
+              "duration_min": 1.63
+            },
+            {
+              "at": "2026-11-24T17:30:24-05:00",
+              "result": "deferred",
+              "task_id": "T-14032",
+              "duration_min": 1.78
+            },
+            {
+              "at": "2026-11-24T19:30:04-05:00",
+              "result": "deferred",
+              "task_id": "T-14250",
+              "duration_min": 1.82
+            },
+            {
+              "at": "2026-11-24T19:30:07-05:00",
+              "result": "deferred",
+              "task_id": "T-14249",
+              "duration_min": 1.88
+            },
+            {
+              "at": "2026-11-24T19:39:01-05:00",
+              "result": "deferred",
+              "task_id": "T-14287",
+              "duration_min": 1.07
+            },
+            {
+              "at": "2026-11-24T20:04:31-05:00",
+              "result": "deferred",
+              "task_id": "T-14346",
+              "duration_min": 2.03
+            },
+            {
+              "at": "2026-11-24T20:10:20-05:00",
+              "result": "deferred",
+              "task_id": "T-14415",
+              "duration_min": 1.42
+            },
+            {
+              "at": "2026-11-24T20:16:18-05:00",
+              "result": "success",
+              "task_id": "T-14428",
+              "duration_min": 2.42
+            },
+            {
+              "at": "2026-11-24T20:32:35-05:00",
+              "result": "deferred",
+              "task_id": "T-14554",
+              "duration_min": 1.83
+            },
+            {
+              "at": "2026-11-24T21:13:54-05:00",
+              "result": "deferred",
+              "task_id": "T-14995",
+              "duration_min": 1.45
+            }
+          ]
+        },
+        "browser_web": {
+          "score": 52.5,
+          "successes": 177,
+          "failures": 10,
+          "blocked": 150,
+          "verify_pass": 177,
+          "verify_total": 375,
+          "verify_pass_rate": 0.472,
+          "median_time_min": 3.38,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "verify failed after RUN_OK",
+            "run ended MISSING",
+            "blocked results are never PASS",
+            "0 receipt-backed submissions (1 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (5 rows: skipped/blocked/unconfirmed)",
+            "RESULT status is 'FAILED'",
+            "no RESULT.md",
+            "0 receipt-backed submissions (25 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (546 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (29 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (1080 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (291 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (213 rows: skipped/blocked/unconfirmed)",
+            "0 receipt-backed submissions (1008 rows: skipped/blocked/unconfirmed)",
+            "resume wrapper grep matched explanatory text containing the 2FA stop token and exited in 1s",
+            "5 min",
+            "Required SMS consent",
+            "missing verification mail",
+            "Ashby save-in-progress declines click",
+            "Workable references/salary, Lever hCaptcha, unknown required answers, 14-day freshness, duplicate requisitions (T-761 already applied Nov 18)",
+            "optional cover letter, referral, experience totals, preference multi-selects treated as blockers",
+            "Ashby CAPTCHA at submit",
+            "assessments, terms gates, fit",
+            "runner rejected --resume",
+            "14-day original-publish gate",
+            "sourcing exhausted",
+            "exact legal name unconfirmed (Runpod, Camunda, Ramp, Temporal)",
+            "essays",
+            "final application request never fires after upload",
+            "none yet, 28 batches T-2388..T-2415",
+            "dispatch never launches screen lane",
+            "736 rows screened today, 0 applied: signed-in forms, captcha (screen backlog), degree or fit gaps, required facts not in standing answers"
+          ],
+          "last_tried": "2026-11-24T21:10:26-05:00",
+          "last_result": "deferred",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-23T20:42:36-05:00",
+              "result": "blocked",
+              "task_id": "T-12787",
+              "duration_min": 5.17
+            },
+            {
+              "at": "2026-11-23T20:45:10-05:00",
+              "result": "deferred",
+              "task_id": "T-12790",
+              "duration_min": 3.02
+            },
+            {
+              "at": "2026-11-23T20:46:42-05:00",
+              "result": "success",
+              "task_id": "T-12772",
+              "duration_min": 11.75
+            },
+            {
+              "at": "2026-11-23T20:48:16-05:00",
+              "result": "deferred",
+              "task_id": "T-12794",
+              "duration_min": 3.9
+            },
+            {
+              "at": "2026-11-23T20:49:23-05:00",
+              "result": "blocked",
+              "task_id": "T-12791",
+              "duration_min": 7.22
+            },
+            {
+              "at": "2026-11-23T20:52:15-05:00",
+              "result": "success",
+              "task_id": "T-12795",
+              "duration_min": 7.87
+            },
+            {
+              "at": "2026-11-23T20:52:42-05:00",
+              "result": "success",
+              "task_id": "T-12789",
+              "duration_min": 10.55
+            },
+            {
+              "at": "2026-11-23T20:53:28-05:00",
+              "result": "success",
+              "task_id": "T-12796",
+              "duration_min": 9.07
+            },
+            {
+              "at": "2026-11-23T21:00:19-05:00",
+              "result": "success",
+              "task_id": "T-12805",
+              "duration_min": 4.5
+            },
+            {
+              "at": "2026-11-23T23:04:20-05:00",
+              "result": "deferred",
+              "task_id": "T-13013",
+              "duration_min": 2.37
+            },
+            {
+              "at": "2026-11-23T23:08:43-05:00",
+              "result": "deferred",
+              "task_id": "T-13014",
+              "duration_min": 6.75
+            },
+            {
+              "at": "2026-11-23T23:11:42-05:00",
+              "result": "deferred",
+              "task_id": "T-13015",
+              "duration_min": 9.73
+            },
+            {
+              "at": "2026-11-23T23:16:03-05:00",
+              "result": "deferred",
+              "task_id": "T-13057",
+              "duration_min": 0.93
+            },
+            {
+              "at": "2026-11-24T10:47:20-05:00",
+              "result": "success",
+              "task_id": "T-13521",
+              "duration_min": 3.4
+            },
+            {
+              "at": "2026-11-24T13:07:54-05:00",
+              "result": "success",
+              "task_id": "T-12232",
+              "duration_min": 4.6
+            },
+            {
+              "at": "2026-11-24T13:56:03-05:00",
+              "result": "success",
+              "task_id": "T-13695",
+              "duration_min": 4.73
+            },
+            {
+              "at": "2026-11-24T14:57:10-05:00",
+              "result": "success",
+              "task_id": "T-13799",
+              "duration_min": 5.12
+            },
+            {
+              "at": "2026-11-24T19:24:38-05:00",
+              "result": "success",
+              "task_id": "T-14219",
+              "duration_min": 2.87
+            },
+            {
+              "at": "2026-11-24T20:10:57-05:00",
+              "result": "deferred",
+              "task_id": "T-14363",
+              "duration_min": 6.45
+            },
+            {
+              "at": "2026-11-24T21:10:26-05:00",
+              "result": "deferred",
+              "task_id": "T-14892",
+              "duration_min": 2.18
+            }
+          ]
+        },
+        "email_gmail": {
+          "score": 76.2,
+          "successes": 16,
+          "failures": 1,
+          "blocked": 4,
+          "verify_pass": 16,
+          "verify_total": 21,
+          "verify_pass_rate": 0.762,
+          "median_time_min": 2.82,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "run ended FAILED"
+          ],
+          "last_tried": "2026-11-24T20:48:45-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T08:32:54-05:00",
+              "result": "success",
+              "task_id": "T-988",
+              "duration_min": 1.23
+            },
+            {
+              "at": "2026-11-20T09:05:07-05:00",
+              "result": "blocked",
+              "task_id": "T-1229",
+              "duration_min": 2.83
+            },
+            {
+              "at": "2026-11-20T10:46:05-05:00",
+              "result": "blocked",
+              "task_id": "T-1235",
+              "duration_min": 2.38
+            },
+            {
+              "at": "2026-11-20T10:56:56-05:00",
+              "result": "success",
+              "task_id": "T-1208",
+              "duration_min": 3.05
+            },
+            {
+              "at": "2026-11-20T11:17:47-05:00",
+              "result": "success",
+              "task_id": "T-1457",
+              "duration_min": 1.63
+            },
+            {
+              "at": "2026-11-20T11:18:23-05:00",
+              "result": "blocked",
+              "task_id": "T-1340",
+              "duration_min": 2.43
+            },
+            {
+              "at": "2026-11-20T12:46:16-05:00",
+              "result": "success",
+              "task_id": "T-1399",
+              "duration_min": 2.58
+            },
+            {
+              "at": "2026-11-20T12:55:31-05:00",
+              "result": "success",
+              "task_id": "T-1426",
+              "duration_min": 1.85
+            },
+            {
+              "at": "2026-11-20T18:46:23-05:00",
+              "result": "success",
+              "task_id": "T-2133",
+              "duration_min": 2.82
+            },
+            {
+              "at": "2026-11-20T20:23:27-05:00",
+              "result": "success",
+              "task_id": "T-2309",
+              "duration_min": 3.2
+            },
+            {
+              "at": "2026-11-21T12:14:49-05:00",
+              "result": "success",
+              "task_id": "T-10605",
+              "duration_min": 1.17
+            },
+            {
+              "at": "2026-11-21T13:09:52-05:00",
+              "result": "fail",
+              "task_id": "T-10652",
+              "duration_min": 9.6
+            },
+            {
+              "at": "2026-11-21T13:58:28-05:00",
+              "result": "success",
+              "task_id": "T-10652",
+              "duration_min": 2.9
+            },
+            {
+              "at": "2026-11-21T14:11:53-05:00",
+              "result": "blocked",
+              "task_id": "T-10673",
+              "duration_min": 2.62
+            },
+            {
+              "at": "2026-11-21T14:12:30-05:00",
+              "result": "success",
+              "task_id": "T-10679",
+              "duration_min": 3.23
+            },
+            {
+              "at": "2026-11-21T21:15:19-05:00",
+              "result": "success",
+              "task_id": "T-11163",
+              "duration_min": 3.42
+            },
+            {
+              "at": "2026-11-23T14:51:47-05:00",
+              "result": "success",
+              "task_id": "T-12491",
+              "duration_min": 1.1
+            },
+            {
+              "at": "2026-11-24T16:35:03-05:00",
+              "result": "success",
+              "task_id": "T-13998",
+              "duration_min": 2.78
+            },
+            {
+              "at": "2026-11-24T20:07:29-05:00",
+              "result": "success",
+              "task_id": "T-14361",
+              "duration_min": 4.98
+            },
+            {
+              "at": "2026-11-24T20:48:45-05:00",
+              "result": "success",
+              "task_id": "T-14668",
+              "duration_min": 5.15
+            }
+          ]
+        },
+        "sheets_drive": {
+          "score": 90.7,
+          "successes": 39,
+          "failures": 4,
+          "blocked": 0,
+          "verify_pass": 39,
+          "verify_total": 45,
+          "verify_pass_rate": 0.867,
+          "median_time_min": 3.22,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "run ended MISSING"
+          ],
+          "last_tried": "2026-11-24T20:54:53-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-21T18:27:52-05:00",
+              "result": "success",
+              "task_id": "T-10999",
+              "duration_min": 2.7
+            },
+            {
+              "at": "2026-11-21T20:33:17-05:00",
+              "result": "success",
+              "task_id": "T-11105",
+              "duration_min": 2.38
+            },
+            {
+              "at": "2026-11-21T22:36:54-05:00",
+              "result": "success",
+              "task_id": "T-11278",
+              "duration_min": 2.07
+            },
+            {
+              "at": "2026-11-22T00:40:56-05:00",
+              "result": "success",
+              "task_id": "T-11370",
+              "duration_min": 2.17
+            },
+            {
+              "at": "2026-11-22T02:47:33-05:00",
+              "result": "success",
+              "task_id": "T-11440",
+              "duration_min": 3.27
+            },
+            {
+              "at": "2026-11-22T04:56:59-05:00",
+              "result": "success",
+              "task_id": "T-11527",
+              "duration_min": 2.6
+            },
+            {
+              "at": "2026-11-22T07:07:16-05:00",
+              "result": "success",
+              "task_id": "T-11641",
+              "duration_min": 3.48
+            },
+            {
+              "at": "2026-11-22T09:18:10-05:00",
+              "result": "success",
+              "task_id": "T-11777",
+              "duration_min": 3.87
+            },
+            {
+              "at": "2026-11-22T11:26:27-05:00",
+              "result": "success",
+              "task_id": "T-11882",
+              "duration_min": 4.52
+            },
+            {
+              "at": "2026-11-22T13:48:20-05:00",
+              "result": "fail",
+              "task_id": "T-11990",
+              "duration_min": 1.92
+            },
+            {
+              "at": "2026-11-22T14:20:31-05:00",
+              "result": "fail",
+              "task_id": "T-11990",
+              "duration_min": 1.9
+            },
+            {
+              "at": "2026-11-22T14:53:42-05:00",
+              "result": "fail",
+              "task_id": "T-11990",
+              "duration_min": 1.97
+            },
+            {
+              "at": "2026-11-22T14:53:42-05:00",
+              "result": "fail",
+              "task_id": "T-11990",
+              "duration_min": 1.97
+            },
+            {
+              "at": "2026-11-23T06:11:00-05:00",
+              "result": "deferred",
+              "task_id": "T-12092",
+              "duration_min": 4.02
+            },
+            {
+              "at": "2026-11-23T19:51:09-05:00",
+              "result": "success",
+              "task_id": "T-12676",
+              "duration_min": 5.53
+            },
+            {
+              "at": "2026-11-24T00:17:47-05:00",
+              "result": "success",
+              "task_id": "T-13118",
+              "duration_min": 5.27
+            },
+            {
+              "at": "2026-11-24T09:07:03-05:00",
+              "result": "success",
+              "task_id": "T-13269",
+              "duration_min": 5.77
+            },
+            {
+              "at": "2026-11-24T16:31:28-05:00",
+              "result": "success",
+              "task_id": "T-13979",
+              "duration_min": 3.82
+            },
+            {
+              "at": "2026-11-24T18:40:08-05:00",
+              "result": "deferred",
+              "task_id": "T-14104",
+              "duration_min": 4.82
+            },
+            {
+              "at": "2026-11-24T20:54:53-05:00",
+              "result": "success",
+              "task_id": "T-14709",
+              "duration_min": 4.3
+            }
+          ]
+        },
+        "linear": {
+          "score": 100.0,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 1,
+          "verify_total": 1,
+          "verify_pass_rate": 1.0,
+          "median_time_min": 1.27,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [],
+          "last_tried": "2026-11-24T16:35:21-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T16:35:21-05:00",
+              "result": "success",
+              "task_id": "T-13995",
+              "duration_min": 1.27
+            }
+          ]
+        },
+        "linkedin": {
+          "score": 66.7,
+          "successes": 2,
+          "failures": 0,
+          "blocked": 1,
+          "verify_pass": 2,
+          "verify_total": 3,
+          "verify_pass_rate": 0.667,
+          "median_time_min": 2.25,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "LinkedIn Premium for DMs, Reddit research-only, X automation rules, no buyer intent",
+            "none"
+          ],
+          "last_tried": "2026-11-20T22:47:45-05:00",
+          "last_result": "blocked",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T08:56:02-05:00",
+              "result": "success",
+              "task_id": "T-1291",
+              "duration_min": 2.9
+            },
+            {
+              "at": "2026-11-20T10:53:56-05:00",
+              "result": "success",
+              "task_id": "T-1283",
+              "duration_min": 2.25
+            },
+            {
+              "at": "2026-11-20T22:47:45-05:00",
+              "result": "blocked",
+              "task_id": "T-9321",
+              "duration_min": 1.58
+            }
+          ]
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "headless Codex has no Full Disk Access to chat.db"
+          ],
+          "last_tried": null,
+          "last_result": "fail",
+          "status": "STALE",
+          "history": []
+        },
+        "writing": {
+          "score": 72.9,
+          "successes": 105,
+          "failures": 22,
+          "blocked": 17,
+          "verify_pass": 105,
+          "verify_total": 155,
+          "verify_pass_rate": 0.677,
+          "median_time_min": 3.58,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "run ended MISSING",
+            "run ended FAILED",
+            "verify failed after RUN_OK",
+            "run ended DEFERRED",
+            "0 sends (8 drafts)",
+            "0 sends (7 drafts)",
+            "0 sends (10 drafts)",
+            "blocked results are never PASS",
+            "no live or pending listing rows",
+            "RESULT status is 'FAILED'",
+            "0 sends (12 drafts)"
+          ],
+          "last_tried": "2026-11-24T21:14:48-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T00:40:41-05:00",
+              "result": "fail",
+              "task_id": "T-13143",
+              "duration_min": 0.62
+            },
+            {
+              "at": "2026-11-24T00:45:21-05:00",
+              "result": "fail",
+              "task_id": "T-13145",
+              "duration_min": 1.35
+            },
+            {
+              "at": "2026-11-24T00:52:21-05:00",
+              "result": "success",
+              "task_id": "T-13137",
+              "duration_min": 20.02
+            },
+            {
+              "at": "2026-11-24T00:56:35-05:00",
+              "result": "fail",
+              "task_id": "T-13141",
+              "duration_min": 21.63
+            },
+            {
+              "at": "2026-11-24T01:04:31-05:00",
+              "result": "success",
+              "task_id": "T-13146",
+              "duration_min": 16.62
+            },
+            {
+              "at": "2026-11-24T01:09:45-05:00",
+              "result": "success",
+              "task_id": "T-13143",
+              "duration_min": 17.45
+            },
+            {
+              "at": "2026-11-24T01:10:13-05:00",
+              "result": "success",
+              "task_id": "T-13145",
+              "duration_min": 19.2
+            },
+            {
+              "at": "2026-11-24T01:11:33-05:00",
+              "result": "success",
+              "task_id": "T-13142",
+              "duration_min": 15.4
+            },
+            {
+              "at": "2026-11-24T01:17:56-05:00",
+              "result": "success",
+              "task_id": "T-13161",
+              "duration_min": 4.97
+            },
+            {
+              "at": "2026-11-24T01:18:07-05:00",
+              "result": "success",
+              "task_id": "T-13169",
+              "duration_min": 2.22
+            },
+            {
+              "at": "2026-11-24T01:18:50-05:00",
+              "result": "fail",
+              "task_id": "T-13172",
+              "duration_min": 0.0
+            },
+            {
+              "at": "2026-11-24T09:07:41-05:00",
+              "result": "deferred",
+              "task_id": "T-12406",
+              "duration_min": 8.52
+            },
+            {
+              "at": "2026-11-24T18:25:35-05:00",
+              "result": "success",
+              "task_id": "T-14090",
+              "duration_min": 1.78
+            },
+            {
+              "at": "2026-11-24T19:29:47-05:00",
+              "result": "success",
+              "task_id": "T-14240",
+              "duration_min": 1.43
+            },
+            {
+              "at": "2026-11-24T19:31:12-05:00",
+              "result": "success",
+              "task_id": "T-14244",
+              "duration_min": 2.97
+            },
+            {
+              "at": "2026-11-24T20:46:26-05:00",
+              "result": "success",
+              "task_id": "T-14669",
+              "duration_min": 2.8
+            },
+            {
+              "at": "2026-11-24T20:48:31-05:00",
+              "result": "success",
+              "task_id": "T-14690",
+              "duration_min": 3.07
+            },
+            {
+              "at": "2026-11-24T21:04:54-05:00",
+              "result": "success",
+              "task_id": "T-14850",
+              "duration_min": 5.95
+            },
+            {
+              "at": "2026-11-24T21:13:08-05:00",
+              "result": "success",
+              "task_id": "T-14940",
+              "duration_min": 1.83
+            },
+            {
+              "at": "2026-11-24T21:14:48-05:00",
+              "result": "success",
+              "task_id": "T-14941",
+              "duration_min": 3.48
+            }
+          ]
+        },
+        "ops_scripts": {
+          "score": 74.9,
+          "successes": 1060,
+          "failures": 61,
+          "blocked": 294,
+          "verify_pass": 1060,
+          "verify_total": 1492,
+          "verify_pass_rate": 0.71,
+          "median_time_min": 2.8,
+          "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands",
+          "known_blockers": [
+            "backfill",
+            "run ended FAILED",
+            "run ended MISSING",
+            "verify failed after RUN_OK",
+            "format and artifact checks only; no independent outcome evidence for this work type",
+            "blocked results are never PASS",
+            "RESULT status is 'FAILED'",
+            "no task folder",
+            "no RESULT.md",
+            "Auto-review may block the headless launch",
+            "zsh word-splitting loops are unsafe",
+            "cursor-github cannot see private Vouch",
+            "Computer use often cannot attach a separate Chrome profile (browser access host unavailable)",
+            "Browser access host unavailable",
+            "Nov16 Company-11 Greenhouse: required phone/country left blank -> validation block",
+            "One Chrome screen",
+            "a second GUI task collides",
+            "curl 403 on Patreon",
+            "7 min",
+            "4 min",
+            "6 min",
+            "-",
+            "Policy gate",
+            "OAuth click not completed",
+            "drug-test question needs Rodney",
+            "Google re-verification blocks YouTube (T-652/T-654)",
+            "routine-question skips",
+            "stale sources",
+            "isolation clash",
+            "re-staged already-verified TOPUP items before the fix",
+            "Vercel team billing pause: UNPAID_INVOICE, HTTP 402 on all hosted sites, Vercel the only red check on PRs"
+          ],
+          "last_tried": "2026-11-24T21:14:35-05:00",
+          "last_result": "deferred",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T20:08:57-05:00",
+              "result": "success",
+              "task_id": "T-14326",
+              "duration_min": 18.18
+            },
+            {
+              "at": "2026-11-24T20:16:09-05:00",
+              "result": "deferred",
+              "task_id": "T-14366",
+              "duration_min": 11.63
+            },
+            {
+              "at": "2026-11-24T20:16:11-05:00",
+              "result": "deferred",
+              "task_id": "T-14359",
+              "duration_min": 9.6
+            },
+            {
+              "at": "2026-11-24T20:16:50-05:00",
+              "result": "success",
+              "task_id": "T-14362",
+              "duration_min": 4.72
+            },
+            {
+              "at": "2026-11-24T20:18:16-05:00",
+              "result": "success",
+              "task_id": "T-14414",
+              "duration_min": 9.3
+            },
+            {
+              "at": "2026-11-24T20:18:26-05:00",
+              "result": "deferred",
+              "task_id": "T-14360",
+              "duration_min": 9.45
+            },
+            {
+              "at": "2026-11-24T20:23:08-05:00",
+              "result": "success",
+              "task_id": "T-14364",
+              "duration_min": 5.18
+            },
+            {
+              "at": "2026-11-24T20:23:16-05:00",
+              "result": "deferred",
+              "task_id": "T-14365",
+              "duration_min": 5.32
+            },
+            {
+              "at": "2026-11-24T20:26:03-05:00",
+              "result": "success",
+              "task_id": "T-14485",
+              "duration_min": 2.38
+            },
+            {
+              "at": "2026-11-24T20:27:51-05:00",
+              "result": "success",
+              "task_id": "T-14367",
+              "duration_min": 9.9
+            },
+            {
+              "at": "2026-11-24T20:37:58-05:00",
+              "result": "deferred",
+              "task_id": "T-14550",
+              "duration_min": 7.12
+            },
+            {
+              "at": "2026-11-24T20:39:00-05:00",
+              "result": "success",
+              "task_id": "T-14551",
+              "duration_min": 8.13
+            },
+            {
+              "at": "2026-11-24T20:52:21-05:00",
+              "result": "deferred",
+              "task_id": "T-14692",
+              "duration_min": 6.9
+            },
+            {
+              "at": "2026-11-24T21:01:19-05:00",
+              "result": "deferred",
+              "task_id": "T-14852",
+              "duration_min": 2.33
+            },
+            {
+              "at": "2026-11-24T21:05:59-05:00",
+              "result": "success",
+              "task_id": "T-14853",
+              "duration_min": 6.98
+            },
+            {
+              "at": "2026-11-24T21:06:39-05:00",
+              "result": "success",
+              "task_id": "T-14855",
+              "duration_min": 5.0
+            },
+            {
+              "at": "2026-11-24T21:10:49-05:00",
+              "result": "success",
+              "task_id": "T-14772",
+              "duration_min": 16.67
+            },
+            {
+              "at": "2026-11-24T21:11:31-05:00",
+              "result": "deferred",
+              "task_id": "T-14851",
+              "duration_min": 12.53
+            },
+            {
+              "at": "2026-11-24T21:11:31-05:00",
+              "result": "deferred",
+              "task_id": "T-14875",
+              "duration_min": 3.23
+            },
+            {
+              "at": "2026-11-24T21:14:35-05:00",
+              "result": "deferred",
+              "task_id": "T-14878",
+              "duration_min": 3.32
+            }
+          ]
+        }
+      },
+      "cost_limits": "Daily Codex budget; cloud and headless lanes; Auto-review may block some shell commands"
+    },
+    "Gemini": {
+      "version": null,
+      "version_at": null,
+      "skills": {
+        "coding_prs": {
+          "score": 71.3,
+          "successes": 149,
+          "failures": 48,
+          "blocked": 12,
+          "verify_pass": 149,
+          "verify_total": 209,
+          "verify_pass_rate": 0.713,
+          "median_time_min": 0.97,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [
+            "run ended MISSING",
+            "run ended FAILED",
+            "verify failed after RUN_OK"
+          ],
+          "last_tried": "2026-11-23T21:18:56-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-21T02:34:51-05:00",
+              "result": "success",
+              "task_id": "T-9689",
+              "duration_min": 7.22
+            },
+            {
+              "at": "2026-11-21T03:02:14-05:00",
+              "result": "blocked",
+              "task_id": "T-9728",
+              "duration_min": 2.2
+            },
+            {
+              "at": "2026-11-21T06:35:48-05:00",
+              "result": "success",
+              "task_id": "T-9915",
+              "duration_min": 3.68
+            },
+            {
+              "at": "2026-11-21T06:40:08-05:00",
+              "result": "success",
+              "task_id": "T-9916",
+              "duration_min": 4.18
+            },
+            {
+              "at": "2026-11-21T07:04:58-05:00",
+              "result": "success",
+              "task_id": "T-9930",
+              "duration_min": 6.58
+            },
+            {
+              "at": "2026-11-21T07:28:19-05:00",
+              "result": "success",
+              "task_id": "T-9964",
+              "duration_min": 6.62
+            },
+            {
+              "at": "2026-11-21T07:33:42-05:00",
+              "result": "success",
+              "task_id": "T-9965",
+              "duration_min": 6.37
+            },
+            {
+              "at": "2026-11-21T07:45:18-05:00",
+              "result": "success",
+              "task_id": "T-9917",
+              "duration_min": 0.95
+            },
+            {
+              "at": "2026-11-21T07:48:00-05:00",
+              "result": "blocked",
+              "task_id": "T-9921",
+              "duration_min": 0.85
+            },
+            {
+              "at": "2026-11-21T07:54:41-05:00",
+              "result": "success",
+              "task_id": "T-9991",
+              "duration_min": 1.45
+            },
+            {
+              "at": "2026-11-21T07:55:53-05:00",
+              "result": "blocked",
+              "task_id": "T-9922",
+              "duration_min": 0.57
+            },
+            {
+              "at": "2026-11-21T07:57:18-05:00",
+              "result": "blocked",
+              "task_id": "T-10006",
+              "duration_min": 0.58
+            },
+            {
+              "at": "2026-11-21T16:41:44-05:00",
+              "result": "success",
+              "task_id": "T-10886",
+              "duration_min": 7.62
+            },
+            {
+              "at": "2026-11-21T17:30:51-05:00",
+              "result": "success",
+              "task_id": "T-10887",
+              "duration_min": 7.42
+            },
+            {
+              "at": "2026-11-22T07:11:48-05:00",
+              "result": "fail",
+              "task_id": "T-11649",
+              "duration_min": 0.5
+            },
+            {
+              "at": "2026-11-22T07:12:10-05:00",
+              "result": "blocked",
+              "task_id": "T-11645",
+              "duration_min": 0.85
+            },
+            {
+              "at": "2026-11-22T07:12:13-05:00",
+              "result": "success",
+              "task_id": "T-11646",
+              "duration_min": 0.88
+            },
+            {
+              "at": "2026-11-23T21:04:23-05:00",
+              "result": "blocked",
+              "task_id": "T-12678",
+              "duration_min": 1.15
+            },
+            {
+              "at": "2026-11-23T21:17:36-05:00",
+              "result": "blocked",
+              "task_id": "T-12639",
+              "duration_min": 0.95
+            },
+            {
+              "at": "2026-11-23T21:18:56-05:00",
+              "result": "success",
+              "task_id": "T-12640",
+              "duration_min": 0.72
+            }
+          ]
+        },
+        "research": {
+          "score": 73.6,
+          "successes": 89,
+          "failures": 12,
+          "blocked": 20,
+          "verify_pass": 89,
+          "verify_total": 133,
+          "verify_pass_rate": 0.669,
+          "median_time_min": 2.1,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [
+            "run ended MISSING",
+            "verify failed after RUN_OK",
+            "t1075u Nov 20 9:23 PM ET retry: T-2454 analysis VERIFY PASS",
+            "T-2455 research VERIFY PASS",
+            "T-2452 SafeDose tests draft PR #574 VERIFY PASS",
+            "T-2453 Vouch tests draft PR #131 VERIFY PASS",
+            "quota detector fixed (narrative 429s are not a live hit)",
+            "cap 3, stagger 3 min, preflight required"
+          ],
+          "last_tried": "2026-11-24T19:37:02-05:00",
+          "last_result": "deferred",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-22T07:41:09-05:00",
+              "result": "deferred",
+              "task_id": "T-11685",
+              "duration_min": 1.35
+            },
+            {
+              "at": "2026-11-22T09:12:58-05:00",
+              "result": "deferred",
+              "task_id": "T-11774",
+              "duration_min": 0.47
+            },
+            {
+              "at": "2026-11-22T11:02:36-05:00",
+              "result": "success",
+              "task_id": "T-11869",
+              "duration_min": 1.4
+            },
+            {
+              "at": "2026-11-22T13:15:55-05:00",
+              "result": "fail",
+              "task_id": "T-11985",
+              "duration_min": 1.85
+            },
+            {
+              "at": "2026-11-23T07:27:10-05:00",
+              "result": "fail",
+              "task_id": "T-12313",
+              "duration_min": 2.1
+            },
+            {
+              "at": "2026-11-23T19:15:42-05:00",
+              "result": "success",
+              "task_id": "T-12422",
+              "duration_min": 1.42
+            },
+            {
+              "at": "2026-11-23T21:34:25-05:00",
+              "result": "deferred",
+              "task_id": "T-12917",
+              "duration_min": 0.95
+            },
+            {
+              "at": "2026-11-23T23:08:05-05:00",
+              "result": "deferred",
+              "task_id": "T-13025",
+              "duration_min": 0.68
+            },
+            {
+              "at": "2026-11-23T23:39:55-05:00",
+              "result": "deferred",
+              "task_id": "T-13075",
+              "duration_min": 0.53
+            },
+            {
+              "at": "2026-11-24T00:08:03-05:00",
+              "result": "success",
+              "task_id": "T-13090",
+              "duration_min": 1.38
+            },
+            {
+              "at": "2026-11-24T00:08:17-05:00",
+              "result": "fail",
+              "task_id": "T-13089",
+              "duration_min": 1.65
+            },
+            {
+              "at": "2026-11-24T00:10:29-05:00",
+              "result": "success",
+              "task_id": "T-13091",
+              "duration_min": 1.57
+            },
+            {
+              "at": "2026-11-24T00:13:04-05:00",
+              "result": "success",
+              "task_id": "T-13089",
+              "duration_min": 0.45
+            },
+            {
+              "at": "2026-11-24T03:46:36-05:00",
+              "result": "success",
+              "task_id": "T-13197",
+              "duration_min": 1.63
+            },
+            {
+              "at": "2026-11-24T08:47:36-05:00",
+              "result": "deferred",
+              "task_id": "T-13258",
+              "duration_min": 0.57
+            },
+            {
+              "at": "2026-11-24T08:47:52-05:00",
+              "result": "deferred",
+              "task_id": "T-13253",
+              "duration_min": 0.83
+            },
+            {
+              "at": "2026-11-24T09:57:33-05:00",
+              "result": "deferred",
+              "task_id": "T-13472",
+              "duration_min": 0.43
+            },
+            {
+              "at": "2026-11-24T12:50:41-05:00",
+              "result": "deferred",
+              "task_id": "T-13618",
+              "duration_min": 0.7
+            },
+            {
+              "at": "2026-11-24T16:55:51-05:00",
+              "result": "deferred",
+              "task_id": "T-14021",
+              "duration_min": 1.28
+            },
+            {
+              "at": "2026-11-24T19:37:02-05:00",
+              "result": "deferred",
+              "task_id": "T-14286",
+              "duration_min": 1.48
+            }
+          ]
+        },
+        "browser_web": {
+          "score": 100.0,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 1,
+          "verify_total": 1,
+          "verify_pass_rate": 1.0,
+          "median_time_min": 0.42,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": "2026-11-22T07:40:16-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-22T07:40:16-05:00",
+              "result": "success",
+              "task_id": "T-11691",
+              "duration_min": 0.42
+            }
+          ]
+        },
+        "email_gmail": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "sheets_drive": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "linear": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "linkedin": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "writing": {
+          "score": 71.4,
+          "successes": 5,
+          "failures": 0,
+          "blocked": 2,
+          "verify_pass": 5,
+          "verify_total": 7,
+          "verify_pass_rate": 0.714,
+          "median_time_min": 0.77,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [
+            "t1075u Nov 20 9:23 PM ET retry: T-2454 analysis VERIFY PASS",
+            "T-2455 research VERIFY PASS",
+            "T-2452 SafeDose tests draft PR #574 VERIFY PASS",
+            "T-2453 Vouch tests draft PR #131 VERIFY PASS",
+            "quota detector fixed (narrative 429s are not a live hit)",
+            "cap 3, stagger 3 min, preflight required"
+          ],
+          "last_tried": "2026-11-23T21:19:04-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T16:52:42-05:00",
+              "result": "blocked",
+              "task_id": "T-1800",
+              "duration_min": 0.42
+            },
+            {
+              "at": "2026-11-20T16:53:03-05:00",
+              "result": "blocked",
+              "task_id": "T-1807",
+              "duration_min": 0.77
+            },
+            {
+              "at": "2026-11-20T16:53:07-05:00",
+              "result": "success",
+              "task_id": "T-1806",
+              "duration_min": 0.83
+            },
+            {
+              "at": "2026-11-22T07:12:04-05:00",
+              "result": "success",
+              "task_id": "T-11647",
+              "duration_min": 0.72
+            },
+            {
+              "at": "2026-11-22T07:12:12-05:00",
+              "result": "success",
+              "task_id": "T-11648",
+              "duration_min": 0.85
+            },
+            {
+              "at": "2026-11-23T21:18:55-05:00",
+              "result": "success",
+              "task_id": "T-12642",
+              "duration_min": 0.68
+            },
+            {
+              "at": "2026-11-23T21:19:04-05:00",
+              "result": "success",
+              "task_id": "T-12641",
+              "duration_min": 0.83
+            }
+          ]
+        },
+        "ops_scripts": {
+          "score": 72.3,
+          "successes": 159,
+          "failures": 38,
+          "blocked": 23,
+          "verify_pass": 159,
+          "verify_total": 221,
+          "verify_pass_rate": 0.719,
+          "median_time_min": 1.1,
+          "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)",
+          "known_blockers": [
+            "run ended MISSING",
+            "verify failed after RUN_OK",
+            "run ended FAILED",
+            "t1075u Nov 20 9:23 PM ET retry: T-2454 analysis VERIFY PASS",
+            "T-2455 research VERIFY PASS",
+            "T-2452 SafeDose tests draft PR #574 VERIFY PASS",
+            "T-2453 Vouch tests draft PR #131 VERIFY PASS",
+            "quota detector fixed (narrative 429s are not a live hit)",
+            "cap 3, stagger 3 min, preflight required",
+            "earlier GP-1/GP-3 first-pass reviews also passed"
+          ],
+          "last_tried": "2026-11-24T20:40:48-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T07:07:23-05:00",
+              "result": "success",
+              "task_id": "T-13210",
+              "duration_min": 0.63
+            },
+            {
+              "at": "2026-11-24T07:07:31-05:00",
+              "result": "success",
+              "task_id": "T-13206",
+              "duration_min": 0.78
+            },
+            {
+              "at": "2026-11-24T08:47:44-05:00",
+              "result": "success",
+              "task_id": "T-13264",
+              "duration_min": 0.7
+            },
+            {
+              "at": "2026-11-24T09:01:04-05:00",
+              "result": "fail",
+              "task_id": "T-13147",
+              "duration_min": 2.23
+            },
+            {
+              "at": "2026-11-24T09:59:39-05:00",
+              "result": "success",
+              "task_id": "T-13147",
+              "duration_min": 0.58
+            },
+            {
+              "at": "2026-11-24T10:17:37-05:00",
+              "result": "success",
+              "task_id": "T-13489",
+              "duration_min": 0.87
+            },
+            {
+              "at": "2026-11-24T10:42:35-05:00",
+              "result": "success",
+              "task_id": "T-13518",
+              "duration_min": 0.47
+            },
+            {
+              "at": "2026-11-24T11:11:09-05:00",
+              "result": "success",
+              "task_id": "T-13554",
+              "duration_min": 0.77
+            },
+            {
+              "at": "2026-11-24T11:38:13-05:00",
+              "result": "success",
+              "task_id": "T-13587",
+              "duration_min": 0.88
+            },
+            {
+              "at": "2026-11-24T11:38:18-05:00",
+              "result": "success",
+              "task_id": "T-13586",
+              "duration_min": 0.97
+            },
+            {
+              "at": "2026-11-24T12:48:10-05:00",
+              "result": "success",
+              "task_id": "T-13615",
+              "duration_min": 0.67
+            },
+            {
+              "at": "2026-11-24T13:18:54-05:00",
+              "result": "fail",
+              "task_id": "T-13658",
+              "duration_min": 1.15
+            },
+            {
+              "at": "2026-11-24T13:22:08-05:00",
+              "result": "fail",
+              "task_id": "T-13658",
+              "duration_min": 0.65
+            },
+            {
+              "at": "2026-11-24T13:25:29-05:00",
+              "result": "fail",
+              "task_id": "T-13658",
+              "duration_min": 0.4
+            },
+            {
+              "at": "2026-11-24T13:25:29-05:00",
+              "result": "fail",
+              "task_id": "T-13658",
+              "duration_min": 0.4
+            },
+            {
+              "at": "2026-11-24T13:50:36-05:00",
+              "result": "success",
+              "task_id": "T-13678",
+              "duration_min": 1.55
+            },
+            {
+              "at": "2026-11-24T16:55:45-05:00",
+              "result": "success",
+              "task_id": "T-14020",
+              "duration_min": 1.18
+            },
+            {
+              "at": "2026-11-24T17:29:44-05:00",
+              "result": "success",
+              "task_id": "T-14033",
+              "duration_min": 1.12
+            },
+            {
+              "at": "2026-11-24T20:05:20-05:00",
+              "result": "success",
+              "task_id": "T-14371",
+              "duration_min": 0.82
+            },
+            {
+              "at": "2026-11-24T20:40:48-05:00",
+              "result": "success",
+              "task_id": "T-14649",
+              "duration_min": 0.63
+            }
+          ]
+        }
+      },
+      "cost_limits": "Google AI Pro; hard cap 3 staggered jobs; GEMINI_QUOTA.txt gates the lane (out until Nov 28 2026 as of Nov 24)"
+    },
+    "Instinct": {
+      "version": null,
+      "version_at": null,
+      "skills": {
+        "coding_prs": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [
+            "cloud browser cannot install extensions",
+            "final join submit publishes"
+          ],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "research": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [
+            "5 min"
+          ],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "browser_web": {
+          "score": 88.9,
+          "successes": 40,
+          "failures": 2,
+          "blocked": 3,
+          "verify_pass": 40,
+          "verify_total": 153,
+          "verify_pass_rate": 0.261,
+          "median_time_min": 2.84,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [
+            "verify failed after RUN_OK",
+            "run ended MISSING",
+            "SUCCESS with nothing done: Agent busy",
+            "blocked results are never PASS",
+            "7 min",
+            "Railway skipped (new question)",
+            "waited 4h on a Google SMS code",
+            "roles skipped",
+            "Lever verification on both routes",
+            "Lever application verification"
+          ],
+          "last_tried": "2026-11-24T21:11:16-05:00",
+          "last_result": "deferred",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T08:26:19-05:00",
+              "result": "success",
+              "task_id": "T-13261",
+              "duration_min": 3.4
+            },
+            {
+              "at": "2026-11-24T09:15:47-05:00",
+              "result": "success",
+              "task_id": "T-13349",
+              "duration_min": 4.22
+            },
+            {
+              "at": "2026-11-24T12:36:06-05:00",
+              "result": "success",
+              "task_id": "T-13611",
+              "duration_min": 3.82
+            },
+            {
+              "at": "2026-11-24T14:40:53-05:00",
+              "result": "success",
+              "task_id": "T-13792",
+              "duration_min": 2.68
+            },
+            {
+              "at": "2026-11-24T14:43:54-05:00",
+              "result": "success",
+              "task_id": "T-13795",
+              "duration_min": 3.43
+            },
+            {
+              "at": "2026-11-24T16:32:43-05:00",
+              "result": "success",
+              "task_id": "T-13994",
+              "duration_min": 2.85
+            },
+            {
+              "at": "2026-11-24T16:33:06-05:00",
+              "result": "success",
+              "task_id": "T-13993",
+              "duration_min": 3.23
+            },
+            {
+              "at": "2026-11-24T16:35:30-05:00",
+              "result": "deferred",
+              "task_id": "T-14002",
+              "duration_min": 3.2
+            },
+            {
+              "at": "2026-11-24T16:36:03-05:00",
+              "result": "deferred",
+              "task_id": "T-14001",
+              "duration_min": 3.77
+            },
+            {
+              "at": "2026-11-24T16:46:18-05:00",
+              "result": "success",
+              "task_id": "T-14016",
+              "duration_min": 3.22
+            },
+            {
+              "at": "2026-11-24T16:46:41-05:00",
+              "result": "success",
+              "task_id": "T-14015",
+              "duration_min": 3.62
+            },
+            {
+              "at": "2026-11-24T16:55:00-05:00",
+              "result": "success",
+              "task_id": "T-14019",
+              "duration_min": 2.9
+            },
+            {
+              "at": "2026-11-24T16:55:08-05:00",
+              "result": "deferred",
+              "task_id": "T-14018",
+              "duration_min": 3.05
+            },
+            {
+              "at": "2026-11-24T17:06:23-05:00",
+              "result": "success",
+              "task_id": "T-14024",
+              "duration_min": 2.97
+            },
+            {
+              "at": "2026-11-24T17:06:56-05:00",
+              "result": "success",
+              "task_id": "T-14025",
+              "duration_min": 3.52
+            },
+            {
+              "at": "2026-11-24T17:49:55-05:00",
+              "result": "deferred",
+              "task_id": "T-14043",
+              "duration_min": 3.35
+            },
+            {
+              "at": "2026-11-24T20:55:01-05:00",
+              "result": "deferred",
+              "task_id": "T-14825",
+              "duration_min": 0.0
+            },
+            {
+              "at": "2026-11-24T21:00:17-05:00",
+              "result": "deferred",
+              "task_id": "T-14859",
+              "duration_min": 0.0
+            },
+            {
+              "at": "2026-11-24T21:06:57-05:00",
+              "result": "deferred",
+              "task_id": "T-14885",
+              "duration_min": 0.0
+            },
+            {
+              "at": "2026-11-24T21:11:16-05:00",
+              "result": "deferred",
+              "task_id": "T-14926",
+              "duration_min": 0.02
+            }
+          ]
+        },
+        "email_gmail": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "sheets_drive": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "linear": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "linkedin": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "writing": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [
+            "Drafts must stay unsent"
+          ],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "ops_scripts": {
+          "score": 50.0,
+          "successes": 4,
+          "failures": 0,
+          "blocked": 4,
+          "verify_pass": 4,
+          "verify_total": 8,
+          "verify_pass_rate": 0.5,
+          "median_time_min": 1.75,
+          "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane",
+          "known_blockers": [
+            "backfill",
+            "Browser resume uploads can fail",
+            "cannot place phone calls",
+            "some roles need a degree, a new account, or a missing answer",
+            "Nov16: street-address forms (MartianCraft), 0-byte resume file on Utility upload, EQUS captcha expired twice",
+            "Nov 16 PM: browser file uploads fail on Utility, Tapcart, Ladder, Ucardia",
+            "Python suite needs unlocked OS credential store",
+            "no Mac demo access",
+            "7 min",
+            "24 min",
+            "26-27 min",
+            "Ashby upload/spam for Instinct",
+            "needs phone code from Rodney"
+          ],
+          "last_tried": "2026-11-23T21:21:07-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T05:26:37-05:00",
+              "result": "blocked",
+              "task_id": "T-1048",
+              "duration_min": 3.15
+            },
+            {
+              "at": "2026-11-20T05:26:40-05:00",
+              "result": "blocked",
+              "task_id": "T-1047",
+              "duration_min": 3.2
+            },
+            {
+              "at": "2026-11-20T08:21:24-05:00",
+              "result": "blocked",
+              "task_id": "T-987",
+              "duration_min": 5.12
+            },
+            {
+              "at": "2026-11-20T11:51:33-05:00",
+              "result": "success",
+              "task_id": "T-1460",
+              "duration_min": 2.18
+            },
+            {
+              "at": "2026-11-21T10:04:00-05:00",
+              "result": "success",
+              "task_id": "T-10151",
+              "duration_min": 1.32
+            },
+            {
+              "at": "2026-11-22T00:04:01-05:00",
+              "result": "blocked",
+              "task_id": "T-11351",
+              "duration_min": 0.67
+            },
+            {
+              "at": "2026-11-23T21:19:00-05:00",
+              "result": "success",
+              "task_id": "T-12203",
+              "duration_min": 0.73
+            },
+            {
+              "at": "2026-11-23T21:21:07-05:00",
+              "result": "success",
+              "task_id": "T-12271",
+              "duration_min": 0.82
+            }
+          ]
+        }
+      },
+      "cost_limits": "iMessage handoff; LinkedIn and recruiter replies; not a Mini CLI lane"
+    },
+    "Dots": {
+      "version": null,
+      "version_at": null,
+      "skills": {
+        "coding_prs": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "research": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [
+            "Not for applying, contacting people, accounts, or posts",
+            "D4 reply incomplete (truncated long message)",
+            "SAF-311 tight filter ($200k+, 7 days) found only 1 of 10",
+            "Nov16 SAF-331..335 acked 5:21 PM, no results by 5:50 deadline or 6:33 PM",
+            "nudged narrower",
+            "rates hidden on Arc",
+            "1 min"
+          ],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "browser_web": {
+          "score": 100.0,
+          "successes": 109,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 109,
+          "verify_total": 212,
+          "verify_pass_rate": 0.514,
+          "median_time_min": 3.04,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [
+            "3/4 roles failed filters",
+            "none"
+          ],
+          "last_tried": "2026-11-24T21:15:15-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-24T19:20:34-05:00",
+              "result": "success",
+              "task_id": "T-14138",
+              "duration_min": 5.95
+            },
+            {
+              "at": "2026-11-24T19:26:41-05:00",
+              "result": "success",
+              "task_id": "T-14220",
+              "duration_min": 2.6
+            },
+            {
+              "at": "2026-11-24T19:27:09-05:00",
+              "result": "deferred",
+              "task_id": "T-14221",
+              "duration_min": 3.07
+            },
+            {
+              "at": "2026-11-24T19:37:38-05:00",
+              "result": "success",
+              "task_id": "T-14285",
+              "duration_min": 2.1
+            },
+            {
+              "at": "2026-11-24T19:38:33-05:00",
+              "result": "success",
+              "task_id": "T-14284",
+              "duration_min": 3.02
+            },
+            {
+              "at": "2026-11-24T19:49:35-05:00",
+              "result": "success",
+              "task_id": "T-14301",
+              "duration_min": 2.63
+            },
+            {
+              "at": "2026-11-24T19:50:10-05:00",
+              "result": "success",
+              "task_id": "T-14300",
+              "duration_min": 3.23
+            },
+            {
+              "at": "2026-11-24T20:02:39-05:00",
+              "result": "success",
+              "task_id": "T-14343",
+              "duration_min": 2.33
+            },
+            {
+              "at": "2026-11-24T20:03:12-05:00",
+              "result": "success",
+              "task_id": "T-14342",
+              "duration_min": 2.88
+            },
+            {
+              "at": "2026-11-24T20:24:45-05:00",
+              "result": "success",
+              "task_id": "T-14468",
+              "duration_min": 3.0
+            },
+            {
+              "at": "2026-11-24T20:25:04-05:00",
+              "result": "success",
+              "task_id": "T-14467",
+              "duration_min": 3.33
+            },
+            {
+              "at": "2026-11-24T20:35:23-05:00",
+              "result": "success",
+              "task_id": "T-14581",
+              "duration_min": 2.67
+            },
+            {
+              "at": "2026-11-24T20:37:29-05:00",
+              "result": "deferred",
+              "task_id": "T-14582",
+              "duration_min": 4.75
+            },
+            {
+              "at": "2026-11-24T20:46:53-05:00",
+              "result": "success",
+              "task_id": "T-14675",
+              "duration_min": 3.27
+            },
+            {
+              "at": "2026-11-24T20:47:20-05:00",
+              "result": "success",
+              "task_id": "T-14674",
+              "duration_min": 3.73
+            },
+            {
+              "at": "2026-11-24T20:57:02-05:00",
+              "result": "success",
+              "task_id": "T-14770",
+              "duration_min": 2.97
+            },
+            {
+              "at": "2026-11-24T21:06:01-05:00",
+              "result": "success",
+              "task_id": "T-14874",
+              "duration_min": 2.6
+            },
+            {
+              "at": "2026-11-24T21:06:50-05:00",
+              "result": "success",
+              "task_id": "T-14873",
+              "duration_min": 3.43
+            },
+            {
+              "at": "2026-11-24T21:06:57-05:00",
+              "result": "deferred",
+              "task_id": "T-14886",
+              "duration_min": 0.0
+            },
+            {
+              "at": "2026-11-24T21:15:15-05:00",
+              "result": "success",
+              "task_id": "T-14927",
+              "duration_min": 4.0
+            }
+          ]
+        },
+        "email_gmail": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "sheets_drive": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "linear": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "linkedin": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [
+            "-"
+          ],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "writing": {
+          "score": 100.0,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 1,
+          "verify_total": 1,
+          "verify_pass_rate": 1.0,
+          "median_time_min": 1.78,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [
+            "backfill"
+          ],
+          "last_tried": "2026-11-20T01:18:10-05:00",
+          "last_result": "success",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T01:18:10-05:00",
+              "result": "success",
+              "task_id": "T-903",
+              "duration_min": 1.78
+            }
+          ]
+        },
+        "ops_scripts": {
+          "score": 0.0,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 2,
+          "verify_pass": 0,
+          "verify_total": 2,
+          "verify_pass_rate": 0.0,
+          "median_time_min": 9.76,
+          "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go",
+          "known_blockers": [
+            "backfill",
+            "2 min",
+            "-",
+            "Google sign-in alert paused Dice"
+          ],
+          "last_tried": "2026-11-20T05:40:56-05:00",
+          "last_result": "blocked",
+          "status": "current",
+          "history": [
+            {
+              "at": "2026-11-20T05:25:31-05:00",
+              "result": "blocked",
+              "task_id": "T-1046",
+              "duration_min": 2.05
+            },
+            {
+              "at": "2026-11-20T05:40:56-05:00",
+              "result": "blocked",
+              "task_id": "T-1045",
+              "duration_min": 17.47
+            }
+          ]
+        }
+      },
+      "cost_limits": "iMessage handoff; outreach batches; FormerCo/PartnerCo are no-go"
+    },
+    "Muse": {
+      "version": null,
+      "version_at": null,
+      "skills": {
+        "coding_prs": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "research": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "browser_web": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "email_gmail": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "sheets_drive": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "linear": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [
+            "no Linear, writing only"
+          ],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "linkedin": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "imessage": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        },
+        "writing": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [
+            "Writing only",
+            "never sign-ins",
+            "can invent facts not in the brief",
+            "Nov16 batch: added unsupported claims in 4 of 7 (sign-in vs unlock, ownership scope, recruiter-outreach assumption)"
+          ],
+          "last_tried": null,
+          "last_result": "success",
+          "status": "STALE",
+          "history": []
+        },
+        "ops_scripts": {
+          "score": null,
+          "successes": 0,
+          "failures": 0,
+          "blocked": 0,
+          "verify_pass": 0,
+          "verify_total": 0,
+          "verify_pass_rate": null,
+          "median_time_min": null,
+          "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane",
+          "known_blockers": [],
+          "last_tried": null,
+          "last_result": null,
+          "status": "untried",
+          "history": []
+        }
+      },
+      "cost_limits": "Computer-use / email probe lane; not a standing Mini dispatcher lane"
+    }
+  },
+  "retests_queued": []
+}

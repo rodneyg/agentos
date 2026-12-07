@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.exampleowner.agentqueue.claude-batch1-report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__HOME__/agent-queue/projects/claude-onboarding/batch1-20261124/write_final_report.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/agent-queue/projects/claude-onboarding/batch1-20261124</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>16</integer>
+    <key>Minute</key>
+    <integer>25</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/agent-queue/projects/claude-onboarding/batch1-20261124/report-oneshot.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/agent-queue/projects/claude-onboarding/batch1-20261124/report-oneshot.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    <key>TZ</key>
+    <string>America/Detroit</string>
+    <key>AGENT_QUEUE</key>
+    <string>__HOME__/agent-queue</string>
+    <key>BROWSER</key>
+    <string>/usr/bin/true</string>
+  </dict>
+</dict>
+</plist>

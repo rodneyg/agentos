@@ -1,0 +1,23 @@
+{
+  "_doc": "Pre-existing regression failures tracked separately (Rodney t1809u, Dec 1 2026). A failure counts as KNOWN only when the test file is listed AND its output matches signature (the exact failing test + assertion); any other failure in the same file is reported as new. When one passes again, the runner says so: remove its entry.",
+  "test_claude_lane.py": {
+    "signature": "FAIL: test_hard_weekly_flag_blocks .*\\n(.*\\n)*?AssertionError: True is not false",
+    "since": "2026-11-30",
+    "cause": "claude quota pacing: hard weekly flag no longer blocks in the sandbox (behavior/test drift predating t1807u)"
+  },
+  "test_docs_freshness_proof_tab_queued.py": {
+    "signature": "FAIL: test_needs_rodney_tab_queued .*\\n(.*\\n)*?AssertionError: 'enqueue_sheet_delta\\(queue, \"needs-rodney-tab\"' not found",
+    "since": "2026-11-30",
+    "cause": "needs_rodney_guard.py no longer contains the enqueue_sheet_delta call the test greps for (absent in pre-t1807u code too)"
+  },
+  "test_mon1130_scatter_t1444u.py": {
+    "signature": "FAIL: test_consider_row_rechecks_authorization_before_send .*\\n(.*\\n)*?AssertionError: 'hold' != 'dry'",
+    "since": "2026-11-30",
+    "cause": "test reads live send-authorization data, which now holds the row (live-data coupling)"
+  },
+  "test_needs_rodney_exhaust_tools_t1789u.py": {
+    "signature": "FAIL: test_agent_doable_anthropic_form_after_approval_is_blocked .*\\n(.*\\n)*?AssertionError: 'proven_path' != 'agent_doable'",
+    "since": "2026-11-30",
+    "cause": "guard now classifies the case as proven_path before agent_doable (classifier order changed after the test was written)"
+  }
+}

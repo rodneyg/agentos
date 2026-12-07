@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "always_block_names": [],
+  "always_block_orgs": [],
+  "interview_hold": [],
+  "job_campaign": {
+    "max_posting_age_months": 3,
+    "salary_floor_usd": 0,
+    "desired_salary_answer_usd": 0,
+    "company_cap": 0,
+    "location": "",
+    "min_seniority": "",
+    "skip_if_required": [
+      "intro_video",
+      "home_address",
+      "phone"
+    ]
+  },
+  "outreach_extra_exclude": [],
+  "bcc_only_names": [],
+  "never_disclose_patterns": [
+    "\\bL\\.?L\\.?C\\b",
+    "exampleproduct\\s*pro"
+  ],
+  "local_path_pattern": "(/Users/|/private/|/tmp/|~/|file://|agent-queue/)",
+  "blackout_windows": [],
+  "meeting_pause_before_min": 10,
+  "meeting_pause_after_min": 5,
+  "disk_floor_gb": 10,
+  "require_rodney_kinds": [
+    "payment",
+    "purchase",
+    "public_post",
+    "x_post",
+    "linkedin_post",
+    "reddit_post",
+    "legal_commitment"
+  ],
+  "require_rodney_flags": [
+    "investor_catchup",
+    "binding_commitment",
+    "personal_detail_required"
+  ],
+  "recruiter_reply_policy": "routine_scheduling_ok",
+  "offer_timezone": "America/Detroit",
+  "application_channel_kill": false,
+  "scheduled_send": {
+    "tz": "America/Detroit",
+    "start_hour": 6,
+    "start_minute": 0,
+    "end_hour": 7,
+    "end_minute": 30,
+    "forbidden_minutes": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "reserved": [],
+    "hourly_cap": 20,
+    "window_hourly_cap": 33,
+    "day_end_hour": 17,
+    "note": "Configure private scheduling values through a local ignored override."
+  },
+  "holiday_greeting": {
+    "line": "Happy Holidays! Hope you're well.",
+    "start_month": 11,
+    "start_day": 26,
+    "end_month": 1,
+    "end_day": 2
+  },
+  "approval_ref_pattern": "^t\\d+u$",
+  "duplicate_window_hours": {
+    "slack": 6,
+    "alert": 6,
+    "default": 0
+  }
+}

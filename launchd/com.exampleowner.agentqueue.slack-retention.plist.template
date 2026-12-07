@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.slack-retention</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__HOME__/agent-queue/tools/slack_retention.py</string>
+    <string>--queue</string>
+    <string>__HOME__/agent-queue</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AGENT_QUEUE</key><string>__HOME__/agent-queue</string>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin</string>
+    <key>TZ</key><string>America/Detroit</string>
+  </dict>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><false/>
+  <key>Nice</key><integer>15</integer>
+  <key>LowPriorityIO</key><true/>
+  <key>WorkingDirectory</key><string>__HOME__/agent-queue</string>
+  <key>StandardOutPath</key><string>__HOME__/agent-queue/slack-retention.stdout.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/agent-queue/slack-retention.stderr.log</string>
+</dict>
+</plist>

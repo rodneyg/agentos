@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/Detroit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      # tests/ is not exported by agent-os-sync. When live tools change a
+      # test contract, land a tests-only PR to main so the rolling sync PR stays green.
+      - name: Offline regression suite
+        env:
+          AQ_ROOT: ${{ github.workspace }}
+          AQ_TEST_OFFLINE: '1'
+          AI_DECIDE_MOCK: '1'
+          AQ_TEST_NO_NETWORK: '1'
+        run: python3 tests/regressions/_runner.py --quiet --timeout 120
+      - name: Generated documentation check
+        run: python3 tools/gen_docs.py --check --no-live
+      - name: Core offline tests
+        env:
+          AQ_ROOT: ${{ github.workspace }}
+          AQ_TEST_OFFLINE: '1'
+          AI_DECIDE_MOCK: '1'
+          AQ_TEST_NO_NETWORK: '1'
+        run: |
+          python3 tests/test_constraints.py
+          python3 tools/test_ai_decide.py
+          python3 tools/test_capability_routes.py
+          python3 tools/test_agent_memory_sync.py
+          python3 tools/test_capacity_guardian.py
+          python3 tools/test_pipeline_ahead.py
+          python3 tools/test_stage_audit_skip.py
+          python3 tools/test_live_sync.py
+          python3 tools/test_advisor_loop.py

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.meetingguard</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/agent-queue/tools/meeting_guard.sh</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/agent-queue</string>
+  <key>StartInterval</key><integer>120</integer>
+  <key>RunAtLoad</key><true/>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key><string>__HOME__</string>
+    <key>AGENT_QUEUE</key><string>__HOME__/agent-queue</string>
+    <key>TZ</key><string>America/Detroit</string>
+  </dict>
+  <key>StandardOutPath</key><string>__HOME__/agent-queue/tools/meeting_guard.stdout.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/agent-queue/tools/meeting_guard.stderr.log</string>
+</dict>
+</plist>

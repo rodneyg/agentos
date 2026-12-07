@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.tiktok-login-retry</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>__HOME__/agent-queue/tiktok-sync-1124/tt_retry.sh</string></array>
+  <key>WorkingDirectory</key><string>__HOME__/agent-queue/tiktok-sync-1124</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>40</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>RunAtLoad</key><false/>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>__HOME__/agent-queue/tiktok-sync-1124/logs/launchd.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/agent-queue/tiktok-sync-1124/logs/launchd.log</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin</string>
+    <key>TZ</key><string>America/Detroit</string>
+    <key>BROWSER</key><string>/usr/bin/true</string>
+  </dict>
+</dict>
+</plist>

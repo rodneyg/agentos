@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.exampleowner.agentqueue.claude-pacer</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__HOME__/agent-queue/tools/claude_pacer.py</string>
+    <string>--queue</string>
+    <string>__HOME__/agent-queue</string>
+    <string>tick</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/agent-queue</string>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/agent-queue/dispatch/claude-pacer.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/agent-queue/dispatch/claude-pacer.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>TZ</key>
+    <string>America/Detroit</string>
+    <key>AGENT_QUEUE</key>
+    <string>__HOME__/agent-queue</string>
+    <key>BROWSER</key>
+    <string>/usr/bin/true</string>
+  </dict>
+</dict>
+</plist>

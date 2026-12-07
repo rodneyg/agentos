@@ -1,0 +1,7 @@
+{
+  "export_sanitize": [
+    ["/Users/your-login", "/Users/exampleowner"],
+    ["Your Full Name", "Example Owner", "i"],
+    ["you@example-mail.com", "owner@example.com", "i"]
+  ]
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/exampleowner</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.docs-freshness</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>/Users/exampleowner/agent-queue/tools/docs_freshness.py</string>
+		<string>--queue</string>
+		<string>/Users/exampleowner/agent-queue</string>
+		<string>--alert-if-stale</string>
+		<string>--write-proof-sheet</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>21</integer>
+			<key>Minute</key>
+			<integer>15</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>5</integer>
+			<key>Minute</key>
+			<integer>20</integer>
+		</dict>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/exampleowner/agent-queue/docs-freshness.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/exampleowner/agent-queue/docs-freshness.stdout.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/exampleowner/agent-queue</string>
+</dict>
+</plist>

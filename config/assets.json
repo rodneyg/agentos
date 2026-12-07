@@ -1,0 +1,24 @@
+{
+ "about": "t1484u asset inventory for operating_loop.py asset leverage. Tags are matched against opportunity text. Edit freely; strength 0.5 to 2.",
+ "assets": [
+  {"id": "safedose", "kind": "product", "name": "SafeDose", "tags": ["dose", "dosing", "medication", "peptide", "health app", "react native"], "strength": 1.2},
+  {"id": "vouch", "kind": "product", "name": "Vouch", "tags": ["chrome extension", "hn comment", "authorship", "ai detection", "browser extension"], "strength": 1.0},
+  {"id": "screenhawk", "kind": "product", "name": "ScreenHawk", "tags": ["screenshot", "screen monitoring", "openai", "screen capture"], "strength": 1.0},
+  {"id": "phantom", "kind": "product", "name": "Phantom", "tags": ["audio", "voice", "phantom-audio"], "strength": 0.8},
+  {"id": "safe", "kind": "product", "name": "Safe", "tags": ["imessage", "pgp", "encryption", "privacy", "ios app"], "strength": 1.2},
+  {"id": "site", "kind": "product", "name": "exampleowner site", "tags": ["portfolio", "landing page", "readme", "screenshots"], "strength": 0.7},
+  {"id": "ios", "kind": "experience", "name": "senior iOS and Swift", "tags": ["ios", "swift", "swiftui", "mobile", "app store", "xcode", "react native"], "strength": 1.8},
+  {"id": "ai-agents", "kind": "experience", "name": "AI agents and LLM tooling", "tags": ["ai agent", "agents", "llm", "openai", "mcp", "automation", "codex", "claude"], "strength": 1.8},
+  {"id": "payments", "kind": "experience", "name": "payments and Stripe", "tags": ["stripe", "payments", "checkout", "billing", "fintech", "crypto"], "strength": 1.2},
+  {"id": "a11y", "kind": "experience", "name": "accessibility audits (ADA, WCAG)", "tags": ["accessibility", "ada", "wcag", "a11y"], "strength": 1.0},
+  {"id": "hardware-field", "kind": "experience", "name": "hardware-in-the-field software", "tags": ["hardware", "drone", "robotics", "manufacturing", "iot", "firmware"], "strength": 1.2},
+  {"id": "investor-network", "kind": "relationship", "name": "Safe investor contacts and VC relationships", "tags": ["investor", "vc", "fund", "portfolio", "company-22", "company-21"], "strength": 1.2},
+  {"id": "company-25-alumni", "kind": "relationship", "name": "Company-25 and past-employer alumni network", "tags": ["company-25", "alumni", "former coworker", "coco"], "strength": 1.0},
+  {"id": "agent-queue", "kind": "internal_tool", "name": "agent-queue autonomous Mac Mini system", "tags": ["agent queue", "autonomous", "dispatcher", "workflow automation", "launchd", "orchestration"], "strength": 1.5},
+  {"id": "interview-prep-kit", "kind": "internal_tool", "name": "interview prep packages and exercises", "tags": ["interview", "mock interview", "technical exercise", "prep"], "strength": 0.8},
+  {"id": "rfp-matrix", "kind": "internal_tool", "name": "RFP requirement matrix builder", "tags": ["rfp", "proposal", "bid", "requirement matrix", "public sector", "procurement"], "strength": 1.2},
+  {"id": "ats-pipeline", "kind": "internal_tool", "name": "ATS application pipeline (Greenhouse, Ashby, Lever submitters)", "tags": ["greenhouse", "ashby", "lever", "ats", "job application"], "strength": 1.0},
+  {"id": "playwright-checks", "kind": "internal_tool", "name": "Playwright smoke and launch checks", "tags": ["playwright", "smoke test", "qa", "launch check", "e2e"], "strength": 1.0},
+  {"id": "copy-gate", "kind": "internal_tool", "name": "outreach copy and policy gates", "tags": ["outreach", "cold email", "deliverability", "copy"], "strength": 0.6}
+ ]
+}

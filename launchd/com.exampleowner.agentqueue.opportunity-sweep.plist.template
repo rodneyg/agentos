@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.opportunity-sweep</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>__HOME__/agent-queue/tools/launch_opportunity_sweep.sh</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/agent-queue</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>15</integer>
+			<key>Minute</key>
+			<integer>10</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>20</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>AGENT_QUEUE</key>
+		<string>__HOME__/agent-queue</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>__HOME__/agent-queue/opportunity-sweep.launchd.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/agent-queue/opportunity-sweep.launchd.log</string>
+</dict>
+</plist>

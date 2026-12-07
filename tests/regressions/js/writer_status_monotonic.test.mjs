@@ -1,0 +1,21 @@
+// t1287u: GSYNC F6126 replay. A stale "Ready (staged)" write must not regress a Done Board row.
+import { statusRegresses, dropStatusRegressions } from '../../../tools/sheets_code_writer.mjs';
+let fails = 0;
+const t = (c, m) => { if (!c) { fails++; console.error(m); } };
+t(statusRegresses('Done', 'Ready (staged)'), 'Done -> Ready (staged) must regress');
+t(statusRegresses('Done', 'In Progress'), 'Done -> In Progress must regress');
+t(statusRegresses('Done', 'Blocked'), 'Done is terminal (Blocked too)');
+t(statusRegresses('In Review', 'Todo'), 'In Review -> Todo must regress');
+t(!statusRegresses('Todo', 'Done'), 'forward is fine');
+t(!statusRegresses('In Progress', 'Blocked'), 'Blocked on an unfinished row is fine');
+t(!statusRegresses('Blocked', 'Todo'), 'leaving Blocked is fine');
+t(!statusRegresses('', 'Todo'), 'empty cell accepts anything');
+t(!statusRegresses('Applied', 'Rejected'), 'unknown vocab never dropped');
+t(!statusRegresses('Done', 'Done'), 'same status is not a regression');
+const grid = [['ID', 'Status', 'Notes'], ['F-1', 'Done', ''], ['F-2', 'Todo', '']];
+const w = [[2, 2, 'Ready (staged)'], [2, 3, 'note'], [3, 2, 'Done']];
+const r = dropStatusRegressions(w, grid, 2);
+t(r.keep.length === 2 && r.dropped.length === 1 && r.dropped[0].rn === 2 && r.dropped[0].cur === 'Done', 'drop only the regressing Status cell');
+t(dropStatusRegressions(w, grid, 2, true).keep.length === 3, 'allow_regress keeps all');
+t(dropStatusRegressions(w, grid, 0).keep.length === 3, 'non-Tasks tab untouched');
+console.log(fails ? 'FAIL' : 'OK'); process.exit(fails ? 1 : 0);

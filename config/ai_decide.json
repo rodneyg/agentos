@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "cheap_model": "gpt-4.1-mini",
+  "strong_model": "gpt-5-mini",
+  "strong_complexity_threshold": 4,
+  "escalation_confidence_threshold": 0.55,
+  "low_confidence_threshold": 0.55,
+  "max_escalations_per_day": 2,
+  "daily_cost_cap_usd": 0.5,
+  "monthly_cost_cap_usd": 10,
+  "max_calls_per_day": 40,
+  "timeout_seconds": 30,
+  "max_retries": 1,
+  "retry_backoff_seconds": 1,
+  "circuit_errors": 3,
+  "circuit_seconds": 3600,
+  "cache_ttl_seconds": 86400,
+  "repeated_failure_n": 3,
+  "discovery_window_k": 5,
+  "discovery_min_rate": 0.2,
+  "prioritization_band": 1.0,
+  "prices_per_million_tokens": {
+    "gpt-4.1-mini": {"input": 0.4, "output": 1.6},
+    "gpt-5-mini": {"input": 0.25, "output": 2.0}
+  },
+  "actions": {
+    "repeated_failure": ["keep_rule", "try_next_existing_response", "investigate"],
+    "discovery_decline": ["keep_rule", "retire_strategy", "try_alternative_strategy"],
+    "prioritization": ["keep_rule", "select_highest_value", "select_compounding"],
+    "opportunity_eval": ["reject", "advance_existing_stage", "defer_for_evidence"]
+  }
+}

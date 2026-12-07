@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/exampleowner</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.agent-os-sync</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/exampleowner/agent-queue/WatchdogRunner.app/Contents/MacOS/WatchdogRunner</string>
+		<string>--agent-os-sync</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>/Users/exampleowner/agent-queue/state/agent-os-sync/launchd.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/exampleowner/agent-queue/state/agent-os-sync/launchd.out.log</string>
+	<key>StartInterval</key>
+	<integer>86400</integer>
+	<key>ThrottleInterval</key>
+	<integer>600</integer>
+	<key>WatchPaths</key>
+	<array>
+		<string>/Users/exampleowner/agent-queue/tools</string>
+		<string>/Users/exampleowner/agent-queue/launch</string>
+		<string>/Users/exampleowner/agent-queue/agents</string>
+		<string>/Users/exampleowner/agent-queue/coordination</string>
+		<string>/Users/exampleowner/agent-queue/constraints</string>
+		<string>/Users/exampleowner/agent-queue/dispatch_pass.py</string>
+		<string>/Users/exampleowner/agent-queue/watchdog.sh</string>
+		<string>/Users/exampleowner/agent-queue/claude.sh</string>
+		<string>/Users/exampleowner/agent-queue/screen.sh</string>
+		<string>/Users/exampleowner/agent-queue/headless.sh</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/exampleowner/agent-queue</string>
+</dict>
+</plist>

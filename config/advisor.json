@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "component": "advisor_loop",
+  "description": "Advisor Loop config. Backends are tried in rank order; the first available and responsive one answers. Swapping models is an edit here, not code. Schema: config/advisor.schema.json, docs: docs/components/ADVISOR_LOOP.md.",
+  "enabled": true,
+  "selection": {
+    "rule": "highest_rank_available_responsive",
+    "health_ping": true,
+    "health_timeout_s": 120,
+    "fall_through_on": [
+      "unavailable",
+      "timeout",
+      "rate_limit",
+      "error"
+    ],
+    "mid_session_fallback": true
+  },
+  "backends": [
+    {
+      "rank": 1,
+      "name": "chatgpt_codex",
+      "label": "ChatGPT (Dots) most capable model via Codex CLI on Rodney's ChatGPT sign-in",
+      "type": "codex_cli",
+      "enabled": true,
+      "binary": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "max",
+      "model_note": "Dec 4 2026: this route lists 12 models; gpt-6.2-astra is the one described as 'Our most capable model for complex coding and professional work'. No model named 'pro' is offered to the CLI. Efforts offered: low, medium, high, xhigh, max, ultra (ultra adds automatic task delegation, not wanted for a text critique).",
+      "context_limit_tokens": 272000,
+      "timeout_s": 1200,
+      "gui": false
+    },
+    {
+      "rank": 2,
+      "name": "claude_code",
+      "label": "Claude top model via Claude Code CLI (claude -p) on Rodney's Claude subscription",
+      "type": "claude_cli",
+      "enabled": true,
+      "binary": "claude",
+      "model": "opus",
+      "model_note": "Dec 4 2026: the alias opus resolves to claude-opus-5-5 on this Mini (claude 2.1.331, modelUsage).",
+      "context_limit_tokens": 200000,
+      "timeout_s": 900,
+      "gui": false
+    },
+    {
+      "rank": 3,
+      "name": "openai_api",
+      "label": "Slot: OpenAI API (needs a key; new spend, so off)",
+      "type": "openai_api",
+      "enabled": false,
+      "key_env": "OPENAI_API_KEY",
+      "model": "",
+      "context_limit_tokens": 272000,
+      "timeout_s": 900,
+      "gui": false
+    },
+    {
+      "rank": 4,
+      "name": "anthropic_api",
+      "label": "Slot: Anthropic API (needs a key; new spend, so off)",
+      "type": "anthropic_api",
+      "enabled": false,
+      "key_env": "ANTHROPIC_API_KEY",
+      "model": "",
+      "context_limit_tokens": 200000,
+      "timeout_s": 900,
+      "gui": false
+    },
+    {
+      "rank": 5,
+      "name": "chatgpt_web",
+      "label": "Slot: ChatGPT desktop app or chatgpt.com GUI (screen lane, respects meeting guard)",
+      "type": "chatgpt_web",
+      "enabled": false,
+      "model": "",
+      "context_limit_tokens": 128000,
+      "timeout_s": 900,
+      "gui": true
+    }
+  ],
+  "decider": {
+    "prefer_independent_backend": true,
+    "max_adopted_per_session": 3,
+    "hard_boundary_patterns": [
+      "\\bspend(?:s|ing)?\\s+(?:money|cash|dollars|budget|\\$|\\d|on (?:a |an |the )?(?:plan|subscription|seat|license|purchase|ad))",
+      "\\$\\s?\\d",
+      "\\bpurchas",
+      "\\bbuy\\b",
+      "upgrade (?:the )?plan",
+      "\\bpay(?:s|ing|ment)?\\b(?!\\s+attention)",
+      "send (?:an )?(?:email|text|imessage|message)",
+      "\\bpost (?:to|on)\\b",
+      "\\bdelete",
+      "\\brotat",
+      "credential",
+      "password",
+      "\\bsigning\\b",
+      "certificate",
+      "app store|testflight|store submission",
+      "force[- ]push",
+      "Person-54"
+    ],
+    "pattern_note": "Dec 4 2026 20:10 ET: bare \\bspend deferred 'spending another attempt' (S4, session ADV-20261204-194937) as if it were money. Money patterns now need a money object."
+  },
+  "session": {
+    "turns": 3,
+    "followup_top_n": 2,
+    "slots": {
+      "nightly": "21:45",
+      "morning": "06:30"
+    },
+    "respect_global_pause": true,
+    "pause_wait_max_min": 60,
+    "context_section_max_chars": 6000
+  },
+  "handoff": {
+    "max_conversation_tokens": 90000,
+    "context_ratio": 0.5,
+    "chars_per_token": 4,
+    "reply_reserve_tokens": 15000,
+    "keep_last_sessions_verbatim": 0
+  },
+  "tickets": {
+    "enabled": true,
+    "estimate_min": 60,
+    "category": "code",
+    "kind": "system",
+    "dedup_days": 14
+  },
+  "logging": {
+    "learning_log": "incident_log",
+    "fallback_tsv": "state/learning_log.tsv"
+  }
+}

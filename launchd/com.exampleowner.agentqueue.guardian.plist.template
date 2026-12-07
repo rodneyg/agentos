@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.exampleowner.agentqueue.guardian</string>
+	<key>Program</key>
+	<string>__HOME__/agent-queue/WatchdogRunner.app/Contents/MacOS/WatchdogRunner</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/agent-queue/WatchdogRunner.app/Contents/MacOS/WatchdogRunner</string>
+		<string>--guardian-only</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>__HOME__</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>WATCHDOG_EXECUTE</key>
+		<string>1</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>__HOME__/agent-queue</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>60</integer>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>StandardOutPath</key>
+	<string>__HOME__/agent-queue/guardian.stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/agent-queue/guardian.stderr.log</string>
+</dict>
+</plist>

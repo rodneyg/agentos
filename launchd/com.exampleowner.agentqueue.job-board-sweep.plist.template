@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.exampleowner.agentqueue.job-board-sweep</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__HOME__/agent-queue/tools/discover_expand.py</string>
+    <string>--jobs-sweep</string>
+  </array>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>RunAtLoad</key><false/>
+  <key>WorkingDirectory</key><string>__HOME__/agent-queue</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>TZ</key><string>America/Detroit</string>
+  </dict>
+  <key>StandardOutPath</key><string>__HOME__/agent-queue/dispatch/job-board-sweep.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/agent-queue/dispatch/job-board-sweep.log</string>
+</dict>
+</plist>

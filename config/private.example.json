@@ -1,0 +1,20 @@
+{
+  "always_block_names": [],
+  "always_block_orgs": [],
+  "interview_hold": [],
+  "outreach_extra_exclude": [],
+  "bcc_only_names": [],
+  "never_disclose_patterns": [],
+  "job_campaign": {},
+  "application_channel_kill": {},
+  "blackout_windows": [],
+  "scheduled_send": {
+    "reserved": []
+  },
+  "active_interview_companies": [],
+  "excluded_people": [],
+  "excluded_domains": [],
+  "excluded_companies": [],
+  "AQ_EMAIL_REPLIES_BOARD_ID": "",
+  "AQ_EMAIL_REPLIES_SHEET_GID": 0
+}
