@@ -160,7 +160,8 @@ Generated machine-readable system map. Paths are repository-relative; no account
     "com.exampleowner.agentqueue.tiktok-login-retry",
     "com.exampleowner.agentqueue.unpause2030",
     "com.exampleowner.agentqueue.watchdog",
-    "com.exampleowner.agentqueue.while-grok-away-hourly"
+    "com.exampleowner.agentqueue.while-grok-away-hourly",
+    "org.agentos.routines"
   ],
   "policies": [
     "tests/regressions/test_policy_paths_t1392u.py",
