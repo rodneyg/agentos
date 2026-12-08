@@ -125,7 +125,10 @@ class ApprovalLedger:
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
-            proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                             "state_dir": str(self.dir.parent)})
+            try:
+                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                                 "state_dir": str(self.dir.parent)})
+            except ValueError as exc:
+                raise ApprovalError("invalid action proof: %s" % exc) from exc
             self.record_sent(item_id, approval_id, proof)
         return proof

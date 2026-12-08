@@ -24,6 +24,24 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_invalid_action_proof_is_an_approval_error_and_not_recorded_sent(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+
+        class InvalidProofPack:
+            def check_outbound(self, item):
+                return []
+
+            def send(self, item, approval):
+                raise ValueError("provider proof is missing required fields")
+
+        with self.assertRaisesRegex(ApprovalError, "invalid action proof"):
+            self.led.send(rec["id"], aid, InvalidProofPack())
+
+        self.assertEqual(self.led.status(rec["id"]), "approved")
+        self.assertFalse(any(event.get("event") == "sent" and event.get("approval_id") == aid
+                             for event in util.read_jsonl(self.led.ledger)))
+
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
         r2 = self.led.stage("T-1", dict(ITEM, subject="Other"))
