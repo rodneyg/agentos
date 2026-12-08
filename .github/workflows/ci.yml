@@ -24,6 +24,8 @@ jobs:
           AI_DECIDE_MOCK: '1'
           AQ_TEST_NO_NETWORK: '1'
         run: python3 tests/regressions/_runner.py --quiet --timeout 120
+      - name: Core and pack tests (no personal files, mock runner)
+        run: python3 -m unittest discover -s tests/core -p 'test_*.py' -v
       - name: Generated documentation check
         run: python3 tools/gen_docs.py --check --no-live
       - name: Core offline tests

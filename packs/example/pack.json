@@ -1,0 +1,30 @@
+{
+  "name": "example",
+  "description": "Demo pack: summarize GitHub notifications and stage a fake email behind the approval gate.",
+  "lanes": {
+    "default": {"cap": 1},
+    "digest": {"cap": 1}
+  },
+  "templates": {
+    "github-digest": {
+      "title": "Summarize my GitHub notifications",
+      "lane": "digest",
+      "playbook": "github-digest",
+      "prompt": "Summarize my unread GitHub notifications into digest.md and stage one email to me with the summary.",
+      "meta": {"fixture": "{pack_dir}/fixtures/notifications.json", "send_to": "me@example.com"}
+    }
+  },
+  "routines": [
+    {"name": "morning-digest", "every_minutes": 1440, "template": "github-digest"}
+  ],
+  "copy_rules": {
+    "no_em_dash": true,
+    "max_chars": 4000,
+    "banned_patterns": ["\\bguarantee(d)?\\b"]
+  },
+  "targets_file": "targets.json",
+  "handoff_rules": [
+    "Outbound in this pack only goes to addresses in targets.json.",
+    "The demo send is fake: it writes a file to .agentos/outbox and never leaves the box."
+  ]
+}

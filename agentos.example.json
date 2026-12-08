@@ -1,0 +1,17 @@
+{
+  "pack": "example",
+  "runner": "auto",
+  "state_dir": ".agentos",
+  "resource_hold": {"max_swap_mb": 3072, "max_running_total": 4},
+  "lanes": {"default": {"cap": 1}},
+  "runners": {
+    "claude": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits",
+               "--allowedTools", "Read,Write,Edit,Bash(gh api notifications*)"]
+  },
+  "orchestrators": {
+    "human": {"kind": "manual"},
+    "codex": {"kind": "cli", "cmd": ["codex", "exec", "{prompt}"]},
+    "claude": {"kind": "cli", "cmd": ["claude", "-p", "{prompt}"]}
+  },
+  "active_orchestrator": "human"
+}
