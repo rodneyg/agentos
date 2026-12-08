@@ -1,2 +1,10 @@
 [extend]
 useDefault = true
+
+# False positive: the generic-api-key rule matches a quoted pair of product and repo names
+# in this test ("<product>", "<owner>/<repo>"). No credential is on that line.
+[allowlist]
+description = "product/repo name pairs in merge rule test"
+condition = "AND"
+paths = ['''tests/regressions/test_merge_rule_all_repos\.py''']
+regexes = ['''\("[a-z-]+", "[A-Za-z0-9-]+/[A-Za-z0-9._-]+"\)''']
