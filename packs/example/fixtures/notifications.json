@@ -1,0 +1,6 @@
+[
+  {"repo": "octo-org/widgets", "type": "PullRequest", "title": "Add retry to the fetch client", "reason": "review_requested"},
+  {"repo": "octo-org/widgets", "type": "Issue", "title": "Crash when config file is empty", "reason": "mention"},
+  {"repo": "octo-org/docs", "type": "PullRequest", "title": "Fix typo in install guide", "reason": "subscribed"},
+  {"repo": "example/cli-tool", "type": "Release", "title": "v2.3.0", "reason": "subscribed"}
+]

@@ -18,6 +18,23 @@
 
 Work goes into a **queue**. An **operating loop** decides what runs next, **agents** do it, and a **verification gate** checks the result before anything counts as done. Every goal keeps its own record, so progress survives restarts and handoffs. A human stays in charge: the loop can allocate and verify work, but it never sends, posts, spends or overrides a rule on its own.
 
+## Quickstart (generic core, any Mac or Linux box)
+
+AgentOS is now split into a small generic **core** (`core/`, stdlib Python, no personal data) and **packs** that hold one person's playbooks, rules, targets and send actions. See [Core vs pack](docs/CORE_VS_PACK.md). You need Python 3.9+ and either the Codex CLI or Claude Code CLI signed in. Nothing else.
+
+```bash
+git clone https://github.com/rodneyg/agentos.git && cd agentos
+./agentos init --pack example            # writes agentos.json, checks for codex/claude
+./agentos new --template github-digest   # queue one ticket from the example pack
+./agentos run --once                     # agent runs it, the gate verifies proof
+./agentos approvals                      # the drafted email waits here, nothing sent
+./agentos approve <O-id>                 # prints a fresh, single-use approval id
+./agentos send <O-id> <A-id>             # fake send: writes .agentos/outbox/<O-id>.eml
+./agentos status                         # handoff snapshot any orchestrator can read
+```
+
+No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
+
 ## System design
 
 Each box links to the code or doc that implements it.
@@ -171,6 +188,8 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
+- 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
 - 2026-12-07 test(mini-watch-common): cover events.log tab safety, dry-run suffix and queue root fallback
 - 2026-12-07 fix(advisor-loop): clear typing warnings
 - 2026-12-07 fix(work-bank): surface unreadable attempt history

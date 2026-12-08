@@ -273,6 +273,7 @@ Generated machine-readable system map. Paths are repository-relative; no account
     "tools/control_guard.py",
     "tools/coordinator.py",
     "tools/copy_gate.py",
+    "tools/core_pack_inventory.py",
     "tools/coverage_sampler.py",
     "tools/daily_pr_refresh.py",
     "tools/dec4_summary.py",

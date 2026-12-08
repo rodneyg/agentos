@@ -167,3 +167,20 @@ contacts/
 !/LICENSE
 !docs/generated/components.json
 !tools/cache-bin/gh
+
+# Core runtime and the pack interface (refactor/core-pack-split).
+!/agentos
+!/agentos.example.json
+!/core/
+!/core/*.py
+/.agentos/
+/agentos.json
+# Packs: only the public example ships. Personal packs live in a private repo or outside this tree.
+!/packs/
+/packs/*
+!/packs/README.md
+!/packs/example/
+!/packs/example/**/
+!/packs/example/**/*.py
+!/packs/example/**/*.json
+!/packs/example/**/*.md
