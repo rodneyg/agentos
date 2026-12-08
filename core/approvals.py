@@ -15,10 +15,13 @@ import hashlib
 import json
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
+TERMINAL_SEND_FAILURES = {"failed", "bounced", "bounce", "undeliverable", "delivery-failure", "cancelled", "superseded"}
 
 
 class ApprovalError(Exception):
@@ -41,6 +44,54 @@ class ApprovalLedger:
 
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
+
+    @staticmethod
+    def _recipient_addresses(value) -> set[str]:
+        """Return normalized email addresses from a To/CC/BCC style value."""
+        if isinstance(value, (list, tuple, set)):
+            value = " ".join(str(v) for v in value)
+        return {part.strip().strip("<>").lower() for part in str(value or "").replace(",", " ").split()
+                if "@" in part}
+
+    @staticmethod
+    def _event_day(event: dict) -> str:
+        """Read legacy and core event timestamps as an America/Detroit calendar day."""
+        value = event.get("at") or event.get("sent_at_et") or event.get("send_at_et") or ""
+        try:
+            parsed = dt.datetime.fromisoformat(str(value))
+        except (TypeError, ValueError):
+            return str(value)[:10]
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=ET)
+        return parsed.astimezone(ET).strftime("%Y-%m-%d")
+
+    def _duplicate_reason(self, item_id: str, item: dict) -> str | None:
+        """Match the legacy same-person second-email block for sent ledger rows."""
+        if item.get("thread_id") or item.get("reply"):
+            return None
+        recipients = self._recipient_addresses(item.get("to"))
+        if not recipients:
+            return None
+        now = util.now()
+        if now.tzinfo is None:
+            now = now.replace(tzinfo=ET)
+        send_day = now.astimezone(ET).strftime("%Y-%m-%d")
+        rows = util.read_jsonl(self.ledger)
+        sent_ids = {row.get("item") for row in rows if row.get("event") == "sent"}
+        for prior_id in sent_ids:
+            if prior_id == item_id:
+                continue
+            prior_item = util.read_json(self.items / (str(prior_id) + ".json"), default={}) or {}
+            prior_status = (prior_item.get("status") or "sent").strip().lower()
+            if prior_status in TERMINAL_SEND_FAILURES:
+                continue
+            if not recipients.intersection(self._recipient_addresses(prior_item.get("item", {}).get("to"))):
+                continue
+            sent_event = next((row for row in rows if row.get("event") == "sent" and row.get("item") == prior_id), {})
+            if self._event_day(sent_event) == send_day:
+                return "same-person second email the same day: ledger %s %s" % (
+                    sent_event.get("at", ""), prior_item.get("item", {}).get("to", ""))
+        return None
 
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
         item_id = "O-%s" % secrets.token_hex(4)
@@ -109,6 +160,9 @@ class ApprovalLedger:
             raise ApprovalError("approval expired; get a fresh one")
         if content_hash(item) != g["hash"]:
             raise ApprovalError("content changed after approval")
+        duplicate = self._duplicate_reason(item_id, item)
+        if duplicate:
+            raise ApprovalError(duplicate)
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
