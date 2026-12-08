@@ -26,6 +26,12 @@ _ERROR = re.compile(
 )
 _DOWN = re.compile(r"AGY_ERROR|Antigravity CLI \(agy\) is not installed|^ERROR: Antigravity", re.M)
 _QUOTA = re.compile(r"^ERROR: You[’']ve hit your usage limit\b", re.M)
+# Claude Code CLI prints API failures as "API Error: <status or reason>" at the start of a line.
+_CLAUDE_ERROR = re.compile(
+    r"^API Error: (?:5\d\d\b|429\b|Request timed out|Connection error|.*overloaded_error).*$", re.M)
+_CLAUDE_QUOTA = re.compile(
+    r"^(?:Claude AI usage limit reached\b|(?:5-hour|weekly|session|Opus) limit reached\b|"
+    r"You[’']ve hit your (?:usage )?limit\b)", re.M)
 
 
 def classify(log_path: Path, provider: str, returncode: int, run_seconds: float | None = None) -> str | None:
@@ -40,9 +46,13 @@ def classify(log_path: Path, provider: str, returncode: int, run_seconds: float 
             text = f.read().decode(errors="replace")
     except OSError:
         return None
-    if provider.lower() in ("codex", "openai") and _QUOTA.search(text):
+    provider = provider.lower()
+    if provider in ("codex", "openai") and _QUOTA.search(text):
         return "quota"
-    if (provider.lower() in ("agy", "gemini") and _DOWN.search(text)) or _ERROR.search(text):
+    if provider == "claude" and _CLAUDE_QUOTA.search(text):
+        return "quota"
+    if ((provider in ("agy", "gemini") and _DOWN.search(text))
+            or (provider == "claude" and _CLAUDE_ERROR.search(text)) or _ERROR.search(text)):
         if run_seconds is None or run_seconds <= FAST_FAIL_SEC:
             return "outage"
     return None

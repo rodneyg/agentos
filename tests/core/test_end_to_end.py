@@ -5,8 +5,9 @@ import sys
 import unittest
 
 from _base import ROOT, CoreCase
-from core import dispatch, orchestrator, routines
+from core import config, dispatch, orchestrator, routines
 from core.approvals import ApprovalLedger
+from core.provider_breaker import ProviderBreaker
 from core.ticketqueue import TicketQueue
 
 
@@ -53,10 +54,56 @@ class EndToEndTests(CoreCase):
 
         for _ in range(3):
             self.assertEqual(dispatch.run_once(self.cfg, self.pack, outage)["verdict"], "FAIL")
+        # The provider breaker itself must be open, not only the outcome breaker.
+        state = ProviderBreaker(self.cfg.state_dir).state("codex")
+        self.assertEqual(state.get("state"), "open")
+        self.assertEqual(state.get("reason"), "outage")
         result = dispatch.run_once(self.cfg, self.pack, outage)
         self.assertEqual(result["action"], "idle")
         self.assertIn("default", result["skipped_lanes"])
         self.assertIn("open until", result["skipped_lanes"]["default"])
+
+    def test_provider_quota_log_holds_lane_after_one_run(self):
+        q = TicketQueue(self.cfg.state_dir)
+        for i in range(2):
+            q.create("quota-%d" % i, lane="default")
+        os.environ["AGENTOS_RUNNER"] = "codex"
+        self.cfg = config.load(self.tmp)
+
+        def quota(*args):
+            (args[2] / "runner.log").write_text("ERROR: You've hit your usage limit. Try again later.\n")
+            return {"runner": "codex", "returncode": 1}
+
+        dispatch.run_once(self.cfg, self.pack, quota)
+        result = dispatch.run_once(self.cfg, self.pack, quota)
+        self.assertEqual(result["action"], "idle")
+        self.assertTrue(result["skipped_lanes"]["default"].startswith("provider codex open until"))
+
+    def test_ordinary_task_failures_leave_provider_closed(self):
+        q = TicketQueue(self.cfg.state_dir)
+        for i in range(3):
+            q.create("task-fail-%d" % i, lane="default")
+
+        def task_fail(*args):
+            (args[2] / "runner.log").write_text("Traceback (most recent call last):\nValueError: bad input\n")
+            return {"runner": "claude", "returncode": 1}
+
+        for _ in range(3):
+            dispatch.run_once(self.cfg, self.pack, task_fail)
+        self.assertNotEqual(ProviderBreaker(self.cfg.state_dir).state("claude").get("state"), "open")
+
+    def test_success_closes_provider_breaker(self):
+        TicketQueue(self.cfg.state_dir).create("ok", lane="default")
+        pbr = ProviderBreaker(self.cfg.state_dir)
+        pbr.record_failure("claude")
+
+        def ok(*args):
+            (args[2] / "runner.log").write_text("done\n")
+            return {"runner": "claude", "returncode": 0}
+
+        dispatch.run_once(self.cfg, self.pack, ok)
+        self.assertEqual(pbr.state("claude")["state"], "closed")
+        self.assertEqual(pbr.state("claude")["failures"], [])
 
     def test_runner_crash_is_a_failed_outcome(self):
         TicketQueue(self.cfg.state_dir).create("x")

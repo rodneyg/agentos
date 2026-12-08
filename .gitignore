@@ -184,3 +184,7 @@ contacts/
 !/packs/example/**/*.py
 !/packs/example/**/*.json
 !/packs/example/**/*.md
+
+# Sample runner logs replayed by tests/core/test_provider_breaker.py
+!tests/core/fixtures/provider_logs/*.log
+!tests/core/fixtures/provider_logs/MANIFEST.tsv

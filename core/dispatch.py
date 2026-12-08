@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from . import util, verify
@@ -34,6 +35,27 @@ def build_prompt(ticket: dict, pack: Pack) -> str:
     return "\n\n".join(parts)
 
 
+PROVIDERS = ("codex", "claude")
+
+
+def _lane_runner(cfg, lanes_cfg: dict, lane: str) -> str:
+    """Same rule the run step uses: a concrete cfg.runner wins, else the lane's runner, else cfg.runner."""
+    lane_runner = (lanes_cfg.get(lane) or {}).get("runner")
+    return cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+
+
+def _provider(name: str) -> str:
+    """Map a runner name (possibly "auto") to the provider the outage breaker tracks, or ""."""
+    from . import runners
+    name = (name or "").lower()
+    if name == "auto":
+        try:
+            name = runners.resolve("auto")
+        except RuntimeError:
+            return ""
+    return name if name in PROVIDERS else ""
+
+
 def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     """Returns a dict describing what happened. runner_fn(name, prompt, workdir, ticket, pack) is injectable."""
     from . import runners
@@ -54,15 +76,11 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     for lane in free:
         ok, why = br.allow(lane)
         if ok:
-            lane_runner = (lanes_cfg.get(lane) or {}).get("runner") or cfg.runner
-            if lane_runner == "auto":
-                try:
-                    lane_runner = runners.resolve("auto")
-                except RuntimeError:
-                    lane_runner = ""
-            provider = lane_runner.lower() if lane_runner.lower() in ("codex", "claude") else ""
+            provider = _provider(_lane_runner(cfg, lanes_cfg, lane))
             if provider:
                 ok, why = pbr.allow(provider)
+                if not ok:
+                    why = "provider %s %s" % (provider, why)
         if ok:
             allowed.add(lane)
         else:
@@ -72,18 +90,21 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         return {"action": "idle", "skipped_lanes": skipped}
     workdir = cfg.state_dir / "work" / t["id"]
     workdir.mkdir(parents=True, exist_ok=True)
-    lane_runner = (lanes_cfg.get(t["lane"]) or {}).get("runner")
-    runner_name = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+    runner_name = _lane_runner(cfg, lanes_cfg, t["lane"])
     prompt = build_prompt(t, pack)
     (workdir / "PROMPT.md").write_text(prompt)
+    started = time.monotonic()
     try:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
+    run_seconds = time.monotonic() - started
     a = verify.assess(workdir)
-    provider = runner_name.lower() if runner_name.lower() in ("codex", "claude") else ""
+    # The runner reports the name it actually resolved ("auto" becomes codex or claude).
+    provider = _provider(info.get("runner") or runner_name)
     if provider and not info.get("error"):
-        kind = classify_provider_failure(workdir / "runner.log", provider, info.get("returncode", 0))
+        kind = classify_provider_failure(workdir / "runner.log", provider, info.get("returncode", 0),
+                                         run_seconds)
         if kind:
             pbr.record_failure(provider, kind)
         elif info.get("returncode", 0) == 0:
