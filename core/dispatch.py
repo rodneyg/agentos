@@ -7,6 +7,7 @@ from pathlib import Path
 from . import util, verify
 from .approvals import ApprovalLedger
 from .breaker import Breaker
+from .provider_breaker import ProviderBreaker, classify as classify_provider_failure
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
 from .ticketqueue import TicketQueue
@@ -39,6 +40,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    pbr = ProviderBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -51,6 +53,16 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     skipped = {}
     for lane in free:
         ok, why = br.allow(lane)
+        if ok:
+            lane_runner = (lanes_cfg.get(lane) or {}).get("runner") or cfg.runner
+            if lane_runner == "auto":
+                try:
+                    lane_runner = runners.resolve("auto")
+                except RuntimeError:
+                    lane_runner = ""
+            provider = lane_runner.lower() if lane_runner.lower() in ("codex", "claude") else ""
+            if provider:
+                ok, why = pbr.allow(provider)
         if ok:
             allowed.add(lane)
         else:
@@ -69,6 +81,13 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
     a = verify.assess(workdir)
+    provider = runner_name.lower() if runner_name.lower() in ("codex", "claude") else ""
+    if provider and not info.get("error"):
+        kind = classify_provider_failure(workdir / "runner.log", provider, info.get("returncode", 0))
+        if kind:
+            pbr.record_failure(provider, kind)
+        elif info.get("returncode", 0) == 0:
+            pbr.record_success(provider)
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
