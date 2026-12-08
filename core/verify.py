@@ -29,7 +29,7 @@ def assess(workdir: Path) -> dict:
         return {"verdict": FAIL, "reasons": ["no RESULT.json"], "result": None}
     try:
         res = json.loads(rp.read_text())
-    except json.JSONDecodeError as e:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
         return {"verdict": FAIL, "reasons": ["RESULT.json unreadable: %s" % e], "result": None}
     if not isinstance(res, dict):
         return {"verdict": FAIL, "reasons": ["RESULT.json is not an object"], "result": None}
@@ -42,11 +42,18 @@ def assess(workdir: Path) -> dict:
     outbound = res.get("outbound") or []
     if not proof and not outbound:
         return {"verdict": EMPTY, "reasons": ["SUCCESS with nothing produced"], "result": res}
+    if not isinstance(proof, list) or not isinstance(outbound, list):
+        return {"verdict": FAIL, "reasons": ["proof and outbound must be lists"], "result": res}
     if not proof:
         return {"verdict": FAIL, "reasons": ["SUCCESS without proof"], "result": res}
     bad = []
+    if not all(isinstance(o, dict) for o in outbound):
+        bad.append("outbound items must be objects")
     for p in proof:
-        kind = (p or {}).get("type")
+        if not isinstance(p, dict):
+            bad.append("proof item is not an object: %r" % (p,))
+            continue
+        kind = p.get("type")
         if kind == "file":
             f = (workdir / str(p.get("path", ""))).resolve()
             if not f.is_relative_to(workdir):
