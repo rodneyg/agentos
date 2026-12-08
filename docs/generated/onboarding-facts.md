@@ -106,6 +106,7 @@ Generated machine-readable system map. Paths are repository-relative; no account
     "state/operating-loop/OFF": "stop the operating loop"
   },
   "launchd_labels": [
+    "com.agentos.routines-and-run",
     "com.exampleowner.agentqueue.advisor-morning",
     "com.exampleowner.agentqueue.advisor-nightly",
     "com.exampleowner.agentqueue.agent-os-sync",
