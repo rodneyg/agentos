@@ -69,6 +69,8 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
     a = verify.assess(workdir)
+    if info.get("error"):
+        a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
     staged = []
     if v == verify.PASS:
