@@ -7,4 +7,4 @@ useDefault = true
 description = "product/repo name pairs in merge rule test"
 condition = "AND"
 paths = ['''tests/regressions/test_merge_rule_all_repos\.py''']
-regexes = ['''\("[a-z-]+", "[A-Za-z0-9-]+/[A-Za-z0-9._-]+"\)''']
+regexes = ['''\("[a-z-]+", "[A-Za-z0-9-]+/[A-Za-z0-9._-]+"\)''', '''^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$''']
