@@ -5,6 +5,8 @@ content hash. A human approves that exact hash and gets a fresh approval id. Sen
   * an approval id that exists, was issued for this item, and is not expired
   * the item's current content still hashes to the approved hash (edits void the approval)
   * the id was never consumed before (one id, one send)
+  * no duplicate of a prior send: same person the same ET day, or within 30 days the same
+    recipient with a near-identical subject or the same body (legacy ledger block reasons)
   * the pack's copy rules and guards pass at send time too
 Anything missing, unreadable or ambiguous means no send. The ledger is append-only JSONL.
 """
@@ -14,6 +16,8 @@ import datetime as dt
 import hashlib
 import json
 import secrets
+import re
+from difflib import SequenceMatcher
 from email.utils import getaddresses
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,6 +26,11 @@ from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
 ET = ZoneInfo("America/Detroit")
+# Legacy send ledger parity (agent-queue tools/send_queue.py find_duplicates).
+DUPLICATE_WINDOW_DAYS = 30
+NEAR_IDENTICAL = 0.92
+_REPLY_PREFIX = re.compile(r"^\s*((re|fw|fwd)\s*:\s*)+", re.I)
+_WHITESPACE = re.compile(r"\s+")
 
 
 class ApprovalError(Exception):
@@ -37,6 +46,28 @@ def content_hash(item: dict) -> str:
 def _recipient_set(value: str) -> set[str]:
     return {address.strip().casefold() for _, address in getaddresses([value or ""])
             if "@" in address and address.strip()}
+
+
+def _normalize_subject(value: str) -> str:
+    text = (value or "").replace("\u2014", "-").replace("\u2013", "-")
+    text = _REPLY_PREFIX.sub("", text).strip().casefold()
+    return _WHITESPACE.sub(" ", text)
+
+
+def _body_hash(body: str | None) -> str:
+    text = _WHITESPACE.sub(" ", (body or "").strip()).casefold()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest() if text else ""
+
+
+def _subjects_near(a: str, b: str) -> bool:
+    if not a or not b:
+        return False
+    return a == b or SequenceMatcher(None, a, b).ratio() >= NEAR_IDENTICAL
+
+
+def _is_reply(item: dict) -> bool:
+    return bool(_REPLY_PREFIX.match(item.get("subject") or "") or item.get("reply")
+                or str(item.get("thread_id") or "").strip())
 
 
 class ApprovalLedger:
@@ -111,25 +142,9 @@ class ApprovalLedger:
             raise ApprovalError("approval id was issued for a different item")
         if any(e.get("event") == "sent" and e.get("approval_id") == approval_id for e in events):
             raise ApprovalError("approval id already used; a new send needs a fresh approval")
-        current_recipients = _recipient_set(item.get("to", ""))
-        current_day = util.now().astimezone(ET).date()
-        for sent in events:
-            if sent.get("event") != "sent" or sent.get("item") == item_id:
-                continue
-            try:
-                sent_at = util.parse_iso(sent["at"]).astimezone(ET)
-            except (KeyError, TypeError, ValueError) as exc:
-                raise ApprovalError("sent ledger event has an invalid timestamp") from exc
-            if sent_at.date() != current_day:
-                continue
-            try:
-                prior = self.get(sent["item"])
-            except (KeyError, ApprovalError) as exc:
-                raise ApprovalError("sent ledger event refers to an unknown item") from exc
-            overlap = current_recipients & _recipient_set(prior.get("item", {}).get("to", ""))
-            if overlap:
-                address = sorted(overlap)[0]
-                raise ApprovalError("same-person second email the same day: %s" % address)
+        reason = self._duplicate_reason(item_id, item, events)
+        if reason:
+            raise ApprovalError(reason)
         if any(e.get("event") == "rejected" and e.get("item") == item_id for e in events):
             raise ApprovalError("item was rejected")
         if util.now() > util.parse_iso(g["expires"]):
@@ -137,6 +152,51 @@ class ApprovalLedger:
         if content_hash(item) != g["hash"]:
             raise ApprovalError("content changed after approval")
         return g
+
+    def _duplicate_reason(self, item_id: str, item: dict, events: list[dict]) -> str:
+        """Legacy duplicate guard: per person per ET day, then per recipient over 30 days.
+
+        Block reasons match the legacy ledger: a second email to the same person on the same
+        America/Detroit day; or, within 30 days, the same recipient with a near-identical subject
+        (recipient+subject) or the same normalized body (body-hash). A reply (Re:/Fwd:, reply or
+        thread_id set) may follow up with a new body but may not resend the same body.
+        Unreadable prior sends fail closed.
+        """
+        recipients = _recipient_set(item.get("to", ""))
+        if not recipients:
+            return ""
+        now = util.now().astimezone(ET)
+        window_start = now - dt.timedelta(days=DUPLICATE_WINDOW_DAYS)
+        subject = _normalize_subject(item.get("subject", ""))
+        digest = _body_hash(item.get("body"))
+        reply = _is_reply(item)
+        recent = []
+        for sent in events:
+            if sent.get("event") != "sent" or sent.get("item") == item_id:
+                continue
+            try:
+                sent_at = util.parse_iso(sent["at"]).astimezone(ET)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ApprovalError("sent ledger event has an invalid timestamp") from exc
+            if sent_at < window_start:
+                continue
+            try:
+                prior = self.get(sent["item"]).get("item", {})
+            except (KeyError, ApprovalError) as exc:
+                raise ApprovalError("sent ledger event refers to an unknown item") from exc
+            overlap = recipients & _recipient_set(prior.get("to", ""))
+            if overlap:
+                recent.append((sent_at, sorted(overlap)[0], prior))
+        for sent_at, address, _ in recent:
+            if sent_at.date() == now.date():
+                return "same-person second email the same day: %s" % address
+        for sent_at, address, prior in recent:
+            when = sent_at.strftime("%Y-%m-%d %H:%M")
+            if digest and digest == _body_hash(prior.get("body")):
+                return "duplicate-blocked: body-hash %s %s" % (when, address)
+            if not reply and _subjects_near(subject, _normalize_subject(prior.get("subject", ""))):
+                return "duplicate-blocked: recipient+subject %s %s" % (when, address)
+        return ""
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
         if not proof:

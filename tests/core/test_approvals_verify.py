@@ -1,3 +1,4 @@
+import datetime
 import json
 import unittest
 from pathlib import Path
@@ -74,6 +75,47 @@ class ApprovalTests(CoreCase):
         second = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
         second_aid = self.led.approve(second["id"], "tester")
         self.assertIsNotNone(self.led.check(second["id"], second_aid))
+
+    def _prior_send(self, item, days_ago):
+        rec = self.led.stage("T-0", item)
+        at = util.iso(util.now() - datetime.timedelta(days=days_ago))
+        util.append_jsonl(self.led.ledger, {"event": "sent", "item": rec["id"], "approval_id": "A-old",
+                                            "proof": {"path": "x"}, "at": at})
+        return rec
+
+    def _approved(self, item):
+        rec = self.led.stage("T-2", item)
+        return rec["id"], self.led.approve(rec["id"], "tester")
+
+    def test_legacy_recipient_subject_block_within_30_days(self):
+        self._prior_send(ITEM, days_ago=3)
+        iid, aid = self._approved(dict(ITEM, to="Me <ME@example.com>", body="A new body."))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: recipient\\+subject .* me@example.com$"):
+            self.led.check(iid, aid)
+
+    def test_legacy_body_hash_block_within_30_days(self):
+        self._prior_send(ITEM, days_ago=5)
+        iid, aid = self._approved(dict(ITEM, subject="Totally different", body="  short   NOTE. "))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: body-hash "):
+            self.led.check(iid, aid)
+
+    def test_reply_with_new_body_is_allowed_but_same_body_is_blocked(self):
+        self._prior_send(ITEM, days_ago=2)
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi", body="Following up."))
+        self.assertIsNotNone(self.led.check(iid, aid))
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi"))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: body-hash "):
+            self.led.check(iid, aid)
+
+    def test_duplicate_window_ends_after_30_days(self):
+        self._prior_send(ITEM, days_ago=31)
+        iid, aid = self._approved(dict(ITEM))
+        self.assertIsNotNone(self.led.check(iid, aid))
+
+    def test_new_subject_and_body_to_same_recipient_on_another_day_is_allowed(self):
+        self._prior_send(ITEM, days_ago=2)
+        iid, aid = self._approved(dict(ITEM, subject="Quarterly update", body="Different note."))
+        self.assertIsNotNone(self.led.check(iid, aid))
 
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
