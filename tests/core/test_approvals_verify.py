@@ -56,6 +56,25 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_same_recipient_is_blocked_after_a_send_on_the_same_et_day(self):
+        first = self.led.stage("T-1", ITEM)
+        first_aid = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_aid, self.pack)
+
+        second = self.led.stage("T-2", dict(ITEM, to="ME@example.com", subject="Different"))
+        second_aid = self.led.approve(second["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day:"):
+            self.led.check(second["id"], second_aid)
+
+    def test_duplicate_guard_allows_different_recipient(self):
+        first = self.led.stage("T-1", ITEM)
+        first_aid = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_aid, self.pack)
+
+        second = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        second_aid = self.led.approve(second["id"], "tester")
+        self.assertIsNotNone(self.led.check(second["id"], second_aid))
+
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
         with open(self.led.ledger, "a") as f:

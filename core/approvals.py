@@ -14,11 +14,14 @@ import datetime as dt
 import hashlib
 import json
 import secrets
+from email.utils import getaddresses
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
 
 
 class ApprovalError(Exception):
@@ -29,6 +32,11 @@ def content_hash(item: dict) -> str:
     keys = ("channel", "to", "subject", "body")
     canon = json.dumps({k: item.get(k, "") for k in keys}, sort_keys=True)
     return hashlib.sha256(canon.encode()).hexdigest()
+
+
+def _recipient_set(value: str) -> set[str]:
+    return {address.strip().casefold() for _, address in getaddresses([value or ""])
+            if "@" in address and address.strip()}
 
 
 class ApprovalLedger:
@@ -103,6 +111,25 @@ class ApprovalLedger:
             raise ApprovalError("approval id was issued for a different item")
         if any(e.get("event") == "sent" and e.get("approval_id") == approval_id for e in events):
             raise ApprovalError("approval id already used; a new send needs a fresh approval")
+        current_recipients = _recipient_set(item.get("to", ""))
+        current_day = util.now().astimezone(ET).date()
+        for sent in events:
+            if sent.get("event") != "sent" or sent.get("item") == item_id:
+                continue
+            try:
+                sent_at = util.parse_iso(sent["at"]).astimezone(ET)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ApprovalError("sent ledger event has an invalid timestamp") from exc
+            if sent_at.date() != current_day:
+                continue
+            try:
+                prior = self.get(sent["item"])
+            except (KeyError, ApprovalError) as exc:
+                raise ApprovalError("sent ledger event refers to an unknown item") from exc
+            overlap = current_recipients & _recipient_set(prior.get("item", {}).get("to", ""))
+            if overlap:
+                address = sorted(overlap)[0]
+                raise ApprovalError("same-person second email the same day: %s" % address)
         if any(e.get("event") == "rejected" and e.get("item") == item_id for e in events):
             raise ApprovalError("item was rejected")
         if util.now() > util.parse_iso(g["expires"]):
