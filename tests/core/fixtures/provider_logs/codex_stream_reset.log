@@ -1,0 +1,4 @@
+[2026-12-08T10:05:00] OpenAI Codex v0.63.0 (research preview)
+[2026-12-08T10:05:03] thinking
+Reading the ticket.
+ERROR: stream error: error sending request for url (https://api.example.invalid/v1/responses): connection reset by peer

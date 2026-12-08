@@ -35,6 +35,10 @@ git clone https://github.com/rodneyg/agentos.git && cd agentos
 
 No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
 
+## Provider outage protection
+
+A separate provider breaker reads real runner error lines and holds launches after repeated fast outages. It keeps provider failures distinct from ordinary ticket outcomes.
+
 ## System design
 
 Each box links to the code or doc that implements it.
@@ -188,6 +192,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 feat(core): add provider outage breaker
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
 - 2026-12-07 test(mini-watch-common): cover events.log tab safety, dry-run suffix and queue root fallback

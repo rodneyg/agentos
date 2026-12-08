@@ -1,0 +1,9 @@
+[2026-12-08T10:00:01] OpenAI Codex v0.63.0 (research preview)
+--------
+workdir: /tmp/agentos/work/t-0001
+model: gpt-5-codex
+--------
+[2026-12-08T10:00:02] User instructions:
+You are running one ticket for AgentOS.
+[2026-12-08T10:00:09] stream disconnected - retrying turn (1/5 in 214ms)...
+ERROR: unexpected status 503 Service Unavailable: upstream connect error
