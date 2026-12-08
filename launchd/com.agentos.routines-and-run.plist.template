@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.agentos.routines-and-run</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>"$AGENTOS_ROOT/agentos" routines &amp;&amp; "$AGENTOS_ROOT/agentos" run --once</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>WorkingDirectory</key>
+	<string>__AGENTOS_ROOT__</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>AGENTOS_ROOT</key>
+		<string>__AGENTOS_ROOT__</string>
+		<key>TZ</key>
+		<string>America/Detroit</string>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>__AGENTOS_ROOT__/.agentos/launchd-routines.log</string>
+	<key>StandardErrorPath</key>
+	<string>__AGENTOS_ROOT__/.agentos/launchd-routines.err.log</string>
+</dict>
+</plist>
