@@ -20,9 +20,20 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider")
+        self.assertEqual(proof["provider"], "example-mock")
+        self.assertTrue(proof["message_id"].startswith("mock-"))
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_missing_provider_message_id_never_records_sent(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.pack.actions.send = lambda *args: {"type": "file", "path": "receipt.eml"}
+        with self.assertRaisesRegex(ApprovalError, "invalid provider proof"):
+            self.led.send(rec["id"], aid, self.pack)
+        self.assertEqual(self.led.status(rec["id"]), "approved")
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)

@@ -17,6 +17,7 @@ import secrets
 from pathlib import Path
 
 from . import util
+from .pack import validate_provider_proof
 
 DEFAULT_TTL_SEC = 24 * 3600
 
@@ -112,8 +113,10 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
-            raise ApprovalError("send returned no proof; not recording as sent")
+        try:
+            validate_provider_proof(proof)
+        except ValueError as exc:
+            raise ApprovalError("send returned invalid provider proof: %s" % exc) from exc
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
@@ -125,7 +128,10 @@ class ApprovalLedger:
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
-            proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                             "state_dir": str(self.dir.parent)})
+            try:
+                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                                 "state_dir": str(self.dir.parent)})
+            except ValueError as exc:
+                raise ApprovalError("send returned invalid provider proof: %s" % exc) from exc
             self.record_sent(item_id, approval_id, proof)
         return proof
