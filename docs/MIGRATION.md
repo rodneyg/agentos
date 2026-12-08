@@ -31,7 +31,6 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 
 1. Gmail and other real senders as pack actions that return provider proof (message id), not a file.
 2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
-3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
 4. A runner for Gemini (Antigravity) and Codex Cloud.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
@@ -52,7 +51,7 @@ Each day compare the two systems on the same input tickets:
 | Verification verdicts | no ticket marked PASS by core that live marked FAIL, BLOCKED or EMPTY |
 | Outbound staged for approval | same items, same recipients, same block reasons; zero items that live would block |
 | Guards | every live send-blocking exit code (duplicate, suppression, privacy, domain cap, holiday, commitment, contact exclusion) reproduced by a pack guard test |
-| Breaker and resource hold | trips at the same points on a replay of the last 7 days of attempts |
+| Breaker and resource hold | outcome and provider outage breakers trip on the matching replayed evidence; resource holds match the live system |
 | Handoff snapshot | contains every open ticket, pending approval, deadline and standing rule the live handoff has |
 | Load | shadow never runs while pressure is not normal, load is 12 or more, or free disk is under 50 GB, and never pushes the local job count over the cap |
 

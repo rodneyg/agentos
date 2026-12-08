@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from . import util, verify
@@ -9,6 +10,8 @@ from .approvals import ApprovalLedger
 from .breaker import Breaker
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
+from .provider_breaker import ProviderBreaker
+from . import runners
 from .ticketqueue import TicketQueue
 
 CONTRACT = """You are running one ticket for AgentOS. Work only inside the current folder.
@@ -39,6 +42,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    provider_br = ProviderBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -51,10 +55,18 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     skipped = {}
     for lane in free:
         ok, why = br.allow(lane)
-        if ok:
-            allowed.add(lane)
-        else:
+        if not ok:
             skipped[lane] = why
+            continue
+        lane_runner = (lanes_cfg.get(lane) or {}).get("runner")
+        configured_runner = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+        provider = _provider_name(configured_runner)
+        if provider:
+            ok, why = provider_br.allow(provider)
+            if not ok:
+                skipped[lane] = "%s provider %s" % (why, provider)
+                continue
+        allowed.add(lane)
     t = q.claim_next(allowed)
     if not t:
         return {"action": "idle", "skipped_lanes": skipped}
@@ -62,12 +74,25 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     lane_runner = (lanes_cfg.get(t["lane"]) or {}).get("runner")
     runner_name = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+    provider = _provider_name(runner_name)
     prompt = build_prompt(t, pack)
     (workdir / "PROMPT.md").write_text(prompt)
+    started = time.monotonic()
     try:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
+    info.setdefault("duration_seconds", time.monotonic() - started)
+    if provider:
+        try:
+            log_text = (workdir / "runner.log").read_text(errors="replace")
+        except OSError:
+            log_text = ""
+        if provider_br.record_log(provider, log_text, info.get("duration_seconds")) is None:
+            if info.get("returncode") == 0 and not info.get("error"):
+                provider_br.record_success(provider)
+            else:
+                provider_br.record_neutral(provider)
     a = verify.assess(workdir)
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
@@ -95,6 +120,19 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
            "verdict": v, "state": new, "reasons": a["reasons"], "outbound": staged}
     util.append_jsonl(cfg.state_dir / "outcomes.jsonl", row)
     return {"action": "ran", **row, "runner_info": info}
+
+
+def _provider_name(runner_name: str) -> str | None:
+    """Resolve a configured runner to the shared provider bucket, if known."""
+    name = (runner_name or "").strip().lower()
+    if name in ("", "mock"):
+        return None
+    if name == "auto":
+        try:
+            name = runners.resolve(name).lower()
+        except RuntimeError:
+            return None
+    return name
 
 
 def settle_ticket(cfg, ticket_id: str) -> str | None:
