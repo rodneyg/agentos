@@ -1,16 +1,12 @@
 """Pack actions: the only code allowed to make something leave the box.
 
-The example 'send' is fake. It writes the message to <state_dir>/outbox/<item>.eml and returns
-that path as proof. Swap this for a real Gmail or Slack call in your own pack.
+The example send is a local mock. Real packs should return the message id supplied by their
+provider, plus the provider name, instead of writing a local file as send evidence.
 """
-import json
-from pathlib import Path
+import hashlib
 
 
 def send(item, pack, approval):
-    out = Path(approval["state_dir"]) / "outbox"
-    out.mkdir(parents=True, exist_ok=True)
-    f = out / ("%s.eml" % approval["item_id"])
-    f.write_text("To: %s\nSubject: %s\nX-AgentOS-Approval: %s\n\n%s\n" % (
-        item.get("to"), item.get("subject"), approval["approval_id"], item.get("body", "")))
-    return {"type": "file", "path": str(f), "bytes": f.stat().st_size}
+    # Stable mock id for repeatable offline tests. This does not contact a provider.
+    digest = hashlib.sha256((approval["item_id"] + approval["approval_id"]).encode()).hexdigest()[:20]
+    return {"type": "provider", "provider": "example-mock", "message_id": "mock-" + digest}

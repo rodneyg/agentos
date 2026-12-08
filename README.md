@@ -29,7 +29,7 @@ git clone https://github.com/rodneyg/agentos.git && cd agentos
 ./agentos run --once                     # agent runs it, the gate verifies proof
 ./agentos approvals                      # the drafted email waits here, nothing sent
 ./agentos approve <O-id>                 # prints a fresh, single-use approval id
-./agentos send <O-id> <A-id>             # fake send: writes .agentos/outbox/<O-id>.eml
+./agentos send <O-id> <A-id>             # mock send: returns a simulated provider message id
 ./agentos status                         # handoff snapshot any orchestrator can read
 ```
 
@@ -188,6 +188,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 feat(core): require provider message ids for pack sends
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
 - 2026-12-07 test(mini-watch-common): cover events.log tab safety, dry-run suffix and queue root fallback
