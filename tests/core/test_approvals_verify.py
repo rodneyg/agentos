@@ -73,6 +73,8 @@ class ApprovalTests(CoreCase):
             aid = self.led.approve(rec["id"], "tester")
             with self.assertRaisesRegex(ApprovalError, "same-person second email the same day:"):
                 self.led.check(rec["id"], aid)
+            with self.assertRaisesRegex(ApprovalError, "same-person second email the same day:"):
+                self.led.check(rec["id"], aid, dict(rec["item"], thread_id="unapproved-thread"))
 
     def test_duplicate_guard_allows_other_recipient_and_prior_day(self):
         with patch("core.approvals.util.now", return_value=dt.datetime.fromisoformat("2026-12-08T12:00:00-05:00")):

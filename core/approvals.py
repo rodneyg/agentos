@@ -65,9 +65,11 @@ class ApprovalLedger:
             parsed = parsed.replace(tzinfo=ET)
         return parsed.astimezone(ET).strftime("%Y-%m-%d")
 
-    def _duplicate_reason(self, item_id: str, item: dict) -> str | None:
+    def _duplicate_reason(self, item_id: str, item: dict, staged_item: dict) -> str | None:
         """Match the legacy same-person second-email block for sent ledger rows."""
-        if item.get("thread_id") or item.get("reply"):
+        # Reply metadata is not covered by the legacy content hash, so only trust
+        # the staged value. A caller cannot add thread metadata at send time.
+        if staged_item.get("thread_id") or staged_item.get("reply"):
             return None
         recipients = self._recipient_addresses(item.get("to"))
         if not recipients:
@@ -160,7 +162,7 @@ class ApprovalLedger:
             raise ApprovalError("approval expired; get a fresh one")
         if content_hash(item) != g["hash"]:
             raise ApprovalError("content changed after approval")
-        duplicate = self._duplicate_reason(item_id, item)
+        duplicate = self._duplicate_reason(item_id, item, rec.get("item", {}))
         if duplicate:
             raise ApprovalError(duplicate)
         return g
