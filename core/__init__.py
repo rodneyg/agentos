@@ -6,6 +6,7 @@ Pieces (all stdlib, no network unless a runner or pack action needs it):
   ticketqueue   file-based ticket queue with locked state transitions
   lanes         per-lane caps plus a memory pressure and swap hold
   breaker       per-lane outcome circuit breaker
+  provider_breaker provider outage breaker based on runner log text
   approvals     fail-closed approval record: one fresh approval id per outbound item
   verify        done-only-with-proof verification gate
   runners       adapters for Codex CLI, Claude Code CLI and a deterministic mock
