@@ -184,3 +184,6 @@ contacts/
 !/packs/example/**/*.py
 !/packs/example/**/*.json
 !/packs/example/**/*.md
+
+# Golden files for tests (fixture data only, no private data)
+!tests/**/*.golden

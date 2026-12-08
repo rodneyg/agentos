@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 
-from . import config, dispatch, orchestrator, routines
+from . import config, dispatch, export, orchestrator, routines
 from .approvals import ApprovalError, ApprovalLedger
 from .breaker import Breaker
 from .lanes import resource_hold, swap_used_mb
@@ -163,6 +163,17 @@ def cmd_breaker(a):
     return 0
 
 
+def cmd_export_legacy(a):
+    cfg = config.load()
+    try:
+        res = export.export_legacy(cfg.state_dir, a.out)
+    except export.ExportError as e:
+        print("export-legacy: %s" % e, file=sys.stderr)
+        return 2
+    print(export.summary_json(res))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="agentos", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -204,6 +215,9 @@ def main(argv=None) -> int:
     sub.add_parser("handoff", help="write the orchestrator handoff file").set_defaults(f=cmd_handoff)
     sub.add_parser("routines", help="create tickets for due routines").set_defaults(f=cmd_routines)
     sub.add_parser("breaker", help="show breaker state per lane").set_defaults(f=cmd_breaker)
+    p = sub.add_parser("export-legacy", help="write the legacy Dashboard ledgers (dispatch/*.tsv) from core state")
+    p.add_argument("--out", required=True, help="export folder; point the Dashboard's AQ_ROOT at it")
+    p.set_defaults(f=cmd_export_legacy)
     a = ap.parse_args(argv)
     return a.f(a)
 
