@@ -20,7 +20,7 @@ Written Dec 8, 2026. This splits AgentOS into a generic **core** anyone can run 
 | `core/verify.py` | Done only with proof (PASS, FAIL, BLOCKED, EMPTY) | `tools/verify_gate.py`, `tools/proof_of_work.py` |
 | `core/orchestrator.py` | Orchestrator registry and handoff snapshot | `tools/orchestrator_handoff.py`, `config/orchestrators.yaml` (live only) |
 | `core/routines.py` | Interval routines that create tickets | launchd jobs, bot routines |
-| `core/runners.py` | Codex CLI, Claude Code CLI, mock | `headless.sh`, `claude.sh`, `cloud.sh`, `gemini.sh` |
+| `core/runners.py`, `core/codex_cloud.py` | Codex CLI, Claude Code CLI, Gemini (Antigravity `agy`), Codex Cloud, mock | `headless.sh`, `claude.sh`, `cloud.sh`, `gemini.sh` |
 | `core/pack.py` | Pack loader: playbooks, copy rules, targets, lanes, guards, actions | `playbooks/`, `tools/copy_gate.py`, `tools/presend_gate.py`, `config/policy_rules.json` |
 
 ## What belongs in a pack

@@ -32,7 +32,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 1. Gmail and other real senders as pack actions that return provider proof (message id), not a file.
 2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
-4. A runner for Gemini (Antigravity) and Codex Cloud.
+4. ~~A runner for Gemini (Antigravity) and Codex Cloud.~~ Done in core: runner `gemini` runs `agy -p` with AI credit overages off, and runner `codex-cloud` submits with `codex cloud exec`, polls `codex cloud status` and saves the diff as `DIFF.patch` proof (never applied or pushed; that stays a pack action behind approvals). Both are tested in CI against fake CLIs, no credentials. Still to do before a switch: a shadow run of each against the live `gemini.sh` and `cloud.sh` lanes.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
 

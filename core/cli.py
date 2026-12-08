@@ -42,7 +42,7 @@ def cmd_doctor(a):
     print("state:  %s" % cfg.state_dir)
     print("runner: %s" % cfg.runner)
     from .runners import find_binary
-    for c in ("codex", "claude", "gh"):
+    for c in ("codex", "claude", "agy", "gh"):
         print("  %-7s %s" % (c, find_binary(c) or "not found"))
     from .lanes import free_disk_gb, load_average, pressure_level
     sw = swap_used_mb()
@@ -168,7 +168,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init", help="write agentos.json and check the box")
     p.add_argument("--pack", default="example")
-    p.add_argument("--runner", default="auto", choices=["auto", "codex", "claude", "mock"])
+    p.add_argument("--runner", default="auto", choices=["auto", "codex", "claude", "gemini", "codex-cloud", "mock"])
     p.add_argument("--force", action="store_true")
     p.set_defaults(f=cmd_init)
     sub.add_parser("doctor", help="show config, CLIs found and the resource hold").set_defaults(f=cmd_doctor)
