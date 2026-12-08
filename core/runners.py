@@ -2,6 +2,8 @@
 
   codex   `codex exec` (OpenAI Codex CLI), sandboxed to the workdir
   claude  `claude -p` (Claude Code CLI) in the workdir
+  gemini  `agy` (Gemini Antigravity CLI) in the workdir
+  codex-cloud  Codex Cloud CLI, configured with an explicit synchronous command override
   mock    deterministic, no model: calls the pack's mock_runner.py (used by tests and CI)
   auto    the first of codex, claude found on PATH, else an error
 
@@ -20,6 +22,8 @@ DEFAULT_CMDS = {
     "codex": ["codex", "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", "{workdir}", "{prompt}"],
     "claude": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits",
                "--allowedTools", "Read,Write,Edit,Bash(gh api notifications*),Bash(ls*),Bash(cat*)"],
+    # Antigravity's stable headless interface is `agy -p PROMPT`.
+    "gemini": ["agy", "-p", "{prompt}"],
 }
 
 
@@ -34,6 +38,16 @@ def find_binary(name: str) -> str | None:
     if name == "codex" and os.path.isfile(MAC_APP_CODEX) and os.access(MAC_APP_CODEX, os.X_OK):
         return MAC_APP_CODEX
     return None
+
+
+def command(name: str, prompt: str, workdir: Path, overrides: dict | None = None) -> list[str]:
+    """Build an argv vector for a configured runner, without invoking it."""
+    tmpl = (overrides or {}).get(name) or DEFAULT_CMDS.get(name)
+    if name == "codex-cloud" and name not in (overrides or {}):
+        raise RuntimeError("codex-cloud requires an explicit command override for the installed Codex Cloud CLI")
+    if not tmpl:
+        raise RuntimeError("unknown runner %s" % name)
+    return [a.replace("{prompt}", prompt).replace("{workdir}", str(workdir)) for a in tmpl]
 
 
 def resolve(name: str) -> str:
@@ -60,10 +74,7 @@ def run(name: str, prompt: str, workdir: Path, ticket: dict, pack, overrides: di
         mod.run(ticket, workdir, pack)
         log.write_text("mock runner ok\n")
         return {"runner": "mock", "returncode": 0}
-    tmpl = (overrides or {}).get(name) or DEFAULT_CMDS.get(name)
-    if not tmpl:
-        raise RuntimeError("unknown runner %s" % name)
-    cmd = [a.replace("{prompt}", prompt).replace("{workdir}", str(workdir)) for a in tmpl]
+    cmd = command(name, prompt, workdir, overrides)
     found = find_binary(cmd[0])
     if found:
         cmd[0] = found
