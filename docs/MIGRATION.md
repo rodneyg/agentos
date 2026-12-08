@@ -35,6 +35,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 4. A runner for Gemini (Antigravity) and Codex Cloud.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
+   Compatibility export added: `./agentos export-legacy --out <folder>` rebuilds `dispatch/task_states.tsv` and `dispatch/attempts.tsv` in the legacy column order from `.agentos/tickets` and `outcomes.jsonl` (`core/export.py`, golden test `tests/core/test_export_legacy.py`). For shadow mode, run the Dashboard with `AQ_ROOT=<folder>`. The exporter never writes inside `.agentos/` and refuses to overwrite a ledger it did not write, so it cannot touch the live `~/agent-queue` files. Core has no independent check yet, so `independently_verified` is always `no`.
 
 ## Side-by-side check (required before any switch)
 

@@ -21,6 +21,7 @@ Written Dec 8, 2026. This splits AgentOS into a generic **core** anyone can run 
 | `core/orchestrator.py` | Orchestrator registry and handoff snapshot | `tools/orchestrator_handoff.py`, `config/orchestrators.yaml` (live only) |
 | `core/routines.py` | Interval routines that create tickets | launchd jobs, bot routines |
 | `core/runners.py` | Codex CLI, Claude Code CLI, mock | `headless.sh`, `claude.sh`, `cloud.sh`, `gemini.sh` |
+| `core/export.py` | Compatibility export of core state to the legacy Dashboard ledgers | `tools/verify_gate.py` (`task_states.tsv`), `tools/attempts.py` (`attempts.tsv`) |
 | `core/pack.py` | Pack loader: playbooks, copy rules, targets, lanes, guards, actions | `playbooks/`, `tools/copy_gate.py`, `tools/presend_gate.py`, `config/policy_rules.json` |
 
 ## What belongs in a pack
