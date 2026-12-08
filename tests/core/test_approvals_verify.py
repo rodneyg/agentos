@@ -1,3 +1,4 @@
+import datetime
 import json
 import unittest
 from pathlib import Path
@@ -55,6 +56,107 @@ class ApprovalTests(CoreCase):
         self.led.reject(rec["id"], "tester")
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_same_recipient_is_blocked_after_a_send_on_the_same_et_day(self):
+        first = self.led.stage("T-1", ITEM)
+        first_aid = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_aid, self.pack)
+
+        second = self.led.stage("T-2", dict(ITEM, to="ME@example.com", subject="Different"))
+        second_aid = self.led.approve(second["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day:"):
+            self.led.check(second["id"], second_aid)
+
+    def test_duplicate_guard_allows_different_recipient(self):
+        first = self.led.stage("T-1", ITEM)
+        first_aid = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_aid, self.pack)
+
+        second = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        second_aid = self.led.approve(second["id"], "tester")
+        self.assertIsNotNone(self.led.check(second["id"], second_aid))
+
+    def _prior_send(self, item, days_ago):
+        rec = self.led.stage("T-0", item)
+        at = util.iso(util.now() - datetime.timedelta(days=days_ago))
+        util.append_jsonl(self.led.ledger, {"event": "sent", "item": rec["id"], "approval_id": "A-old",
+                                            "proof": {"path": "x"}, "at": at})
+        return rec
+
+    def _approved(self, item):
+        rec = self.led.stage("T-2", item)
+        return rec["id"], self.led.approve(rec["id"], "tester")
+
+    def test_legacy_recipient_subject_block_within_30_days(self):
+        self._prior_send(ITEM, days_ago=3)
+        iid, aid = self._approved(dict(ITEM, to="Me <ME@example.com>", body="A new body."))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: recipient\\+subject .* me@example.com$"):
+            self.led.check(iid, aid)
+
+    def test_legacy_body_hash_block_within_30_days(self):
+        self._prior_send(ITEM, days_ago=5)
+        iid, aid = self._approved(dict(ITEM, subject="Totally different", body="  short   NOTE. "))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: body-hash "):
+            self.led.check(iid, aid)
+
+    def test_reply_with_new_body_is_allowed_but_same_body_is_blocked(self):
+        self._prior_send(ITEM, days_ago=2)
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi", body="Following up."))
+        self.assertIsNotNone(self.led.check(iid, aid))
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi"))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: body-hash "):
+            self.led.check(iid, aid)
+
+    def test_duplicate_window_ends_after_30_days(self):
+        self._prior_send(ITEM, days_ago=31)
+        iid, aid = self._approved(dict(ITEM))
+        self.assertIsNotNone(self.led.check(iid, aid))
+
+    def test_new_subject_and_body_to_same_recipient_on_another_day_is_allowed(self):
+        self._prior_send(ITEM, days_ago=2)
+        iid, aid = self._approved(dict(ITEM, subject="Quarterly update", body="Different note."))
+        self.assertIsNotNone(self.led.check(iid, aid))
+
+    def test_threaded_reply_may_go_out_the_same_day_with_a_new_body(self):
+        self._prior_send(ITEM, days_ago=0)
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi", body="Thanks, one more thing.", thread_id="th-1"))
+        self.assertIsNotNone(self.led.check(iid, aid))
+        iid, aid = self._approved(dict(ITEM, body="Thanks, one more thing.", reply=True))
+        self.assertIsNotNone(self.led.check(iid, aid))
+
+    def test_re_subject_alone_is_still_blocked_the_same_day(self):
+        self._prior_send(ITEM, days_ago=0)
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi", body="Following up."))
+        with self.assertRaisesRegex(ApprovalError, "^same-person second email the same day: me@example.com$"):
+            self.led.check(iid, aid)
+
+    def test_threaded_reply_same_day_with_same_body_is_blocked(self):
+        self._prior_send(ITEM, days_ago=0)
+        iid, aid = self._approved(dict(ITEM, subject="Re: Hi", thread_id="th-1"))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: body-hash "):
+            self.led.check(iid, aid)
+
+    def test_legacy_message_id_block_at_any_age_and_recipient(self):
+        rec = self._prior_send(dict(ITEM, to="other@example.com"), days_ago=90)
+        events = util.read_jsonl(self.led.ledger)
+        assert events[-1]["item"] == rec["id"]
+        util.append_jsonl(self.led.ledger, dict(events[-1], proof={"message_id": "<m-1@mail>"}, approval_id="A-mid"))
+        iid, aid = self._approved(dict(ITEM, subject="New", body="New body.", message_id="<m-1@mail>"))
+        with self.assertRaisesRegex(ApprovalError, "^duplicate-blocked: message-id .* <m-1@mail>$"):
+            self.led.check(iid, aid)
+        iid, aid = self._approved(dict(ITEM, subject="New", body="New body.", message_id="<m-2@mail>"))
+        self.assertIsNotNone(self.led.check(iid, aid))
+
+    def test_bounced_or_failed_prior_send_does_not_count(self):
+        for event in ("bounced", "failed"):
+            prior = self._prior_send(ITEM, days_ago=0)
+            iid, aid = self._approved(dict(ITEM))
+            with self.assertRaises(ApprovalError):
+                self.led.check(iid, aid)
+            self.led.record_undelivered(prior["id"], event, "mailer-daemon")
+            self.assertIsNotNone(self.led.check(iid, aid))
+        with self.assertRaisesRegex(ApprovalError, "undelivered event must be one of"):
+            self.led.record_undelivered(prior["id"], "sent")
 
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
