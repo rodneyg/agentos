@@ -35,15 +35,30 @@ class LaneTests(CoreCase):
         self.assertEqual(open_lanes(lanes, running, 4), {"codex", "default"})
         self.assertEqual(open_lanes(lanes, running * 2, 4), set())
 
-    def test_swap_hold(self):
-        os.environ["AGENTOS_FAKE_SWAP_MB"] = "5000"
-        self.assertIn("swap", resource_hold({"max_swap_mb": 3072}))
-        os.environ["AGENTOS_FAKE_SWAP_MB"] = "100"
+    def test_swap_is_hint_only_unless_configured(self):
+        os.environ["AGENTOS_FAKE_SWAP_MB"] = "7000"
         self.assertIsNone(resource_hold({"max_swap_mb": 3072}))
+        self.assertIn("swap", resource_hold({"max_swap_mb": 3072, "swap_is_gate": True}))
+
+    def test_load_and_disk_holds(self):
+        cfg = {"pressure_hold_level": 2, "max_load": 12, "min_free_disk_gb": 50}
+        os.environ["AGENTOS_FAKE_LOAD"] = "13.5"
+        self.assertIn("load", resource_hold(cfg))
+        os.environ["AGENTOS_FAKE_LOAD"] = "7"
+        os.environ["AGENTOS_FAKE_DISK_GB"] = "40"
+        self.assertIn("free disk", resource_hold(cfg))
+        os.environ["AGENTOS_FAKE_DISK_GB"] = "80"
+        self.assertIsNone(resource_hold(cfg))
+
+    def test_pressure_warn_holds_and_override_skips(self):
+        os.environ["AGENTOS_FAKE_PRESSURE"] = "warn"
+        self.assertIn("pressure", resource_hold({}))
+        os.environ["AGENTOS_IGNORE_RESOURCE_HOLD"] = "1"
+        self.assertIsNone(resource_hold({}))
 
     def test_pressure_hold(self):
         os.environ["AGENTOS_FAKE_PRESSURE"] = "critical"
-        self.assertEqual(resource_hold({}), "memory pressure critical")
+        self.assertEqual(resource_hold({}), "memory pressure level 4")
 
 
 class BreakerTests(CoreCase):

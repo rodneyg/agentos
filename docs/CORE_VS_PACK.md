@@ -14,7 +14,7 @@ Written Dec 8, 2026. This splits AgentOS into a generic **core** anyone can run 
 |---|---|---|
 | `core/ticketqueue.py` | File-based ticket queue, locked transitions | `dispatch_pass.py`, `ready/` `completed/` `failed/` folders |
 | `core/dispatch.py` | Gate, claim, run, verify, stage outbound, record outcome | `dispatch_pass.py`, `headless.sh` |
-| `core/lanes.py` | Lane caps, total cap, swap and memory pressure hold | `tools/capacity_guardian.py`, `tools/delegation_throttle.py`, throttle env caps |
+| `core/lanes.py` | Lane caps, total cap, resource hold on memory pressure, load and free disk (swap is a hint) | `tools/capacity_guardian.py`, `tools/delegation_throttle.py`, throttle env caps |
 | `core/breaker.py` | Per-lane outcome circuit breaker with half-open probe | `tools/lane_outcome_breaker.py` (live only), `tools/lane_breaker.py` |
 | `core/approvals.py` | Fail-closed approval record, one fresh id per send, hash bound, single use | `tools/send_queue.py` approval ledger |
 | `core/verify.py` | Done only with proof (PASS, FAIL, BLOCKED, EMPTY) | `tools/verify_gate.py`, `tools/proof_of_work.py` |

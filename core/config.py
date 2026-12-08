@@ -11,7 +11,7 @@ DEFAULTS = {
     "state_dir": ".agentos",
     "runner": "auto",
     "lanes": {},
-    "resource_hold": {"max_swap_mb": 3072, "max_running_total": 4},
+    "resource_hold": {"pressure_hold_level": 2, "max_load": 12, "min_free_disk_gb": 50, "max_running_total": 4},
 }
 
 
@@ -47,7 +47,12 @@ def load(root: Path | None = None) -> Config:
     raw = dict(DEFAULTS)
     cfg_path = Path(os.environ.get("AGENTOS_CONFIG", root / "agentos.json"))
     if cfg_path.exists():
-        raw.update(json.loads(cfg_path.read_text()))
+        user = json.loads(cfg_path.read_text())
+        if isinstance(user.get("resource_hold"), dict):
+            hold = dict(DEFAULTS["resource_hold"])
+            hold.update(user["resource_hold"])
+            user = dict(user, resource_hold=hold)
+        raw.update(user)
     pack = os.environ.get("AGENTOS_PACK", raw["pack"])
     state = Path(os.environ.get("AGENTOS_STATE_DIR", raw["state_dir"])).expanduser()
     if not state.is_absolute():

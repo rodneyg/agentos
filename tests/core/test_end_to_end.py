@@ -25,9 +25,9 @@ class EndToEndTests(CoreCase):
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
         self.assertEqual(len(list((self.cfg.state_dir / "outbox").glob("*.eml"))), 1)
 
-    def test_swap_hold_prevents_launch(self):
+    def test_resource_hold_prevents_launch(self):
         routines.new_from_template(self.cfg, self.pack, "github-digest")
-        os.environ["AGENTOS_FAKE_SWAP_MB"] = "99999"
+        os.environ["AGENTOS_FAKE_PRESSURE"] = "critical"
         self.assertEqual(dispatch.run_once(self.cfg, self.pack)["action"], "hold")
 
     def test_failed_runs_open_breaker(self):

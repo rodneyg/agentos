@@ -42,7 +42,7 @@ Run the new core in **shadow mode** on the Mini for at least 7 days, with these 
 
 - Separate clone (for example `~/agentos-split`), separate state dir, its own launchd label. It never touches `~/agent-queue`, its jobs or the Dashboard.
 - Shadow runs use the mock runner or a dry-run action, so **nothing is sent, posted or submitted**. Every outbound item stops at the approval ledger.
-- Counts against the same Mini load cap: at most one shadow job at a time, and it waits whenever swap is over 3 GB.
+- Counts against the same Mini load cap: at most one shadow job at a time, and it waits while memory pressure is warn or critical, the 1-minute load is 12 or more, or free disk is under 50 GB (standing rule, Dec 7). Static swap used is a hint only.
 
 Each day compare the two systems on the same input tickets:
 
@@ -54,7 +54,7 @@ Each day compare the two systems on the same input tickets:
 | Guards | every live send-blocking exit code (duplicate, suppression, privacy, domain cap, holiday, commitment, contact exclusion) reproduced by a pack guard test |
 | Breaker and resource hold | trips at the same points on a replay of the last 7 days of attempts |
 | Handoff snapshot | contains every open ticket, pending approval, deadline and standing rule the live handoff has |
-| Load | shadow never pushes swap over 3 GB or the local job count over the cap |
+| Load | shadow never runs while pressure is not normal, load is 12 or more, or free disk is under 50 GB, and never pushes the local job count over the cap |
 
 ## Switch steps (only after the owner approves)
 

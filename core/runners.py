@@ -11,6 +11,7 @@ Command lines can be overridden in agentos.json under "runners", e.g.
 from __future__ import annotations
 
 import importlib.util
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,11 +23,24 @@ DEFAULT_CMDS = {
 }
 
 
+MAC_APP_CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+
+
+def find_binary(name: str) -> str | None:
+    """PATH first, then the Codex CLI bundled inside the ChatGPT macOS app."""
+    found = shutil.which(name)
+    if found:
+        return found
+    if name == "codex" and os.path.isfile(MAC_APP_CODEX) and os.access(MAC_APP_CODEX, os.X_OK):
+        return MAC_APP_CODEX
+    return None
+
+
 def resolve(name: str) -> str:
     if name != "auto":
         return name
     for cand in ("codex", "claude"):
-        if shutil.which(cand):
+        if find_binary(cand):
             return cand
     raise RuntimeError("no runner found: install the Codex CLI or Claude Code CLI, or set runner to mock")
 
@@ -50,7 +64,10 @@ def run(name: str, prompt: str, workdir: Path, ticket: dict, pack, overrides: di
     if not tmpl:
         raise RuntimeError("unknown runner %s" % name)
     cmd = [a.replace("{prompt}", prompt).replace("{workdir}", str(workdir)) for a in tmpl]
-    if not shutil.which(cmd[0]):
+    found = find_binary(cmd[0])
+    if found:
+        cmd[0] = found
+    if not found:
         raise RuntimeError("%s not found on PATH" % cmd[0])
     with open(log, "w") as lf:
         try:

@@ -27,7 +27,8 @@ def cmd_init(a):
         print("agentos.json already exists (use --force to overwrite)")
     else:
         data = {"pack": a.pack, "runner": a.runner, "state_dir": ".agentos",
-                "resource_hold": {"max_swap_mb": 3072, "max_running_total": 4},
+                "resource_hold": {"pressure_hold_level": 2, "max_load": 12, "min_free_disk_gb": 50,
+                                  "max_running_total": 4},
                 "orchestrators": orchestrator.DEFAULT_REGISTRY, "active_orchestrator": "human"}
         p.write_text(json.dumps(data, indent=2) + "\n")
         print("wrote %s (pack=%s, runner=%s)" % (p, a.pack, a.runner))
@@ -40,10 +41,17 @@ def cmd_doctor(a):
     print("pack:   %s (%s)" % (pack.name, pack.path))
     print("state:  %s" % cfg.state_dir)
     print("runner: %s" % cfg.runner)
+    from .runners import find_binary
     for c in ("codex", "claude", "gh"):
-        print("  %-7s %s" % (c, shutil.which(c) or "not found"))
+        print("  %-7s %s" % (c, find_binary(c) or "not found"))
+    from .lanes import free_disk_gb, load_average, pressure_level
     sw = swap_used_mb()
-    print("swap:   %s" % ("unknown" if sw is None else "%.0f MB" % sw))
+    print("pressure: %s (1 normal, 2 warn, 4 critical)" % pressure_level())
+    la = load_average()
+    print("load:   %s" % ("unknown" if la is None else "%.1f" % la))
+    fd = free_disk_gb()
+    print("disk:   %s" % ("unknown" if fd is None else "%.0f GB free" % fd))
+    print("swap:   %s (hint only)" % ("unknown" if sw is None else "%.0f MB" % sw))
     print("hold:   %s" % (resource_hold(cfg.raw.get("resource_hold", {})) or "none"))
     return 0
 
