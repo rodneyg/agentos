@@ -25,6 +25,6 @@
   "targets_file": "targets.json",
   "handoff_rules": [
     "Outbound in this pack only goes to addresses in targets.json.",
-    "The demo send is fake: it writes a file to .agentos/outbox and never leaves the box."
+    "The demo send is fake: it returns provider-style message ID proof and never leaves the box."
   ]
 }

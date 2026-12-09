@@ -20,7 +20,10 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider")
+        self.assertEqual(proof["provider"], "example")
+        self.assertRegex(proof["message_id"], r"^example-[0-9a-f]{24}$")
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
