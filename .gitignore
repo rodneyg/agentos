@@ -173,6 +173,10 @@ contacts/
 !/agentos.example.json
 !/core/
 !/core/*.py
+!/interfaces/
+/interfaces/*
+!/interfaces/*.py
+!/interfaces/*.json
 /.agentos/
 /agentos.json
 # Packs: only the public example ships. Personal packs live in a private repo or outside this tree.

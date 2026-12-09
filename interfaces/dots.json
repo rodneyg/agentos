@@ -1,0 +1,11 @@
+{
+  "approval_mode": "text_code",
+  "tool_routes": {
+    "request_approval": "native",
+    "send_email": "gmail_draft",
+    "post_brief": "mini_bridge",
+    "check_mini_health": "native"
+  },
+  "max_chars": 180,
+  "trigger_mode": "app_event"
+}
