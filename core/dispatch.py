@@ -7,6 +7,7 @@ from pathlib import Path
 from . import util, verify
 from .approvals import ApprovalLedger
 from .breaker import Breaker
+from .provider_outage import ProviderOutageBreaker, classify_file, provider_for_runner
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
 from .ticketqueue import TicketQueue
@@ -39,6 +40,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    provider_br = ProviderOutageBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -51,6 +53,14 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     skipped = {}
     for lane in free:
         ok, why = br.allow(lane)
+        lane_runner = (lanes_cfg.get(lane) or {}).get("runner") or cfg.runner
+        try:
+            lane_runner = runners.resolve(lane_runner)
+        except RuntimeError:
+            pass
+        provider = provider_for_runner(lane_runner)
+        if ok and provider:
+            ok, why = provider_br.allow(provider)
         if ok:
             allowed.add(lane)
         else:
@@ -72,6 +82,14 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
+    provider = provider_for_runner(info.get("runner") or runner_name)
+    if provider:
+        outage = classify_file(workdir / "runner.log", info.get("runner") or runner_name,
+                               "FAILED" if info.get("error") or info.get("returncode", 0) else "SUCCESS")
+        if outage:
+            provider_br.record(outage, "failed")
+        elif v == verify.PASS:
+            provider_br.record(provider, "verified")
     staged = []
     if v == verify.PASS:
         ledger = ApprovalLedger(cfg.state_dir)
