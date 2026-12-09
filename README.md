@@ -188,7 +188,10 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-09 feat(approvals): block duplicate recipient sends
 - 2026-12-08 feat(launchd): schedule routines and one run pass
+- 2026-12-08 feat(core): duplicate guard parity: threaded replies may go out the same day, message-id blocks at any age, bounced or failed sends stop counting
+- 2026-12-08 feat(core): block repeat recipient sends each day and within 30 days by subject or body, matching the legacy ledger block reasons
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
 - 2026-12-07 test(mini-watch-common): cover events.log tab safety, dry-run suffix and queue root fallback
