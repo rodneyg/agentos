@@ -1,4 +1,5 @@
 import json
+import datetime as dt
 import unittest
 from pathlib import Path
 
@@ -55,6 +56,43 @@ class ApprovalTests(CoreCase):
         self.led.reject(rec["id"], "tester")
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_same_recipient_sent_today_is_blocked_with_legacy_reason(self):
+        first = self.led.stage("T-1", ITEM)
+        first_approval = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_approval, self.pack)
+
+        second = self.led.stage("T-2", dict(ITEM, subject="Another note"))
+        second_approval = self.led.approve(second["id"], "tester")
+        with self.assertRaisesRegex(
+            ApprovalError, r"same-person second email the same day: me@example\.com"
+        ):
+            self.led.check(second["id"], second_approval)
+
+    def test_different_recipient_and_next_day_are_allowed(self):
+        first = self.led.stage("T-1", ITEM)
+        first_approval = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_approval, self.pack)
+
+        other = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        other_approval = self.led.approve(other["id"], "tester")
+        self.led.check(other["id"], other_approval)
+
+        sent = next(e for e in util.read_jsonl(self.led.ledger) if e.get("event") == "sent")
+        old = dt.datetime.fromisoformat(sent["at"]) - dt.timedelta(days=1)
+        events = util.read_jsonl(self.led.ledger)
+        next(e for e in events if e.get("event") == "sent")["at"] = old.isoformat(timespec="seconds")
+        self.led.ledger.write_text("".join(json.dumps(e) + "\n" for e in events))
+        repeat = self.led.stage("T-3", dict(ITEM, subject="Next day"))
+        repeat_approval = self.led.approve(repeat["id"], "tester")
+        self.led.check(repeat["id"], repeat_approval)
+
+    def test_corrupt_sent_item_fails_closed(self):
+        self.led.ledger.write_text(json.dumps({"event": "sent", "item": "O-missing", "at": util.iso()}) + "\n")
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "unreadable item"):
+            self.led.check(rec["id"], aid)
 
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)

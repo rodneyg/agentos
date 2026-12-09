@@ -15,10 +15,12 @@ import hashlib
 import json
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
 
 
 class ApprovalError(Exception):
@@ -109,11 +111,54 @@ class ApprovalLedger:
             raise ApprovalError("approval expired; get a fresh one")
         if content_hash(item) != g["hash"]:
             raise ApprovalError("content changed after approval")
+        duplicate_reason = self.duplicate_reason(item, item_id)
+        if duplicate_reason:
+            raise ApprovalError(duplicate_reason)
         return g
+
+    def duplicate_reason(self, item: dict, item_id: str = "") -> str | None:
+        """Return the legacy block reason for a recipient already contacted today (ET)."""
+        if not item.get("to"):
+            return None
+        try:
+            current_day = util.now().astimezone(ET).date()
+        except (OverflowError, ValueError) as exc:
+            raise ApprovalError("invalid current time while checking duplicate recipient") from exc
+        recipients = {
+            part.strip().strip("<>").casefold()
+            for part in str(item["to"]).replace(";", ",").split(",")
+            if "@" in part
+        }
+        for event in util.read_jsonl(self.ledger):
+            if event.get("event") != "sent" or event.get("item") == item_id:
+                continue
+            try:
+                sent_at = dt.datetime.fromisoformat(event["at"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if sent_at.astimezone(ET).date() != current_day:
+                continue
+            try:
+                prior = self.get(event["item"]).get("item", {})
+            except (ApprovalError, OSError, ValueError):
+                raise ApprovalError("sent ledger references an unreadable item; refusing duplicate check")
+            prior_recipients = {
+                part.strip().strip("<>").casefold()
+                for part in str(prior.get("to") or "").replace(";", ",").split(",")
+                if "@" in part
+            }
+            overlap = sorted(recipients & prior_recipients)
+            if overlap:
+                return "same-person second email the same day: " + overlap[0]
+        return None
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
         if not proof:
             raise ApprovalError("send returned no proof; not recording as sent")
+        rec = self.get(item_id)
+        duplicate_reason = self.duplicate_reason(rec["item"], item_id)
+        if duplicate_reason:
+            raise ApprovalError(duplicate_reason)
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
