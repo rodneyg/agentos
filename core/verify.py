@@ -38,15 +38,24 @@ def assess(workdir: Path) -> dict:
         return {"verdict": BLOCKED, "reasons": [res.get("blocker") or "agent reported BLOCKED"], "result": res}
     if status != "SUCCESS":
         return {"verdict": FAIL, "reasons": ["status %r" % status], "result": res}
-    proof = res.get("proof") or []
-    outbound = res.get("outbound") or []
+    raw_proof = res.get("proof", [])
+    raw_outbound = res.get("outbound", [])
+    if not isinstance(raw_proof, list):
+        return {"verdict": FAIL, "reasons": ["proof must be a list"], "result": res}
+    if not isinstance(raw_outbound, list):
+        return {"verdict": FAIL, "reasons": ["outbound must be a list"], "result": res}
+    proof = raw_proof
+    outbound = raw_outbound
     if not proof and not outbound:
         return {"verdict": EMPTY, "reasons": ["SUCCESS with nothing produced"], "result": res}
     if not proof:
         return {"verdict": FAIL, "reasons": ["SUCCESS without proof"], "result": res}
     bad = []
     for p in proof:
-        kind = (p or {}).get("type")
+        if not isinstance(p, dict):
+            bad.append("proof item must be an object")
+            continue
+        kind = p.get("type")
         if kind == "file":
             f = (workdir / str(p.get("path", ""))).resolve()
             if not f.is_relative_to(workdir):

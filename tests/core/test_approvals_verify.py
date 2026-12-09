@@ -73,6 +73,19 @@ class VerifyTests(CoreCase):
             (d / "RESULT.json").write_text(result if isinstance(result, str) else json.dumps(result))
         return d
 
+    def test_malformed_proof_shapes_fail_closed(self):
+        cases = [
+            ({"status": "SUCCESS", "proof": "file.md"}, "proof must be a list"),
+            ({"status": "SUCCESS", "proof": ["file.md"]}, "proof item must be an object"),
+            ({"status": "SUCCESS", "proof": [None]}, "proof item must be an object"),
+            ({"status": "SUCCESS", "proof": [], "outbound": {}}, "outbound must be a list"),
+        ]
+        for result, reason in cases:
+            with self.subTest(result=result):
+                assessed = verify.assess(self.wd(result))
+                self.assertEqual(assessed["verdict"], verify.FAIL)
+                self.assertIn(reason, assessed["reasons"])
+
     def test_verdicts(self):
         self.assertEqual(verify.assess(self.wd())["verdict"], verify.FAIL)
         self.assertEqual(verify.assess(self.wd("{oops"))["verdict"], verify.FAIL)
