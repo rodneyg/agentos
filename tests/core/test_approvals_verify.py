@@ -73,6 +73,13 @@ class VerifyTests(CoreCase):
             (d / "RESULT.json").write_text(result if isinstance(result, str) else json.dumps(result))
         return d
 
+    def test_non_object_json_result_fails_closed(self):
+        for payload in ("null", "[]", "42", "\"SUCCESS\""):
+            with self.subTest(payload=payload):
+                assessed = verify.assess(self.wd(payload))
+                self.assertEqual(assessed["verdict"], verify.FAIL)
+                self.assertEqual(assessed["reasons"], ["RESULT.json is not an object"])
+
     def test_verdicts(self):
         self.assertEqual(verify.assess(self.wd())["verdict"], verify.FAIL)
         self.assertEqual(verify.assess(self.wd("{oops"))["verdict"], verify.FAIL)
