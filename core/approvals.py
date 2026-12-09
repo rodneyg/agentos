@@ -15,10 +15,12 @@ import hashlib
 import json
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
 
 
 class ApprovalError(Exception):
@@ -42,14 +44,52 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    def _duplicate_reason(self, item: dict, staged_at: str) -> str | None:
+        """Mirror the legacy same-person, same-ET-day outbound gate."""
+        when = dt.datetime.fromisoformat(staged_at).astimezone(ET)
+        recipient = (item.get("to") or "").strip().casefold()
+        if not recipient:
+            return None
+        day = when.date()
+        for event in util.read_jsonl(self.ledger):
+            if event.get("event") not in {"staged", "sent"}:
+                continue
+            other_id = event.get("item")
+            if not other_id:
+                continue
+            try:
+                other = self.get(other_id)
+                other_when = dt.datetime.fromisoformat(other.get("staged", "")).astimezone(ET)
+            except (ApprovalError, ValueError):
+                continue
+            if other_when.date() != day:
+                continue
+            if (other.get("item", {}).get("to") or "").strip().casefold() != recipient:
+                continue
+            # Legacy preflight permits a threaded reply with a fresh body.
+            outgoing_reply = (item.get("reply") or item.get("thread_id") or
+                              (item.get("subject") or "").lstrip().casefold().startswith(("re:", "fw:", "fwd:")))
+            existing_reply = (other.get("item", {}).get("reply") or other.get("item", {}).get("thread_id") or
+                              (other.get("item", {}).get("subject") or "").lstrip().casefold().startswith(("re:", "fw:", "fwd:")))
+            same_thread = bool(item.get("thread_id") and item.get("thread_id") == other.get("item", {}).get("thread_id"))
+            if outgoing_reply and (existing_reply or same_thread or item.get("thread_id")) and content_hash(item) != content_hash(other.get("item", {})):
+                continue
+            return "same-person second email the same day: %s" % other_id
+        return None
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
         item_id = "O-%s" % secrets.token_hex(4)
+        staged = util.iso()
+        reasons = list(block_reasons or [])
+        duplicate = self._duplicate_reason(item, staged)
+        if duplicate and duplicate not in reasons:
+            reasons.append(duplicate)
         rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
+               "staged": staged, "block_reasons": reasons}
         util.write_json(self.items / ("%s.json" % item_id), rec)
         util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
                                         "ticket": ticket_id, "at": rec["staged"],
-                                        "blocked": bool(block_reasons)})
+                                        "blocked": bool(reasons)})
         return rec
 
     def get(self, item_id: str) -> dict:
