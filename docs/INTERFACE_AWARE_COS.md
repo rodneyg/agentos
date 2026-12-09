@@ -1,0 +1,7 @@
+# Interface-aware Chief of Staff
+
+Manifests in `interfaces/` describe how a client is woken, where its tools run, its approval method and its output limit. They are JSON files validated by `interfaces.adapter.validate_manifest`. A manifest must name every supported intent route. `approval_mode` is `ui_card` or `text_code`; routes are `native`, `mini_bridge` or `gmail_draft`; `trigger_mode` is `chat_turn`, `sms`, `scheduled` or `app_event`; `max_chars` is a positive integer of at least 32.
+
+Playbooks emit structured intents without naming an interface. Supported intents are `request_approval` (`code`, `summary`, `item_id`, `content_hash`), `send_email` (`to`, `subject`, `body`), `post_brief` (`title`, `body`) and `check_mini_health` (no fields). `adapt` selects each tool route and renders the approval for the target client.
+
+`approvals.json` is a shared queue in the caller's state directory. Each entry has a code, core approval item id, content hash, summary, status and expiry. Queue updates lock a sidecar file and replace the JSON atomically. Codes are allocated in order as A1, A2 and so on. A reply containing exactly one `OK A1` approves the matching still-pending, unexpired core record; `SKIP A1` rejects it. Matching is case-insensitive and permits surrounding text. Unknown, ambiguous, expired, resolved or content-changed entries fail closed. The core approval ledger still binds approval to the staged content hash and its one-time approval id.

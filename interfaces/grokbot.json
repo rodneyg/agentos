@@ -1,0 +1,11 @@
+{
+  "approval_mode": "ui_card",
+  "tool_routes": {
+    "request_approval": "native",
+    "send_email": "gmail_draft",
+    "post_brief": "native",
+    "check_mini_health": "mini_bridge"
+  },
+  "max_chars": 4000,
+  "trigger_mode": "chat_turn"
+}
