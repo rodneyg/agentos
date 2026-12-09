@@ -1,7 +1,7 @@
 """Deterministic stand-in for a model, used by tests, CI and the no-CLI quickstart.
 
 It does what the playbook asks using the fixture file, so the whole loop (queue, gate, verify,
-approval, fake send) runs without any model or network.
+approval, fake provider action) runs without any model or network.
 """
 import json
 from pathlib import Path
