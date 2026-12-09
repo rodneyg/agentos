@@ -20,8 +20,27 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["provider"], "example")
+        self.assertTrue(proof["message_id"].startswith("fake-"))
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
         with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, self.pack)
+
+    def test_missing_provider_message_id_consumes_approval_as_uncertain(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+
+        class BadReceiptPack:
+            def check_outbound(self, item):
+                return []
+
+            def send(self, item, approval):
+                return {"type": "file", "path": "message.eml"}
+
+        with self.assertRaisesRegex(ApprovalError, "provider message_id"):
+            self.led.send(rec["id"], aid, BadReceiptPack())
+        self.assertEqual(self.led.status(rec["id"]), "uncertain")
+        with self.assertRaisesRegex(ApprovalError, "uncertain"):
             self.led.send(rec["id"], aid, self.pack)
 
     def test_approval_bound_to_item_and_content(self):

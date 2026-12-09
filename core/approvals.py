@@ -60,7 +60,7 @@ class ApprovalLedger:
 
     def status(self, item_id: str) -> str:
         ev = [e["event"] for e in self._events(item_id)]
-        for s in ("sent", "rejected", "approved"):
+        for s in ("sent", "uncertain", "rejected", "approved"):
             if s in ev:
                 return s
         return "pending"
@@ -77,7 +77,7 @@ class ApprovalLedger:
         rec = self.get(item_id)
         if rec.get("block_reasons"):
             raise ApprovalError("item is blocked by guards: %s" % "; ".join(rec["block_reasons"]))
-        if self.status(item_id) in ("sent", "rejected"):
+        if self.status(item_id) in ("sent", "uncertain", "rejected"):
             raise ApprovalError("item %s is already %s" % (item_id, self.status(item_id)))
         aid = "A-%s" % secrets.token_hex(6)
         exp = util.iso(util.now() + dt.timedelta(seconds=ttl_sec))
@@ -103,6 +103,8 @@ class ApprovalLedger:
             raise ApprovalError("approval id was issued for a different item")
         if any(e.get("event") == "sent" and e.get("approval_id") == approval_id for e in events):
             raise ApprovalError("approval id already used; a new send needs a fresh approval")
+        if any(e.get("event") == "uncertain" and e.get("approval_id") == approval_id for e in events):
+            raise ApprovalError("send outcome is uncertain; reconcile with the provider before retrying")
         if any(e.get("event") == "rejected" and e.get("item") == item_id for e in events):
             raise ApprovalError("item was rejected")
         if util.now() > util.parse_iso(g["expires"]):
@@ -112,10 +114,18 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
-            raise ApprovalError("send returned no proof; not recording as sent")
+        if not isinstance(proof, dict) or not all(
+                isinstance(proof.get(key), str) and proof[key].strip()
+                for key in ("provider", "message_id")):
+            raise ApprovalError("send proof needs a provider and provider message_id")
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
+
+    def record_uncertain(self, item_id: str, approval_id: str, reason: str) -> None:
+        """Consume an approval when a provider call may have succeeded without usable proof."""
+        util.append_jsonl(self.ledger, {"event": "uncertain", "item": item_id,
+                                        "approval_id": approval_id, "reason": reason,
+                                        "at": util.iso()})
 
     def send(self, item_id: str, approval_id: str, pack) -> dict:
         """Gate, send through the pack's action, and record proof. Fail closed at every step."""
@@ -125,7 +135,12 @@ class ApprovalLedger:
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
-            proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                             "state_dir": str(self.dir.parent)})
-            self.record_sent(item_id, approval_id, proof)
+            try:
+                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                                 "state_dir": str(self.dir.parent)})
+                self.record_sent(item_id, approval_id, proof)
+            except Exception as exc:
+                # The provider may have accepted the message before returning a bad receipt.
+                self.record_uncertain(item_id, approval_id, type(exc).__name__)
+                raise
         return proof
