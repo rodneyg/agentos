@@ -26,6 +26,17 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_provider_response_is_reduced_to_receipt_fields(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.pack.actions.send = lambda item, pack, approval: {
+            "provider": "example", "message_id": "fake-receipt", "private_body": "do not store"
+        }
+        receipt = self.led.send(rec["id"], aid, self.pack)
+        self.assertEqual(receipt, {"provider": "example", "message_id": "fake-receipt"})
+        sent = [row for row in util.read_jsonl(self.led.ledger) if row.get("event") == "sent"]
+        self.assertEqual(sent[-1]["proof"], receipt)
+
     def test_missing_provider_message_id_consumes_approval_as_uncertain(self):
         rec = self.led.stage("T-1", ITEM)
         aid = self.led.approve(rec["id"], "tester")

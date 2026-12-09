@@ -113,11 +113,16 @@ class ApprovalLedger:
             raise ApprovalError("content changed after approval")
         return g
 
-    def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
+    @staticmethod
+    def provider_proof(proof: dict) -> dict:
         if not isinstance(proof, dict) or not all(
                 isinstance(proof.get(key), str) and proof[key].strip()
                 for key in ("provider", "message_id")):
             raise ApprovalError("send proof needs a provider and provider message_id")
+        return {key: proof[key].strip() for key in ("provider", "message_id")}
+
+    def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
+        proof = self.provider_proof(proof)
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
@@ -136,8 +141,9 @@ class ApprovalLedger:
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
             try:
-                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                                 "state_dir": str(self.dir.parent)})
+                proof = self.provider_proof(pack.send(
+                    rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                  "state_dir": str(self.dir.parent)}))
                 self.record_sent(item_id, approval_id, proof)
             except Exception as exc:
                 # The provider may have accepted the message before returning a bad receipt.
