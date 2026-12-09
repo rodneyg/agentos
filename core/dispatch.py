@@ -68,6 +68,12 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
+    # Some runner failures are visible only in the provider's log text. Feed that
+    # evidence into the same lane breaker used by outcome failures.
+    try:
+        br.record_provider_log(t["lane"], (workdir / "runner.log").read_text(errors="replace"))
+    except OSError:
+        pass
     a = verify.assess(workdir)
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]

@@ -32,6 +32,8 @@ class EndToEndTests(CoreCase):
 
     def test_failed_runs_open_breaker(self):
         q = TicketQueue(self.cfg.state_dir)
+        self.cfg.raw["lanes"] = {"default": {"cap": 4}}
+        self.cfg.raw["lanes"] = {"default": {"cap": 4}}
         for i in range(4):
             q.create("t%d" % i, lane="default")
         noop = lambda *a, **k: {"runner": "noop"}  # writes no RESULT.json: FAIL
@@ -47,6 +49,27 @@ class EndToEndTests(CoreCase):
             raise RuntimeError("codex not found on PATH")
         r = dispatch.run_once(self.cfg, self.pack, boom)
         self.assertEqual((r["verdict"], r["state"]), ("FAIL", "failed"))
+
+    def test_provider_outage_log_replay_opens_breaker(self):
+        q = TicketQueue(self.cfg.state_dir)
+        self.cfg.raw["lanes"] = {"default": {"cap": 4}}
+        for i in range(4):
+            q.create("provider-%d" % i, lane="default")
+
+        def outage(*args, **kwargs):
+            workdir = args[2]
+            (workdir / "runner.log").write_text("ERROR: unexpected status 503 from provider\n")
+            return {"runner": "codex", "returncode": 1}
+
+        for _ in range(2):
+            result = dispatch.run_once(self.cfg, self.pack, outage)
+            self.assertEqual(result["action"], "ran")
+            self.assertEqual(result["verdict"], "FAIL")
+        result = dispatch.run_once(self.cfg, self.pack, outage)
+        state = dispatch.Breaker(self.cfg.state_dir).state("default")
+        self.assertEqual(state["state"], "open")
+        self.assertEqual(result["action"], "idle")
+        self.assertIn("default", result["skipped_lanes"])
 
     def test_routines_due_once_per_interval(self):
         self.assertEqual(len(routines.tick(self.cfg, self.pack)), 1)
