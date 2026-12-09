@@ -184,3 +184,9 @@ contacts/
 !/packs/example/**/*.py
 !/packs/example/**/*.json
 !/packs/example/**/*.md
+
+# Isolated exploration package added by reviewed pull requests.
+!/exploration/
+!/exploration/**/
+!/exploration/**/*.py
+!/exploration/**/*.md
