@@ -30,7 +30,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 ## Gaps to close in core before a switch
 
 1. Gmail and other real senders as pack actions that return provider proof (message id), not a file.
-2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
+2. Done: a per-recipient and per-day duplicate guard in `core/approvals.py` with the legacy ledger block reasons (same-person second email the same day, except an explicit threaded reply; within 30 days recipient+subject and body-hash, replies allowed with a new body; message-id at any age; bounced or failed sends do not count).
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
 4. A runner for Gemini (Antigravity) and Codex Cloud.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
