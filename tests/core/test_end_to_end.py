@@ -20,10 +20,11 @@ class EndToEndTests(CoreCase):
         [item] = led.pending()
         self.assertEqual(list((self.cfg.state_dir / "outbox").glob("*")) if (self.cfg.state_dir / "outbox").exists() else [], [])
         aid = led.approve(item["id"], "tester")
+        self.pack.data["provider_send"] = lambda outbound, approval: {"message_id": "provider-e2e"}
         led.send(item["id"], aid, self.pack)
         dispatch.settle_ticket(self.cfg, t["id"])
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
-        self.assertEqual(len(list((self.cfg.state_dir / "outbox").glob("*.eml"))), 1)
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
 
     def test_resource_hold_prevents_launch(self):
         routines.new_from_template(self.cfg, self.pack, "github-digest")
@@ -70,8 +71,14 @@ class EndToEndTests(CoreCase):
         self.assertEqual(out["verdict"], "PASS")
         item = out["outbound"][0]["id"]
         aid = run("approve", item, "--by", "tester").strip()
+        # The example pack intentionally has no live provider; configure an offline test callback.
+        pack_actions = self.tmp / "packs" / "example" / "actions.py"
+        pack_actions.write_text(
+            "def send(item, pack, approval):\n"
+            "    return {'type': 'provider_message', 'message_id': 'provider-cli'}\n"
+        )
         sent = json.loads(run("send", item, aid))
-        self.assertTrue(sent["proof"]["path"].endswith(".eml"))
+        self.assertEqual(sent["proof"], {"type": "provider_message", "message_id": "provider-cli"})
         self.assertIn('"state": "done"', run("show", tid))
 
 
