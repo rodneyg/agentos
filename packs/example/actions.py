@@ -1,16 +1,24 @@
-"""Pack actions: the only code allowed to make something leave the box.
+"""Pack actions: the only code allowed to make something leave the box."""
 
-The example 'send' is fake. It writes the message to <state_dir>/outbox/<item>.eml and returns
-that path as proof. Swap this for a real Gmail or Slack call in your own pack.
-"""
-import json
-from pathlib import Path
+
+def _provider_proof(result):
+    """Require a provider-issued message ID, never a local file as send proof."""
+    if not isinstance(result, dict):
+        raise RuntimeError("provider send must return a mapping with message_id")
+    message_id = result.get("message_id")
+    if not isinstance(message_id, str) or not message_id.strip():
+        raise RuntimeError("provider send returned no message_id")
+    return {"type": "provider_message", "message_id": message_id.strip()}
 
 
 def send(item, pack, approval):
-    out = Path(approval["state_dir"]) / "outbox"
-    out.mkdir(parents=True, exist_ok=True)
-    f = out / ("%s.eml" % approval["item_id"])
-    f.write_text("To: %s\nSubject: %s\nX-AgentOS-Approval: %s\n\n%s\n" % (
-        item.get("to"), item.get("subject"), approval["approval_id"], item.get("body", "")))
-    return {"type": "file", "path": str(f), "bytes": f.stat().st_size}
+    """Example provider action; a real pack replaces this callback with its API client.
+
+    The callback receives the approved item and approval metadata and must return the
+    provider's message ID. It is intentionally absent from the example pack, so this
+    public example cannot send anything or manufacture delivery proof.
+    """
+    provider_send = pack.data.get("provider_send")
+    if not callable(provider_send):
+        raise RuntimeError("example pack has no provider_send callback; nothing was sent")
+    return _provider_proof(provider_send(item, approval))

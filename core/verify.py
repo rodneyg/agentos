@@ -59,6 +59,9 @@ def assess(workdir: Path) -> dict:
         elif kind == "command":
             if not p.get("cmd") or not str(p.get("output", "")).strip():
                 bad.append("command proof needs cmd and output")
+        elif kind == "provider_message":
+            if not isinstance(p.get("message_id"), str) or not p["message_id"].strip():
+                bad.append("provider message proof needs message_id")
         else:
             bad.append("unknown proof type %r" % kind)
     if bad:

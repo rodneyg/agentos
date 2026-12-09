@@ -19,8 +19,9 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
+        self.pack.data["provider_send"] = lambda item, approval: {"message_id": "provider-123"}
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider_message", "message_id": "provider-123"})
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
@@ -52,6 +53,7 @@ class ApprovalTests(CoreCase):
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)
         aid = self.led.approve(rec["id"], "tester")
+        self.pack.data["provider_send"] = lambda item, approval: {"message_id": "provider-123"}
         self.led.reject(rec["id"], "tester")
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
@@ -83,6 +85,18 @@ class VerifyTests(CoreCase):
         ok = self.wd({"status": "SUCCESS", "proof": [{"type": "file", "path": "out.md"}]}, {"out.md": "hi"})
         self.assertEqual(verify.assess(ok)["verdict"], verify.PASS)
         self.assertEqual(verify.assess(self.wd({"status": "SUCCESS", "outbound": [ITEM]}))["verdict"], verify.FAIL)
+
+    def test_provider_message_id_is_valid_proof_without_a_file(self):
+        result = {"status": "SUCCESS", "proof": [{"type": "provider_message", "message_id": "msg-123"}]}
+        self.assertEqual(verify.assess(self.wd(result))["verdict"], verify.PASS)
+
+    def test_provider_message_proof_requires_nonempty_message_id(self):
+        for message_id in (None, "", "  ", 123):
+            with self.subTest(message_id=message_id):
+                result = {"status": "SUCCESS", "proof": [{"type": "provider_message", "message_id": message_id}]}
+                assessed = verify.assess(self.wd(result))
+                self.assertEqual(assessed["verdict"], verify.FAIL)
+                self.assertEqual(assessed["reasons"], ["provider message proof needs message_id"])
 
 
 if __name__ == "__main__":
