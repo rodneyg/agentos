@@ -33,7 +33,7 @@ git clone https://github.com/rodneyg/agentos.git && cd agentos
 ./agentos status                         # handoff snapshot any orchestrator can read
 ```
 
-No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
+No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos init --runner gemini` selects Google's Antigravity CLI (`agy`), while `--runner codex_cloud` selects `codex cloud exec`; these hosted runners are explicit opt-ins and are not used by offline CI. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
 
 ## System design
 
@@ -188,6 +188,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 feat(core): add hosted Gemini and Codex Cloud runners
 - 2026-12-08 feat(launchd): schedule routines and one run pass
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart

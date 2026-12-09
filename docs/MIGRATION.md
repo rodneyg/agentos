@@ -32,7 +32,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 1. Gmail and other real senders as pack actions that return provider proof (message id), not a file.
 2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
-4. A runner for Gemini (Antigravity) and Codex Cloud.
+4. Gemini (Antigravity) and Codex Cloud CLI adapters now exist behind `core.runners.run`. They are opt-in runner names (`gemini` / `antigravity` and `codex_cloud` / `cloud`), separate from local `auto` selection. The default adapters call `agy -p` and `codex cloud exec --attempts 1`; runner argv can be overridden in config. CI exercises both adapters with fake executables and does not need credentials or network access. A successful CLI exit is still subject to the normal RESULT.json verifier. Cloud work requires the Codex CLI's configured cloud environment and may create a remote task, so offline CI never launches it.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
 

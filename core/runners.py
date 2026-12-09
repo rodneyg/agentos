@@ -20,7 +20,14 @@ DEFAULT_CMDS = {
     "codex": ["codex", "exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-C", "{workdir}", "{prompt}"],
     "claude": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits",
                "--allowedTools", "Read,Write,Edit,Bash(gh api notifications*),Bash(ls*),Bash(cat*)"],
+    # Both hosted runners are opt-in. Their CLIs own authentication and job
+    # creation; callers can override these argv templates for local wrappers.
+    "gemini": ["agy", "-p", "{prompt}"],
+    "codex_cloud": ["codex", "cloud", "exec", "--attempts", "1", "{prompt}"],
 }
+
+RUNNER_ALIASES = {"antigravity": "gemini", "cloud": "codex_cloud"}
+HOSTED_RUNNERS = {"gemini", "codex_cloud"}
 
 
 MAC_APP_CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
@@ -37,6 +44,9 @@ def find_binary(name: str) -> str | None:
 
 
 def resolve(name: str) -> str:
+    name = RUNNER_ALIASES.get(name, name)
+    if name in HOSTED_RUNNERS or name == "mock":
+        return name
     if name != "auto":
         return name
     for cand in ("codex", "claude"):
@@ -60,7 +70,9 @@ def run(name: str, prompt: str, workdir: Path, ticket: dict, pack, overrides: di
         mod.run(ticket, workdir, pack)
         log.write_text("mock runner ok\n")
         return {"runner": "mock", "returncode": 0}
-    tmpl = (overrides or {}).get(name) or DEFAULT_CMDS.get(name)
+    configured_name = name
+    cmd_name = "codex" if name == "codex_cloud" else name
+    tmpl = (overrides or {}).get(configured_name) or (overrides or {}).get(cmd_name) or DEFAULT_CMDS.get(name)
     if not tmpl:
         raise RuntimeError("unknown runner %s" % name)
     cmd = [a.replace("{prompt}", prompt).replace("{workdir}", str(workdir)) for a in tmpl]
@@ -69,6 +81,8 @@ def run(name: str, prompt: str, workdir: Path, ticket: dict, pack, overrides: di
         cmd[0] = found
     if not found:
         raise RuntimeError("%s not found on PATH" % cmd[0])
+    # Hosted providers may create remote work and may incur account usage.
+    # They are explicit opt-ins and run only through their documented CLI.
     with open(log, "w") as lf:
         try:
             p = subprocess.run(cmd, cwd=str(workdir), stdout=lf, stderr=subprocess.STDOUT,
@@ -77,4 +91,4 @@ def run(name: str, prompt: str, workdir: Path, ticket: dict, pack, overrides: di
         except subprocess.TimeoutExpired:
             rc = -9
             lf.write("\nAGENTOS: runner timed out after %ss\n" % timeout)
-    return {"runner": name, "returncode": rc}
+    return {"runner": name, "returncode": rc, "hosted": name in HOSTED_RUNNERS}
