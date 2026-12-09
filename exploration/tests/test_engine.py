@@ -11,21 +11,24 @@ from exploration.promotion import qualifies
 from exploration.safety import GateSet, REQUIRED_GATES, stage_bet, stage_draft
 from core.approvals import ApprovalLedger
 
+GOOD={"load_1m":5.0,"memory_pressure":"normal","apfs_usable_bytes":60*1024**3,"swap_free_mb":2048}
+
+
 class EngineTests(unittest.TestCase):
     def test_one_exploration_slot_and_core_reservation(self):
         with tempfile.TemporaryDirectory() as td:
-            with reserve_slot(Path(td),active_core_slots=2,total_slots=3):
-                with self.assertRaises(BudgetError): reserve_slot(Path(td),active_core_slots=2,total_slots=3)
-            with self.assertRaises(BudgetError): reserve_slot(Path(td),active_core_slots=1,total_slots=3)
-            with self.assertRaises(BudgetError): reserve_slot(Path(td),active_core_slots=2,total_slots=4)
+            with reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=2,total_slots=3):
+                with self.assertRaises(BudgetError): reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=2,total_slots=3)
+            with self.assertRaises(BudgetError): reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=1,total_slots=3)
+            with self.assertRaises(BudgetError): reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=2,total_slots=4)
     def test_quota_and_zero_grok(self):
         with tempfile.TemporaryDirectory() as td:
-            with self.assertRaises(BudgetError): reserve_slot(Path(td),active_core_slots=2,quota_fraction=.21)
-            with self.assertRaises(BudgetError): reserve_slot(Path(td),active_core_slots=2,grok_chat_turns=1)
+            with self.assertRaises(BudgetError): reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=2,quota_fraction=.21)
+            with self.assertRaises(BudgetError): reserve_slot(Path(td),probe=(lambda: GOOD),active_core_slots=2,grok_chat_turns=1)
     def test_hardware_yields_on_each_threshold_and_unknown(self):
-        good={"load_1m":10,"memory_pressure":"normal","apfs_usable_bytes":42*1024**3}
+        good={"load_1m":9.99,"memory_pressure":"normal","apfs_usable_bytes":42*1024**3,"swap_free_mb":1024}
         self.assertFalse(should_pause(lambda:good)[0])
-        for key,value in (("load_1m",10.01),("memory_pressure","warn"),("apfs_usable_bytes",42*1024**3-1)):
+        for key,value in (("load_1m",10.0),("memory_pressure","warn"),("apfs_usable_bytes",42*1024**3-1)):
             m=dict(good);m[key]=value;self.assertTrue(should_pause(lambda:m)[0])
         self.assertTrue(should_pause(lambda: (_ for _ in ()).throw(OSError()))[0])
         self.assertTrue(should_pause(lambda:{"load_1m":1})[0])
@@ -107,5 +110,17 @@ class EngineTests(unittest.TestCase):
             self.assertEqual([b["id"] for b in closed],["a"])
             state=__import__('json').loads((Path(td)/"exploration"/"ledger.json").read_text())
             self.assertEqual([b["status"] for b in state["bets"]],["closed","active"])
+
+    def test_exploration_slot_refused_when_load_or_swap_is_bad(self):
+        with tempfile.TemporaryDirectory() as td:
+            for bad in ({"load_1m":10.0},{"load_1m":12.5},{"swap_free_mb":1023},{"swap_free_mb":0}):
+                m=dict(GOOD); m.update(bad)
+                with self.assertRaises(BudgetError):
+                    reserve_slot(Path(td),active_core_slots=2,total_slots=3,probe=lambda:m)
+            m=dict(GOOD); del m["swap_free_mb"]
+            with self.assertRaises(BudgetError):
+                reserve_slot(Path(td),active_core_slots=2,total_slots=3,probe=lambda:m)
+            with reserve_slot(Path(td),active_core_slots=2,total_slots=3,probe=lambda:GOOD):
+                pass
 
 if __name__=="__main__":unittest.main()
