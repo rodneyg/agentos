@@ -20,9 +20,16 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider")
+        self.assertEqual(proof["provider"], "example")
+        self.assertTrue(proof["message_id"])
+        self.assertFalse((self.led.dir.parent / "outbox").exists())
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_provider_proof_requires_message_id(self):
+        with self.assertRaises(ApprovalError):
+            self.led.record_sent("O-test", "A-test", {"type": "provider", "provider": "mail"})
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)

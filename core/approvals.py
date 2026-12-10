@@ -112,8 +112,11 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
+        if not isinstance(proof, dict) or not proof:
             raise ApprovalError("send returned no proof; not recording as sent")
+        if proof.get("type") == "provider":
+            if not str(proof.get("provider", "")).strip() or not str(proof.get("message_id", "")).strip():
+                raise ApprovalError("provider proof needs provider and message_id; not recording as sent")
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
