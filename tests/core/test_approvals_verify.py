@@ -73,6 +73,17 @@ class VerifyTests(CoreCase):
             (d / "RESULT.json").write_text(result if isinstance(result, str) else json.dumps(result))
         return d
 
+    def test_proof_symlink_cannot_escape_workdir(self):
+        workdir = self.wd({"status": "SUCCESS", "proof": [{"type": "file", "path": "linked.md"}]})
+        outside = self.cfg.state_dir / "outside-proof.md"
+        outside.write_text("proof outside ticket directory")
+        (workdir / "linked.md").symlink_to(outside)
+
+        result = verify.assess(workdir)
+
+        self.assertEqual(result["verdict"], verify.FAIL)
+        self.assertTrue(any("outside workdir" in reason for reason in result["reasons"]))
+
     def test_verdicts(self):
         self.assertEqual(verify.assess(self.wd())["verdict"], verify.FAIL)
         self.assertEqual(verify.assess(self.wd("{oops"))["verdict"], verify.FAIL)
