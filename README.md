@@ -98,6 +98,10 @@ flowchart LR
   click REC "docs/RECOVERY.md" "recovery"
 ```
 
+## Scheduled routines
+
+On macOS, the optional [LaunchAgent template](launchd/README.md) creates due routine tickets and runs one queue pass at load and every five minutes. Set its checkout placeholder to the absolute path, create `.agentos/logs/`, and review the separate-clone guidance before loading it.
+
 ## Task lifecycle and recovery
 
 ```mermaid
@@ -188,6 +192,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-10 fix(launchd): align install docs and regression checks
 - 2026-12-08 feat(launchd): schedule routines and one run pass
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
