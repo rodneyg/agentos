@@ -20,9 +20,38 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider", "provider": "example-mock",
+                                 "message_id": "mock-%s" % rec["id"]})
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_missing_provider_message_id_never_records_sent(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+
+        class BadPack:
+            def check_outbound(self, item):
+                return []
+
+            def send(self, item, approval):
+                return {"type": "file", "path": "/tmp/message.eml"}
+
+        with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, BadPack())
+        self.assertEqual(self.led.status(rec["id"]), "uncertain")
+        events = self.led._events(rec["id"])
+        self.assertFalse(any(e["event"] == "sent" for e in events))
+        with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, self.pack)
+
+    def test_provider_proof_is_sanitized_before_storage(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.led.record_sent(rec["id"], aid, {
+            "type": "provider", "provider": " mock ", "message_id": " id-1 ",
+            "path": "/private/message.eml", "body": "sensitive"})
+        event = self.led._events(rec["id"])[-1]
+        self.assertEqual(event["proof"], {"type": "provider", "provider": "mock", "message_id": "id-1"})
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
