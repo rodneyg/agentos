@@ -20,8 +20,37 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider", "provider": "example-mock",
+                                 "message_id": "mock-%s" % rec["id"]})
+        sent = [e for e in util.read_jsonl(self.led.ledger) if e.get("event") == "sent"][-1]
+        self.assertEqual(sent["proof"], proof)
         with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, self.pack)
+
+    def test_file_only_and_incomplete_provider_proof_are_rejected(self):
+        for proof in ({"type": "file", "path": "/tmp/message.eml"},
+                      {"type": "provider", "provider": "gmail"},
+                      {"type": "provider", "provider": " ", "message_id": "m-1"},
+                      {"type": "provider", "provider": "gmail", "message_id": " "}):
+            with self.subTest(proof=proof):
+                rec = self.led.stage("T-proof", ITEM)
+                aid = self.led.approve(rec["id"], "tester")
+                self.pack.actions.send = lambda *args, p=proof: p
+                with self.assertRaises(ApprovalError):
+                    self.led.send(rec["id"], aid, self.pack)
+                events = self.led._events(rec["id"])
+                self.assertFalse(any(e.get("event") == "sent" for e in events))
+                self.assertTrue(any(e.get("event") == "uncertain" for e in events))
+                with self.assertRaises(ApprovalError):
+                    self.led.send(rec["id"], aid, self.pack)
+
+    def test_action_error_consumes_approval_as_uncertain(self):
+        rec = self.led.stage("T-error", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.pack.actions.send = lambda *args: (_ for _ in ()).throw(OSError("provider timeout"))
+        with self.assertRaisesRegex(ApprovalError, "uncertain"):
+            self.led.send(rec["id"], aid, self.pack)
+        with self.assertRaisesRegex(ApprovalError, "uncertain"):
             self.led.send(rec["id"], aid, self.pack)
 
     def test_approval_bound_to_item_and_content(self):
