@@ -112,8 +112,12 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
-            raise ApprovalError("send returned no proof; not recording as sent")
+        if (not isinstance(proof, dict) or proof.get("type") != "provider"
+                or not isinstance(proof.get("provider"), str) or not proof["provider"].strip()
+                or not isinstance(proof.get("message_id"), str) or not proof["message_id"].strip()):
+            raise ApprovalError("send returned invalid provider proof; not recording as sent")
+        proof = {"type": "provider", "provider": proof["provider"].strip(),
+                 "message_id": proof["message_id"].strip()}
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
@@ -125,7 +129,10 @@ class ApprovalLedger:
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
-            proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                             "state_dir": str(self.dir.parent)})
+            try:
+                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                                 "state_dir": str(self.dir.parent)})
+            except ValueError as exc:
+                raise ApprovalError("send returned invalid provider proof: %s" % exc) from exc
             self.record_sent(item_id, approval_id, proof)
         return proof
