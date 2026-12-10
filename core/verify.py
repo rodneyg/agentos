@@ -44,9 +44,14 @@ def assess(workdir: Path) -> dict:
         return {"verdict": EMPTY, "reasons": ["SUCCESS with nothing produced"], "result": res}
     if not proof:
         return {"verdict": FAIL, "reasons": ["SUCCESS without proof"], "result": res}
+    if not isinstance(proof, list):
+        return {"verdict": FAIL, "reasons": ["proof must be a list"], "result": res}
     bad = []
     for p in proof:
-        kind = (p or {}).get("type")
+        if not isinstance(p, dict):
+            bad.append("proof item must be an object")
+            continue
+        kind = p.get("type")
         if kind == "file":
             f = (workdir / str(p.get("path", ""))).resolve()
             if not f.is_relative_to(workdir):

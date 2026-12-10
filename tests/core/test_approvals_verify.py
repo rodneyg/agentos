@@ -84,6 +84,13 @@ class VerifyTests(CoreCase):
         self.assertEqual(verify.assess(ok)["verdict"], verify.PASS)
         self.assertEqual(verify.assess(self.wd({"status": "SUCCESS", "outbound": [ITEM]}))["verdict"], verify.FAIL)
 
+    def test_malformed_proof_fails_closed_without_raising(self):
+        malformed_item = self.wd({"status": "SUCCESS", "proof": ["not-an-object"]})
+        self.assertEqual(verify.assess(malformed_item)["verdict"], verify.FAIL)
+
+        malformed_collection = self.wd({"status": "SUCCESS", "proof": {"type": "url", "url": "https://example.test"}})
+        self.assertEqual(verify.assess(malformed_collection)["verdict"], verify.FAIL)
+
 
 if __name__ == "__main__":
     unittest.main()
