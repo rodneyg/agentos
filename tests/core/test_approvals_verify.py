@@ -56,6 +56,12 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_rejected_item_cannot_be_approved_again(self):
+        rec = self.led.stage("T-1", ITEM)
+        self.led.reject(rec["id"], "tester", "withdrawn")
+        with self.assertRaises(ApprovalError):
+            self.led.approve(rec["id"], "tester")
+
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
         with open(self.led.ledger, "a") as f:
