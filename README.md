@@ -188,6 +188,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-10 test(breaker): preserve failure streak across neutral outcomes
 - 2026-12-08 feat(launchd): schedule routines and one run pass
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
