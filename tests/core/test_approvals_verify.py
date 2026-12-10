@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from _base import CoreCase
 from core import util, verify
@@ -48,6 +49,30 @@ class ApprovalTests(CoreCase):
         rec = self.led.stage("T-1", bad, reasons)
         with self.assertRaises(ApprovalError):
             self.led.approve(rec["id"], "tester")
+
+    def test_same_recipient_same_day_reproduces_legacy_ledger_block(self):
+        first_at = "2026-12-10T09:00:00-05:00"
+        second_at = "2026-12-10T09:30:00-05:00"
+        with patch("core.approvals.util.iso", side_effect=[first_at, second_at]):
+            first = self.led.stage("T-1", ITEM)
+            second = self.led.stage("T-2", dict(ITEM, to="ME@example.com", subject="Follow up"))
+
+        reason = ("same-person second email the same day: ledger "
+                  f"{first_at} {ITEM['to']} {ITEM['subject']}")
+        self.assertEqual(second["block_reasons"], [reason])
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day"):
+            self.led.approve(second["id"], "tester")
+        self.assertEqual(self.led.approve(first["id"], "tester").startswith("A-"), True)
+
+    def test_duplicate_guard_ignores_other_recipients_and_other_days(self):
+        stamps = ["2026-12-10T23:59:00-05:00", "2026-12-11T00:01:00-05:00",
+                  "2026-12-11T00:02:00-05:00"]
+        with patch("core.approvals.util.iso", side_effect=stamps):
+            self.led.stage("T-1", ITEM)
+            next_day = self.led.stage("T-2", ITEM)
+            other_person = self.led.stage("T-3", dict(ITEM, to="other@example.com"))
+        self.assertEqual(next_day["block_reasons"], [])
+        self.assertEqual(other_person["block_reasons"], [])
 
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)
