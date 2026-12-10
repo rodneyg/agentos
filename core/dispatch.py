@@ -7,6 +7,7 @@ from pathlib import Path
 from . import util, verify
 from .approvals import ApprovalLedger
 from .breaker import Breaker
+from .provider_breaker import ProviderBreaker, is_provider_failure
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
 from .ticketqueue import TicketQueue
@@ -39,6 +40,10 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    pbr = ProviderBreaker(cfg.state_dir)
+    provider_cfg = dict(cfg.raw.get("provider_breaker", {}))
+    if "failures_to_open" in provider_cfg:
+        pbr.failures_to_open = int(provider_cfg["failures_to_open"])
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -49,21 +54,29 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     free = open_lanes(lanes_cfg, running, hold_cfg.get("max_running_total"))
     allowed = set()
     skipped = {}
+    lane_runners = {}
     for lane in free:
+        lane_runner = (lanes_cfg.get(lane) or {}).get("runner")
+        provider = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+        lane_runners[lane] = provider
         ok, why = br.allow(lane)
-        if ok:
+        if not ok:
+            skipped[lane] = why
+            continue
+        provider_ok, provider_why = pbr.allow(provider)
+        if provider_ok:
             allowed.add(lane)
         else:
-            skipped[lane] = why
+            skipped[lane] = "provider %s: %s" % (provider, provider_why)
     t = q.claim_next(allowed)
     if not t:
         return {"action": "idle", "skipped_lanes": skipped}
     workdir = cfg.state_dir / "work" / t["id"]
     workdir.mkdir(parents=True, exist_ok=True)
-    lane_runner = (lanes_cfg.get(t["lane"]) or {}).get("runner")
-    runner_name = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+    runner_name = lane_runners.get(t["lane"]) or cfg.runner
     prompt = build_prompt(t, pack)
     (workdir / "PROMPT.md").write_text(prompt)
+    started = util.now()
     try:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
@@ -72,6 +85,21 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
+    elapsed = max(0.0, (util.now() - started).total_seconds())
+    reported_provider = str(info.get("runner") or runner_name)
+    runner_log = workdir / "runner.log"
+    log_text = str(info.get("error") or "")
+    if runner_log.exists():
+        try:
+            log_text += "\n" + runner_log.read_text(errors="replace")
+        except OSError:
+            pass
+    if log_text.strip():
+        pbr.record_log(reported_provider, log_text)
+    if (v == verify.PASS or elapsed >= 60) and not is_provider_failure(log_text):
+        pbr.record(reported_provider, "verified")
+    elif not log_text.strip() and v == verify.FAIL:
+        pbr.record(reported_provider, "failed")
     staged = []
     if v == verify.PASS:
         ledger = ApprovalLedger(cfg.state_dir)
