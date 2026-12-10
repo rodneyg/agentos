@@ -20,9 +20,31 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider_message")
+        self.assertEqual(proof["provider"], "example-offline")
+        self.assertTrue(proof["message_id"])
+        self.assertFalse((self.led.dir.parent / "outbox").exists())
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_provider_proof_requires_typed_provider_and_message_id(self):
+        invalid = (
+            {"type": "file", "path": "message.eml"},
+            {"type": "provider_message", "provider": "mail"},
+            {"type": "provider_message", "provider": "mail", "message_id": " "},
+            {"type": "provider_message", "provider": " ", "message_id": "mid-1"},
+            None,
+        )
+        for proof in invalid:
+            with self.subTest(proof=proof), self.assertRaises(ApprovalError):
+                self.led.record_sent("O-test", "A-test", proof)
+        self.assertEqual(self.led._events("O-test"), [])
+
+    def test_provider_receipt_stores_only_identifiers(self):
+        proof = {"type": "provider_message", "provider": " mail ", "message_id": " mid-1 ", "body": "private"}
+        self.led.record_sent("O-test", "A-test", proof)
+        self.assertEqual(self.led._events("O-test")[0]["proof"], {
+            "type": "provider_message", "provider": "mail", "message_id": "mid-1"})
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
