@@ -20,7 +20,8 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider", "provider": "example-mock",
+                                 "message_id": "mock-%s" % rec["id"]})
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
@@ -61,6 +62,33 @@ class ApprovalTests(CoreCase):
         with open(self.led.ledger, "a") as f:
             f.write("{not json\n")
         self.assertEqual(self.led.status(rec["id"]), "pending")
+
+    def test_missing_provider_message_id_never_records_sent(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        pack = self.pack
+        pack.actions.send = lambda *args: {"type": "file", "path": "/tmp/message.eml"}
+        with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, pack)
+        self.assertNotIn("sent", [e["event"] for e in util.read_jsonl(self.led.ledger)
+                                   if e.get("item") == rec["id"]])
+
+    def test_invalid_action_proof_is_an_approval_error_and_not_recorded_sent(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        pack = self.pack
+        pack.actions.send = lambda *args: {"type": "provider", "provider": "mock", "message_id": "  "}
+        with self.assertRaises(ApprovalError):
+            self.led.send(rec["id"], aid, pack)
+        self.assertNotIn("sent", [e["event"] for e in util.read_jsonl(self.led.ledger)
+                                   if e.get("item") == rec["id"]])
+
+    def test_record_sent_stores_only_provider_receipt_fields(self):
+        rec = self.led.stage("T-1", ITEM)
+        self.led.record_sent(rec["id"], "A-test", {"type": "provider", "provider": "mock",
+                             "message_id": "m-1", "path": "/private/file"})
+        sent = [e for e in util.read_jsonl(self.led.ledger) if e.get("event") == "sent"]
+        self.assertEqual(sent[0]["proof"], {"type": "provider", "provider": "mock", "message_id": "m-1"})
 
 
 class VerifyTests(CoreCase):
