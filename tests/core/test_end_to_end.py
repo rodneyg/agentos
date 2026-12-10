@@ -24,7 +24,7 @@ class EndToEndTests(CoreCase):
         dispatch.settle_ticket(self.cfg, t["id"])
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
         events = [e for e in led._events(item["id"]) if e["event"] == "sent"]
-        self.assertEqual(events[0]["proof"]["type"], "provider")
+        self.assertEqual(events[0]["proof"]["type"], "provider_message")
         self.assertTrue(events[0]["proof"]["message_id"])
         self.assertFalse((self.cfg.state_dir / "outbox").exists())
 
@@ -74,7 +74,7 @@ class EndToEndTests(CoreCase):
         item = out["outbound"][0]["id"]
         aid = run("approve", item, "--by", "tester").strip()
         sent = json.loads(run("send", item, aid))
-        self.assertEqual(sent["proof"]["type"], "provider")
+        self.assertEqual(sent["proof"]["type"], "provider_message")
         self.assertTrue(sent["proof"]["message_id"])
         self.assertIn('"state": "done"', run("show", tid))
 
