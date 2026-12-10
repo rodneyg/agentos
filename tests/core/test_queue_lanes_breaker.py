@@ -97,6 +97,18 @@ class BreakerTests(CoreCase):
         (br.dir / "DISABLED").write_text("")
         self.assertTrue(br.allow("l")[0])
 
+    def test_neutral_outcome_preserves_failure_streak(self):
+        br = Breaker(self.cfg.state_dir)
+        t0 = dt.datetime(2026, 1, 1, 9, 0).astimezone()
+        br.record("l", "failed", t0)
+        br.record("l", "failed", t0)
+
+        state = br.record("l", "neutral", t0)
+        self.assertEqual((state["state"], state["consecutive_failures"]), ("closed", 2))
+
+        state = br.record("l", "failed", t0)
+        self.assertEqual((state["state"], state["consecutive_failures"], state["trips"]), ("open", 3, 1))
+
 
 if __name__ == "__main__":
     unittest.main()
