@@ -62,6 +62,28 @@ class LaneTests(CoreCase):
 
 
 class BreakerTests(CoreCase):
+    def test_provider_log_replay_trips_only_on_error_lines(self):
+        br = Breaker(self.cfg.state_dir)
+        t0 = dt.datetime(2026, 1, 1, 9, 0).astimezone()
+        samples = (
+            "Run summary: provider had no 429 errors.\n",
+            "ERROR: unexpected status 503 from provider\n",
+            "ERROR: stream error: connection reset\n",
+            "AGY_ERROR: upstream unavailable\n",
+        )
+        self.assertIsNone(br.record_provider_log("headless", samples[0], t0))
+        for sample in samples[1:]:
+            br.record_provider_log("headless", sample, t0)
+        self.assertEqual(br.state("headless")["state"], "open")
+        self.assertFalse(br.allow("headless", t0)[0])
+
+    def test_provider_log_replay_ignores_task_errors_and_prose(self):
+        br = Breaker(self.cfg.state_dir)
+        for sample in ("ERROR: missing source file\n", "The report mentions status 503.\n"):
+            self.assertIsNone(br.record_provider_log("headless", sample))
+        self.assertEqual(br.state("headless")["consecutive_failures"], 0)
+        self.assertIsNone(br.record_provider_log("default", "ERROR: unexpected status 503"))
+
     def test_opens_after_three_failures_and_probes_once(self):
         br = Breaker(self.cfg.state_dir)
         t0 = dt.datetime(2026, 1, 1, 9, 0).astimezone()

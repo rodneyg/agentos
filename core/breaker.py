@@ -9,6 +9,7 @@ State: <state_dir>/breaker/<lane>.json. A file named DISABLED in that folder tur
 from __future__ import annotations
 
 import datetime as dt
+import re
 from pathlib import Path
 
 from . import util
@@ -16,6 +17,21 @@ from . import util
 FAILS_TO_OPEN = 3
 BASE_COOLDOWN_SEC = 30 * 60
 MAX_COOLDOWN_SEC = 6 * 3600
+
+# Only actual provider error lines count. Prose that mentions an old outage does not.
+_PROVIDER_ERRORS = (
+    re.compile(r"^(?:ERROR|Error|error): (?:unexpected status (?:5\d\d|429)|stream error|.*error sending request|.*[Cc]onnection (?:refused|reset)|.*(?:timed out|timeout) (?:connecting|waiting for)|.*network is unreachable|.*Could not resolve host|.*upstream unavailable).*$", re.M),
+    re.compile(r"^AGY_ERROR\b|^Antigravity CLI \(agy\) is not installed|^ERROR: Antigravity", re.M),
+)
+
+
+def classify_provider_log(text: str, lane: str) -> str | None:
+    """Return failed for a provider outage sample, otherwise None."""
+    if lane not in {"headless", "screen", "browser-parallel", "cloud", "gemini"}:
+        return None
+    if any(pattern.search(text or "") for pattern in _PROVIDER_ERRORS):
+        return "failed"
+    return None
 
 
 class Breaker:
@@ -80,3 +96,11 @@ class Breaker:
             s["updated"] = util.iso(now)
             self._save(lane, s)
             return s
+
+    def record_provider_log(self, lane: str, text: str,
+                            now: dt.datetime | None = None) -> dict | None:
+        """Feed recognized provider outage text into the lane breaker."""
+        outcome = classify_provider_log(text, lane)
+        if outcome is None:
+            return None
+        return self.record(lane, outcome, now)
