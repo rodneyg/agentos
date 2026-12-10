@@ -28,5 +28,17 @@ class LaunchdTemplateTests(unittest.TestCase):
             self.assertNotIn(personal_path, raw)
 
 
+    def test_install_docs_match_the_agentos_placeholder_and_schedule(self):
+        docs = (ROOT / "launchd" / "README.md").read_text()
+
+        self.assertIn("Most templates use `__HOME__`", docs)
+        self.assertIn("`__AGENTOS_DIR__`", docs)
+        self.assertIn('sed "s#__AGENTOS_DIR__#$agentos_dir#g"', docs)
+        self.assertIn("launchctl bootstrap", docs)
+        self.assertIn("at load and every five minutes", docs)
+        self.assertIn(".agentos/logs/", docs)
+        self.assertNotIn("Templates use `__HOME__`", docs)
+
+
 if __name__ == "__main__":
     unittest.main()
