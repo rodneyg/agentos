@@ -7,7 +7,7 @@ packs/<name>/
   pack.json        name, lanes and caps, ticket templates, routines, copy rules, targets file
   playbooks/*.md   instructions handed to the agent for a ticket kind
   guards.py        optional: check_outbound(item, pack) -> list[str] of block reasons
-  actions.py       optional: send(item, pack, approval) -> dict proof; the only place anything leaves
+  actions.py       optional: send(item, pack, approval) -> dict with provider and message_id; only place anything leaves
   targets.json     optional: who outbound may go to (allow list)
 """
 from __future__ import annotations
