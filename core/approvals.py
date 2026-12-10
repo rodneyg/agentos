@@ -103,6 +103,8 @@ class ApprovalLedger:
             raise ApprovalError("approval id was issued for a different item")
         if any(e.get("event") == "sent" and e.get("approval_id") == approval_id for e in events):
             raise ApprovalError("approval id already used; a new send needs a fresh approval")
+        if any(e.get("event") == "uncertain" and e.get("approval_id") == approval_id for e in events):
+            raise ApprovalError("approval outcome is uncertain; reconcile provider state before retry")
         if any(e.get("event") == "rejected" and e.get("item") == item_id for e in events):
             raise ApprovalError("item was rejected")
         if util.now() > util.parse_iso(g["expires"]):
@@ -112,10 +114,21 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
-            raise ApprovalError("send returned no proof; not recording as sent")
+        proof = self._provider_proof(proof)
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
+
+    @staticmethod
+    def _provider_proof(proof: dict) -> dict:
+        """Keep only verifiable provider receipt fields; file paths are not send proof."""
+        if not isinstance(proof, dict):
+            raise ApprovalError("send returned invalid provider proof")
+        provider = proof.get("provider")
+        message_id = proof.get("message_id")
+        if proof.get("type") != "provider" or not isinstance(provider, str) or not provider.strip() \
+                or not isinstance(message_id, str) or not message_id.strip():
+            raise ApprovalError("send must return provider proof with provider and message_id")
+        return {"type": "provider", "provider": provider.strip(), "message_id": message_id.strip()}
 
     def send(self, item_id: str, approval_id: str, pack) -> dict:
         """Gate, send through the pack's action, and record proof. Fail closed at every step."""
@@ -125,7 +138,15 @@ class ApprovalLedger:
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
-            proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
-                                             "state_dir": str(self.dir.parent)})
+            try:
+                proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
+                                                 "state_dir": str(self.dir.parent)})
+                proof = self._provider_proof(proof)
+            except Exception as exc:
+                util.append_jsonl(self.ledger, {"event": "uncertain", "item": item_id,
+                                                "approval_id": approval_id, "at": util.iso()})
+                if isinstance(exc, ApprovalError):
+                    raise
+                raise ApprovalError("send outcome is uncertain; reconcile provider state before retry") from exc
             self.record_sent(item_id, approval_id, proof)
         return proof
