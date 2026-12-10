@@ -27,6 +27,13 @@ class LaunchdTemplateTests(unittest.TestCase):
         for personal_path in ("/Users/", "/home/", "agent-queue", "rodney"):
             self.assertNotIn(personal_path, raw)
 
+    def test_install_docs_substitute_the_template_placeholder(self):
+        docs = (ROOT / "launchd" / "README.md").read_text()
+
+        self.assertIn("__AGENTOS_DIR__", docs)
+        self.assertIn("sed \"s#__AGENTOS_DIR__#$agentos_dir#g\"", docs)
+        self.assertNotIn("__HOME__", docs)
+
 
 if __name__ == "__main__":
     unittest.main()
