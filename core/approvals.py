@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import json
 import secrets
+from email.utils import getaddresses
 from pathlib import Path
 
 from . import util
@@ -42,10 +43,49 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    @staticmethod
+    def _recipients(item: dict) -> set[str]:
+        raw = str(item.get("to") or "")
+        parsed = {address.strip().casefold() for _, address in getaddresses([raw]) if address.strip()}
+        return parsed or ({raw.strip().casefold()} if raw.strip() else set())
+
+    def _duplicate_reason(self, item: dict, now: dt.datetime | None = None) -> str:
+        """Match the legacy one-email-per-person-per-local-day ledger guard."""
+        if item.get("reply") or item.get("thread_id"):
+            return ""
+        recipients = self._recipients(item)
+        if not recipients:
+            return ""
+        now = now or util.now()
+        today = now.date()
+        for event in util.read_jsonl(self.ledger):
+            if event.get("event") != "sent":
+                continue
+            try:
+                sent_at = util.parse_iso(event["at"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if sent_at.date() != today:
+                continue
+            try:
+                prior = self.get(event["item"])
+            except (ApprovalError, KeyError, TypeError):
+                continue
+            overlap = recipients & self._recipients(prior.get("item") or {})
+            if overlap:
+                return "same-person second email the same day: %s %s" % (
+                    event.get("at", ""), sorted(overlap)[0]
+                )
+        return ""
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
         item_id = "O-%s" % secrets.token_hex(4)
+        reasons = list(block_reasons or [])
+        duplicate = self._duplicate_reason(item)
+        if duplicate and duplicate not in reasons:
+            reasons.append(duplicate)
         rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
+               "staged": util.iso(), "block_reasons": reasons}
         util.write_json(self.items / ("%s.json" % item_id), rec)
         util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
                                         "ticket": ticket_id, "at": rec["staged"],
@@ -122,6 +162,9 @@ class ApprovalLedger:
         rec = self.get(item_id)
         with util.locked(self.dir / "send"):  # one send at a time, so an id cannot be used twice
             self.check(item_id, approval_id)
+            duplicate = self._duplicate_reason(rec["item"])
+            if duplicate:
+                raise ApprovalError(duplicate)
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
