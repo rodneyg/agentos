@@ -29,11 +29,11 @@ git clone https://github.com/rodneyg/agentos.git && cd agentos
 ./agentos run --once                     # agent runs it, the gate verifies proof
 ./agentos approvals                      # the drafted email waits here, nothing sent
 ./agentos approve <O-id>                 # prints a fresh, single-use approval id
-./agentos send <O-id> <A-id>             # fake send: writes .agentos/outbox/<O-id>.eml
+./agentos send <O-id> <A-id>             # sends through a configured pack provider action
 ./agentos status                         # handoff snapshot any orchestrator can read
 ```
 
-No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
+No CLI installed yet? `./agentos init --runner mock` runs the same loop with a model-free runner. `./agentos doctor` shows the runner it found (the Codex CLI inside the ChatGPT macOS app counts), memory pressure, load and free disk. The example pack reads `gh api notifications` when `gh` is signed in and a fixture otherwise. Its send action intentionally refuses because no provider is configured. Real pack actions must return a provider message id, never a local file path, as send proof. To make your own pack, copy `packs/example/` to a private repo and set `AGENTOS_PACK_DIR`. The live system's move onto this core is a plan only: [Migration](docs/MIGRATION.md).
 
 ## System design
 
@@ -199,4 +199,5 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 - 2026-12-07 fix(work-bank): reject malformed state instead of resetting budget
 - 2026-12-07 fix(lane-breaker): keep the outage breaker working when breaker.json is malformed
 - 2026-12-07 fix(operating-loop): skip malformed decision and history rows instead of crashing tick and watchdog
+- 2026-12-11 feat(core): require provider message ids as send proof
 <!-- WHATS-NEW:END -->

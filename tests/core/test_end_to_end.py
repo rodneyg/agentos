@@ -20,10 +20,12 @@ class EndToEndTests(CoreCase):
         [item] = led.pending()
         self.assertEqual(list((self.cfg.state_dir / "outbox").glob("*")) if (self.cfg.state_dir / "outbox").exists() else [], [])
         aid = led.approve(item["id"], "tester")
-        led.send(item["id"], aid, self.pack)
+        self.pack.actions.send = lambda message, pack, approval: {"type": "provider_message", "message_id": "offline-provider-1"}
+        proof = led.send(item["id"], aid, self.pack)
+        self.assertEqual(proof["message_id"], "offline-provider-1")
         dispatch.settle_ticket(self.cfg, t["id"])
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
-        self.assertEqual(len(list((self.cfg.state_dir / "outbox").glob("*.eml"))), 1)
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
 
     def test_resource_hold_prevents_launch(self):
         routines.new_from_template(self.cfg, self.pack, "github-digest")
@@ -70,9 +72,10 @@ class EndToEndTests(CoreCase):
         self.assertEqual(out["verdict"], "PASS")
         item = out["outbound"][0]["id"]
         aid = run("approve", item, "--by", "tester").strip()
-        sent = json.loads(run("send", item, aid))
-        self.assertTrue(sent["proof"]["path"].endswith(".eml"))
-        self.assertIn('"state": "done"', run("show", tid))
+        sent = subprocess.run(cli + ["send", item, aid], env=env, capture_output=True, text=True)
+        self.assertEqual(sent.returncode, 3)
+        self.assertIn("provider integration is not configured", sent.stderr)
+        self.assertIn('"state": "awaiting_approval"', run("show", tid))
 
 
 if __name__ == "__main__":
