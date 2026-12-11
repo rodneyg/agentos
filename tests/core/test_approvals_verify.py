@@ -24,6 +24,27 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_same_recipient_is_blocked_after_send_on_same_day(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.led.send(rec["id"], aid, self.pack)
+
+        duplicate = self.led.stage("T-2", dict(ITEM, subject="A different subject", body="Different copy."))
+        self.assertTrue(any(reason.startswith("same-person second email the same day:")
+                            for reason in duplicate["block_reasons"]))
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day"):
+            self.led.approve(duplicate["id"], "tester")
+
+    def test_duplicate_guard_allows_other_recipient_and_threaded_reply(self):
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        self.led.send(rec["id"], aid, self.pack)
+
+        other = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        self.assertEqual(other["block_reasons"], [])
+        reply = self.led.stage("T-3", dict(ITEM, subject="Re: Hi", reply=True, thread_id="thread-1"))
+        self.assertEqual(reply["block_reasons"], [])
+
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
         r2 = self.led.stage("T-1", dict(ITEM, subject="Other"))

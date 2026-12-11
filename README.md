@@ -16,6 +16,8 @@
 
 ## What it is
 
+The approval ledger blocks a second email to the same recipient on the same local calendar day.
+
 Work goes into a **queue**. An **operating loop** decides what runs next, **agents** do it, and a **verification gate** checks the result before anything counts as done. Every goal keeps its own record, so progress survives restarts and handoffs. A human stays in charge: the loop can allocate and verify work, but it never sends, posts, spends or overrides a rule on its own.
 
 ## Quickstart (generic core, any Mac or Linux box)
@@ -188,6 +190,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-11 feat(approvals): block same-recipient sends on the same day
 - 2026-12-08 feat(launchd): schedule routines and one run pass
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
 - 2026-12-08 refactor(core): split a generic core and pack interface from the personal tree, with an example pack and quickstart
