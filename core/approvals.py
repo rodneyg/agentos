@@ -13,12 +13,16 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
+EMAIL_RE = re.compile(r"[^\s,<>]+@[^\s,<>]+")
 
 
 class ApprovalError(Exception):
@@ -42,15 +46,77 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    @staticmethod
+    def _recipients(item: dict) -> set[str]:
+        return {value.lower() for value in EMAIL_RE.findall(str(item.get("to") or ""))}
+
+    @staticmethod
+    def _day(value: str) -> str:
+        try:
+            stamp = dt.datetime.fromisoformat(value)
+        except (TypeError, ValueError):
+            return ""
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=ET)
+        return stamp.astimezone(ET).date().isoformat()
+
+    def _duplicate_reason(self, item: dict, staged_at: str) -> str | None:
+        recipients = self._recipients(item)
+        day = self._day(staged_at)
+        if not recipients or not day:
+            return None
+
+        events = util.read_jsonl(self.ledger)
+        by_item: dict[str, list[dict]] = {}
+        for event in events:
+            item_id = event.get("item")
+            if item_id:
+                by_item.setdefault(item_id, []).append(event)
+
+        for item_id, item_events in by_item.items():
+            if any(event.get("event") == "rejected" for event in item_events):
+                continue
+            record = util.read_json(self.items / (item_id + ".json"), default={})
+            if not record:
+                continue
+            overlap = recipients & self._recipients(record.get("item") or {})
+            if not overlap:
+                continue
+
+            # A sent item is dated by its send. Otherwise its staged/approved
+            # record remains an active queue item, like the legacy gate.
+            sent = [event for event in item_events if event.get("event") == "sent"]
+            is_reply = bool(item.get("reply") or item.get("thread_id"))
+            if sent and is_reply:
+                continue
+            dated = sent[-1] if sent else next(
+                (event for event in item_events if event.get("event") == "staged"), {}
+            )
+            other_time = dated.get("at", "")
+            if self._day(other_time) != day:
+                continue
+            recipient = sorted(overlap)[0]
+            subject = (record.get("item") or {}).get("subject") or ""
+            return "same-person second email the same day: ledger %s %s %s" % (
+                other_time, recipient, subject
+            )
+        return None
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
-        item_id = "O-%s" % secrets.token_hex(4)
-        rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
-        util.write_json(self.items / ("%s.json" % item_id), rec)
-        util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
-                                        "ticket": ticket_id, "at": rec["staged"],
-                                        "blocked": bool(block_reasons)})
-        return rec
+        with util.locked(self.dir / "stage"):
+            staged_at = util.iso()
+            reasons = list(block_reasons or [])
+            duplicate = self._duplicate_reason(item, staged_at)
+            if duplicate and duplicate not in reasons:
+                reasons.append(duplicate)
+            item_id = "O-%s" % secrets.token_hex(4)
+            rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
+                   "staged": staged_at, "block_reasons": reasons}
+            util.write_json(self.items / ("%s.json" % item_id), rec)
+            util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
+                                            "ticket": ticket_id, "at": rec["staged"],
+                                            "blocked": bool(reasons)})
+            return rec
 
     def get(self, item_id: str) -> dict:
         rec = util.read_json(self.items / ("%s.json" % item_id))
