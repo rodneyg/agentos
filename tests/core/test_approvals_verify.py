@@ -49,6 +49,31 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.approve(rec["id"], "tester")
 
+    def test_second_recipient_item_same_day_is_blocked_with_legacy_reason(self):
+        first = self.led.stage("T-1", ITEM)
+        second = self.led.stage("T-2", dict(ITEM, subject="Another note"))
+        self.assertEqual(first["block_reasons"], [])
+        self.assertEqual(second["block_reasons"], ["same-person second email the same day"])
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day"):
+            self.led.approve(second["id"], "tester")
+
+    def test_duplicate_match_is_case_insensitive_and_recipient_overlap(self):
+        self.led.stage("T-1", dict(ITEM, to="First <ME@example.com>, second@example.com"))
+        second = self.led.stage("T-2", dict(ITEM, to="other@example.com, me@EXAMPLE.com"))
+        self.assertIn("same-person second email the same day", second["block_reasons"])
+
+    def test_later_duplicate_does_not_retroactively_block_earlier_item(self):
+        first = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(first["id"], "tester")
+        later = self.led.stage("T-2", dict(ITEM, subject="Later note"))
+        self.assertIn("same-person second email the same day", later["block_reasons"])
+        self.led.send(first["id"], aid, self.pack)
+
+    def test_different_recipient_is_not_a_duplicate(self):
+        self.led.stage("T-1", ITEM)
+        second = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        self.assertEqual(second["block_reasons"], [])
+
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)
         aid = self.led.approve(rec["id"], "tester")
