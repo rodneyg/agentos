@@ -9,6 +9,7 @@ from .approvals import ApprovalLedger
 from .breaker import Breaker
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
+from .provider_breaker import ProviderBreaker, classify_log
 from .ticketqueue import TicketQueue
 
 CONTRACT = """You are running one ticket for AgentOS. Work only inside the current folder.
@@ -33,12 +34,20 @@ def build_prompt(ticket: dict, pack: Pack) -> str:
     return "\n\n".join(parts)
 
 
+def _provider(runner: str) -> str | None:
+    name = (runner or "").strip().lower()
+    if name in ("codex", "claude", "gemini", "agy"):
+        return "agy" if name == "gemini" else name
+    return None
+
+
 def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     """Returns a dict describing what happened. runner_fn(name, prompt, workdir, ticket, pack) is injectable."""
     from . import runners
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    provider_br = ProviderBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -47,10 +56,23 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         return {"action": "hold", "reason": hold}
     running = q.by_state("running")
     free = open_lanes(lanes_cfg, running, hold_cfg.get("max_running_total"))
+    queued_lanes = {ticket["lane"] for ticket in q.by_state("queued")}
     allowed = set()
     skipped = {}
     for lane in free:
+        if lane not in queued_lanes:
+            continue
         ok, why = br.allow(lane)
+        lane_runner = (lanes_cfg.get(lane) or {}).get("runner")
+        configured_runner = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
+        if configured_runner == "auto":
+            try:
+                configured_runner = runners.resolve("auto")
+            except RuntimeError:
+                configured_runner = ""
+        provider = _provider(configured_runner)
+        if ok and provider:
+            ok, why = provider_br.allow(provider)
         if ok:
             allowed.add(lane)
         else:
@@ -72,6 +94,18 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
+    provider = _provider(info.get("runner") or runner_name)
+    if provider:
+        log_path = workdir / "runner.log"
+        try:
+            log_text = log_path.read_text(errors="replace")
+        except OSError:
+            log_text = ""
+        kind = classify_log(log_text, "success" if v == verify.PASS else "failed")
+        if kind:
+            provider_br.record_failure(provider, kind)
+        elif v == verify.PASS:
+            provider_br.record_success(provider)
     staged = []
     if v == verify.PASS:
         ledger = ApprovalLedger(cfg.state_dir)
