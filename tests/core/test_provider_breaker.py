@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import unittest
 
 from _base import CoreCase
@@ -49,18 +50,34 @@ class ProviderBreakerTests(CoreCase):
         (breaker.dir / "DISABLED").touch()
         self.assertEqual(breaker.allow("codex", now), (True, "provider breaker disabled"))
 
-    def test_dispatch_holds_lanes_for_open_runner_provider(self):
+    def test_dispatch_holds_open_provider_then_probes_only_when_work_is_queued(self):
         self.cfg.runner = "auto"
         self.pack.data["lanes"]["default"]["runner"] = "codex"
         breaker = ProviderBreaker(self.cfg.state_dir)
         now = dt.datetime.now().astimezone()
+        before_cooldown = now - dt.timedelta(seconds=400)
         for i in range(3):
-            breaker.record_failure("codex", "outage", now + dt.timedelta(seconds=i))
-        TicketQueue(self.cfg.state_dir).create("queued codex work")
-        result = run_once(self.cfg, self.pack, runner_fn=lambda *args: self.fail("provider hold launched work"))
-        self.assertEqual(result["action"], "idle")
-        self.assertIn("default", result["skipped_lanes"])
-        self.assertTrue(result["skipped_lanes"]["default"].startswith("open until"))
+            breaker.record_failure("codex", "outage", before_cooldown + dt.timedelta(seconds=i))
+        queue = TicketQueue(self.cfg.state_dir)
+        idle = run_once(self.cfg, self.pack, runner_fn=lambda *args: self.fail("idle pass launched work"))
+        self.assertEqual(idle["action"], "idle")
+        self.assertEqual(breaker.state("codex")["state"], "open")
+
+        queue.create("queued codex work")
+
+        def successful_probe(name, prompt, workdir, ticket, pack):
+            self.assertEqual(name, "codex")
+            (workdir / "proof.txt").write_text("probe completed")
+            (workdir / "RESULT.json").write_text(json.dumps({
+                "status": "SUCCESS", "summary": "probe completed",
+                "proof": [{"type": "file", "path": "proof.txt"}],
+            }))
+            return {"runner": "codex", "returncode": 0}
+
+        result = run_once(self.cfg, self.pack, runner_fn=successful_probe)
+        self.assertEqual(result["action"], "ran")
+        self.assertEqual(result["verdict"], "PASS")
+        self.assertEqual(breaker.state("codex")["state"], "closed")
 
 
 if __name__ == "__main__":

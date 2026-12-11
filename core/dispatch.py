@@ -56,9 +56,12 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         return {"action": "hold", "reason": hold}
     running = q.by_state("running")
     free = open_lanes(lanes_cfg, running, hold_cfg.get("max_running_total"))
+    queued_lanes = {ticket["lane"] for ticket in q.by_state("queued")}
     allowed = set()
     skipped = {}
     for lane in free:
+        if lane not in queued_lanes:
+            continue
         ok, why = br.allow(lane)
         lane_runner = (lanes_cfg.get(lane) or {}).get("runner")
         configured_runner = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
