@@ -27,6 +27,13 @@ class LaunchdTemplateTests(unittest.TestCase):
         for personal_path in ("/Users/", "/home/", "agent-queue", "rodney"):
             self.assertNotIn(personal_path, raw)
 
+    def test_migration_marks_routines_schedule_as_implemented(self):
+        migration = (ROOT / "docs" / "MIGRATION.md").read_text()
+
+        self.assertIn("Closed (2026-12-08)", migration)
+        self.assertIn("launchd/org.agentos.routines.plist.template", migration)
+        self.assertIn("./agentos run --once", migration)
+
 
 if __name__ == "__main__":
     unittest.main()

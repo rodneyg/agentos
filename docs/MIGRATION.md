@@ -33,7 +33,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
 4. A runner for Gemini (Antigravity) and Codex Cloud.
-5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
+5. **Closed (2026-12-08):** `launchd/org.agentos.routines.plist.template` runs `./agentos routines` followed by one `./agentos run --once` pass at load and every five minutes. See [launchd installation notes](../launchd/README.md) and the regression test in `tests/core/test_launchd_template.py`.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
 
 ## Side-by-side check (required before any switch)
