@@ -134,7 +134,7 @@ def cmd_send(a):
     led = ApprovalLedger(cfg.state_dir)
     try:
         proof = led.send(a.item, a.approval, pack)
-    except (ApprovalError, KeyError) as e:
+    except (ApprovalError, KeyError, RuntimeError) as e:
         print("send refused: %s" % e, file=sys.stderr)
         return 3
     dispatch.settle_ticket(cfg, led.get(a.item)["ticket"])
