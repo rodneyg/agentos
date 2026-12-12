@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from _base import CoreCase
 from core import util, verify
@@ -61,6 +62,51 @@ class ApprovalTests(CoreCase):
         with open(self.led.ledger, "a") as f:
             f.write("{not json\n")
         self.assertEqual(self.led.status(rec["id"]), "pending")
+
+    def test_daily_duplicate_blocks_overlapping_recipient_and_names_peer(self):
+        with patch("core.approvals.util.iso", return_value="2026-12-12T09:00:00-05:00"):
+            first = self.led.stage("T-1", dict(ITEM, to="One <me@example.com>, other@example.com", subject="First"))
+        with patch("core.approvals.util.iso", return_value="2026-12-12T10:00:00-05:00"):
+            second = self.led.stage("T-2", dict(ITEM, to="ME@example.com", subject="Second"))
+        self.assertEqual(first["block_reasons"], [])
+        self.assertIn("same-person second email the same day: First", second["block_reasons"])
+        with self.assertRaisesRegex(ApprovalError, "blocked by guards"):
+            self.led.approve(second["id"], "tester")
+
+    def test_daily_duplicate_allows_different_recipient(self):
+        with patch("core.approvals.util.iso", return_value="2026-12-12T09:00:00-05:00"):
+            self.led.stage("T-1", ITEM)
+            other = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        self.assertEqual(other["block_reasons"], [])
+
+    def test_daily_duplicate_uses_et_calendar_day(self):
+        with patch("core.approvals.util.iso", return_value="2026-12-12T04:30:00Z"):
+            prior = self.led.stage("T-1", ITEM)
+        # 04:30Z is still the previous calendar day in Detroit (23:30 EST).
+        prior["staged"] = "2026-12-12T04:30:00+00:00"
+        util.write_json(self.led.items / (prior["id"] + ".json"), prior)
+        with patch("core.approvals.util.iso", return_value="2026-12-12T00:30:00-05:00"):
+            current = self.led.stage("T-2", dict(ITEM, subject="Next ET day"))
+        self.assertEqual(current["block_reasons"], [])
+
+    def test_daily_duplicate_ignores_rejected_peer(self):
+        with patch("core.approvals.util.iso", return_value="2026-12-12T09:00:00-05:00"):
+            prior = self.led.stage("T-1", ITEM)
+        self.led.reject(prior["id"], "tester")
+        with patch("core.approvals.util.iso", return_value="2026-12-12T10:00:00-05:00"):
+            current = self.led.stage("T-2", dict(ITEM, subject="Replacement"))
+        self.assertEqual(current["block_reasons"], [])
+
+    def test_threaded_reply_blocks_unsent_peer_but_allows_sent_peer(self):
+        with patch("core.approvals.util.iso", return_value="2026-12-12T09:00:00-05:00"):
+            pending = self.led.stage("T-1", ITEM)
+            blocked_reply = self.led.stage("T-2", dict(ITEM, subject="Re: Hi", thread_id="thread-1"))
+        self.assertTrue(any(reason.startswith("same-person second email") for reason in blocked_reply["block_reasons"]))
+        self.led.reject(blocked_reply["id"], "tester")
+        self.led.record_sent(pending["id"], "A-proof", {"message_id": "m-1"})
+        with patch("core.approvals.util.iso", return_value="2026-12-12T10:00:00-05:00"):
+            reply = self.led.stage("T-3", dict(ITEM, subject="Re: Hi", thread_id="thread-1"))
+        self.assertEqual(reply["block_reasons"], [])
 
 
 class VerifyTests(CoreCase):
