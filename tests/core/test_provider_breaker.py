@@ -2,8 +2,11 @@ import datetime as dt
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from _base import CoreCase
+from core import dispatch
+from core.ticketqueue import TicketQueue
 from core.provider_breaker import ProviderBreaker, classify, classify_text
 
 
@@ -28,6 +31,22 @@ class ProviderBreakerTests(CoreCase):
             self.assertEqual(classify(folder, "headless", "FAILED", 2), "outage")
             self.assertIsNone(classify(folder, "headless", "SUCCESS", 2))
             self.assertIsNone(classify(folder, "claude", "FAILED", 2))
+
+    def test_dispatch_uses_elapsed_time_for_slow_provider_failure(self):
+        self.pack.lanes["headless"] = {"cap": 1}
+        ticket = TicketQueue(self.cfg.state_dir).create("slow provider failure", lane="headless")
+
+        def slow_failure(_name, _prompt, workdir, _ticket, _pack):
+            (workdir / "codex.log").write_text("ERROR: unexpected status 503\n")
+            (workdir / "RESULT.json").write_text('{"status":"FAILED","summary":"slow failure","proof":[]}')
+            return {"runner": "codex", "returncode": 1}
+
+        with patch("core.dispatch.time.monotonic", side_effect=(0.0, 240.0)):
+            result = dispatch.run_once(self.cfg, self.pack, slow_failure)
+
+        self.assertEqual(result["ticket"], ticket["id"])
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertEqual(ProviderBreaker(self.cfg.state_dir).state("codex"), {})
 
     def test_threshold_open_single_probe_and_recovery(self):
         br = ProviderBreaker(self.cfg.state_dir)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from . import util, verify
@@ -69,10 +70,12 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_name = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
     prompt = build_prompt(t, pack)
     (workdir / "PROMPT.md").write_text(prompt)
+    started = time.monotonic()
     try:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
+    run_seconds = time.monotonic() - started
     a = verify.assess(workdir)
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
@@ -96,7 +99,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         br.record(t["lane"], "failed")
     provider = provider_for_lane(t["lane"])
     if provider:
-        failure_kind = classify(workdir, t["lane"], v)
+        failure_kind = classify(workdir, t["lane"], v, run_seconds)
         if failure_kind:
             provider_br.record(provider, failure_kind)
         elif v == verify.PASS:
