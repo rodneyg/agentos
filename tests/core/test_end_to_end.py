@@ -23,7 +23,8 @@ class EndToEndTests(CoreCase):
         led.send(item["id"], aid, self.pack)
         dispatch.settle_ticket(self.cfg, t["id"])
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
-        self.assertEqual(len(list((self.cfg.state_dir / "outbox").glob("*.eml"))), 1)
+        sent = [event for event in led._events(item["id"]) if event.get("event") == "sent"]
+        self.assertEqual(sent[-1]["proof"]["type"], "provider")
 
     def test_resource_hold_prevents_launch(self):
         routines.new_from_template(self.cfg, self.pack, "github-digest")
@@ -71,7 +72,8 @@ class EndToEndTests(CoreCase):
         item = out["outbound"][0]["id"]
         aid = run("approve", item, "--by", "tester").strip()
         sent = json.loads(run("send", item, aid))
-        self.assertTrue(sent["proof"]["path"].endswith(".eml"))
+        self.assertEqual(sent["proof"]["type"], "provider")
+        self.assertTrue(sent["proof"]["message_id"])
         self.assertIn('"state": "done"', run("show", tid))
 
 

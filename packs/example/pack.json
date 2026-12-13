@@ -1,6 +1,6 @@
 {
   "name": "example",
-  "description": "Demo pack: summarize GitHub notifications and stage a fake email behind the approval gate.",
+  "description": "Demo pack: summarize GitHub notifications and stage an offline email action behind the approval gate.",
   "lanes": {
     "default": {"cap": 1},
     "digest": {"cap": 1}
@@ -25,6 +25,6 @@
   "targets_file": "targets.json",
   "handoff_rules": [
     "Outbound in this pack only goes to addresses in targets.json.",
-    "The demo send is fake: it writes a file to .agentos/outbox and never leaves the box."
+    "The demo send is offline and returns a deterministic provider-style message id."
   ]
 }
