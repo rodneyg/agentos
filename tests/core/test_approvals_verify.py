@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from _base import CoreCase
 from core import util, verify
@@ -48,6 +49,41 @@ class ApprovalTests(CoreCase):
         rec = self.led.stage("T-1", bad, reasons)
         with self.assertRaises(ApprovalError):
             self.led.approve(rec["id"], "tester")
+
+    def test_same_recipient_second_email_same_et_day_gets_legacy_block_reason(self):
+        first_at = "2026-12-12T10:00:00-05:00"
+        second_at = "2026-12-12T10:01:00-05:00"
+        with patch("core.approvals.util.iso", side_effect=[first_at, first_at]):
+            first = self.led.stage("T-1", ITEM)
+        with patch("core.approvals.util.iso", side_effect=[second_at, second_at]):
+            second = self.led.stage("T-2", dict(ITEM, subject="Different subject"))
+        self.assertEqual(
+            second["block_reasons"],
+            ["same-person second email the same day: ledger 2026-12-12T10:00:00-05:00 me@example.com"],
+        )
+        self.assertEqual(self.led.approve(first["id"], "tester")[:2], "A-")
+        with self.assertRaisesRegex(ApprovalError, "same-person second email the same day"):
+            self.led.approve(second["id"], "tester")
+
+    def test_duplicate_guard_allows_distinct_recipient_and_next_et_day(self):
+        first_at = "2026-12-12T23:30:00-05:00"
+        next_day_at = "2026-12-13T00:30:00-05:00"
+        with patch("core.approvals.util.iso", side_effect=[first_at, first_at]):
+            self.led.stage("T-1", ITEM)
+        with patch("core.approvals.util.iso", side_effect=[next_day_at, next_day_at]):
+            next_day = self.led.stage("T-2", ITEM)
+        with patch("core.approvals.util.iso", side_effect=[first_at, first_at]):
+            other_recipient = self.led.stage("T-3", dict(ITEM, to="other@example.com"))
+        self.assertEqual(next_day["block_reasons"], [])
+        self.assertEqual(other_recipient["block_reasons"], [])
+
+    def test_threaded_reply_is_not_blocked_by_same_day_prior(self):
+        at = "2026-12-12T10:00:00-05:00"
+        with patch("core.approvals.util.iso", side_effect=[at, at]):
+            self.led.stage("T-1", ITEM)
+        with patch("core.approvals.util.iso", side_effect=[at, at]):
+            reply = self.led.stage("T-2", dict(ITEM, reply=True, thread_id="thread-1"))
+        self.assertEqual(reply["block_reasons"], [])
 
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)
