@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from . import util, verify
 from .approvals import ApprovalLedger
 from .breaker import Breaker
+from .provider_breaker import ProviderBreaker, classify, provider_for_lane
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
 from .ticketqueue import TicketQueue
@@ -39,6 +41,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    provider_br = ProviderBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -51,6 +54,9 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     skipped = {}
     for lane in free:
         ok, why = br.allow(lane)
+        provider = provider_for_lane(lane)
+        if ok and provider:
+            ok, why = provider_br.allow(provider, task="queued")
         if ok:
             allowed.add(lane)
         else:
@@ -64,10 +70,12 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_name = cfg.runner if cfg.runner not in ("", "auto") or not lane_runner else lane_runner
     prompt = build_prompt(t, pack)
     (workdir / "PROMPT.md").write_text(prompt)
+    started = time.monotonic()
     try:
         info = runner_fn(runner_name, prompt, workdir, t, pack)
     except Exception as e:  # runner missing or crashed: a failed outcome, not a crash of the loop
         info = {"runner": runner_name, "error": str(e)}
+    run_seconds = time.monotonic() - started
     a = verify.assess(workdir)
     if info.get("error"):
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
@@ -89,6 +97,13 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     else:
         new = "failed"
         br.record(t["lane"], "failed")
+    provider = provider_for_lane(t["lane"])
+    if provider:
+        failure_kind = classify(workdir, t["lane"], v, run_seconds)
+        if failure_kind:
+            provider_br.record(provider, failure_kind)
+        elif v == verify.PASS:
+            provider_br.success(provider)
     q.transition(t["id"], new, expect=("running",), verdict=v, reason="; ".join(a["reasons"]),
                  workdir=str(workdir), outbound=[s["id"] for s in staged])
     row = {"at": util.iso(), "ticket": t["id"], "lane": t["lane"], "runner": info.get("runner"),
