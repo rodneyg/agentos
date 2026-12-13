@@ -41,6 +41,24 @@ class EndToEndTests(CoreCase):
         self.assertEqual(r["action"], "idle")
         self.assertIn("default", r["skipped_lanes"])
 
+    def test_provider_log_outage_holds_lane_independently_of_outcome(self):
+        q = TicketQueue(self.cfg.state_dir)
+        for i in range(4):
+            q.create("provider-%d" % i, lane="default")
+        self.cfg.runner = "codex"
+
+        def provider_outage(*args):
+            workdir = args[2]
+            (workdir / "runner.log").write_text("ERROR: unexpected status 503 from provider\n")
+            (workdir / "RESULT.json").write_text(json.dumps({"status": "BLOCKED", "summary": "provider unavailable"}))
+            return {"runner": "codex", "returncode": 1}
+
+        for _ in range(3):
+            self.assertEqual(dispatch.run_once(self.cfg, self.pack, provider_outage)["verdict"], "BLOCKED")
+        result = dispatch.run_once(self.cfg, self.pack, provider_outage)
+        self.assertEqual(result["action"], "idle")
+        self.assertIn("default", result["skipped_lanes"])
+
     def test_runner_crash_is_a_failed_outcome(self):
         TicketQueue(self.cfg.state_dir).create("x")
         def boom(*a, **k):

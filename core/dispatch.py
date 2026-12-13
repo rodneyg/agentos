@@ -7,6 +7,7 @@ from pathlib import Path
 from . import util, verify
 from .approvals import ApprovalLedger
 from .breaker import Breaker
+from .outage_breaker import ProviderOutageBreaker
 from .lanes import open_lanes, resource_hold
 from .pack import Pack
 from .ticketqueue import TicketQueue
@@ -39,6 +40,7 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     runner_fn = runner_fn or (lambda n, p, w, t, pk: runners.run(n, p, w, t, pk, cfg.raw.get("runners")))
     q = TicketQueue(cfg.state_dir)
     br = Breaker(cfg.state_dir)
+    outage_br = ProviderOutageBreaker(cfg.state_dir)
     hold_cfg = dict(cfg.raw.get("resource_hold", {}))
     lanes_cfg = dict(cfg.raw.get("lanes") or {})
     lanes_cfg.update(pack.lanes)
@@ -49,8 +51,19 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
     free = open_lanes(lanes_cfg, running, hold_cfg.get("max_running_total"))
     allowed = set()
     skipped = {}
+    provider_for_lane = {}
     for lane in free:
+        lane_cfg = lanes_cfg.get(lane) or {}
+        provider = lane_cfg.get("runner") or cfg.runner
+        if provider == "auto":
+            try:
+                provider = runners.resolve("auto")
+            except RuntimeError:
+                provider = "auto"
+        provider_for_lane[lane] = provider
         ok, why = br.allow(lane)
+        if ok:
+            ok, why = outage_br.allow(provider)
         if ok:
             allowed.add(lane)
         else:
@@ -73,7 +86,15 @@ def run_once(cfg, pack: Pack, runner_fn=None) -> dict:
         a["reasons"] = ["runner error: %s" % info["error"]] + a["reasons"]
     v = a["verdict"]
     staged = []
+    provider = provider_for_lane.get(t["lane"], runner_name)
+    runner_log = workdir / "runner.log"
+    try:
+        outage_text = runner_log.read_text(errors="replace")
+    except OSError:
+        outage_text = ""
+    outage_br.record_log(provider, outage_text, info.get("returncode"))
     if v == verify.PASS:
+        outage_br.record_verified(provider)
         ledger = ApprovalLedger(cfg.state_dir)
         for item in (a["result"] or {}).get("outbound") or []:
             rec = ledger.stage(t["id"], item, pack.check_outbound(item))
