@@ -11,14 +11,18 @@ Anything missing, unreadable or ambiguous means no send. The ledger is append-on
 from __future__ import annotations
 
 import datetime as dt
+from email.utils import getaddresses
 import hashlib
 import json
+import re
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
 
 
 class ApprovalError(Exception):
@@ -29,6 +33,50 @@ def content_hash(item: dict) -> str:
     keys = ("channel", "to", "subject", "body")
     canon = json.dumps({k: item.get(k, "") for k in keys}, sort_keys=True)
     return hashlib.sha256(canon.encode()).hexdigest()
+
+
+def _recipients(value) -> set[str]:
+    """Normalize one or more recipients for the daily duplicate guard."""
+    if isinstance(value, (list, tuple, set)):
+        values = [str(part) for part in value]
+    else:
+        values = [str(value or "")]
+    found = set()
+    for text in values:
+        parsed = [addr.strip().lower() for _, addr in getaddresses([text]) if addr.strip()]
+        emails = set(re.findall(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}", text, re.I))
+        for addr in parsed:
+            if "@" in addr:
+                found.add(addr)
+        found.update(addr.lower() for addr in emails)
+        if not emails:
+            found.update(part.strip().lower() for part in re.split(r"[,;\s]+", text) if part.strip())
+    return found
+
+
+def _day_key(value: str | None = None) -> str:
+    """Return a date in the legacy ledger's America/Detroit calendar."""
+    if not value:
+        return util.now().astimezone(ET).date().isoformat()
+    text = str(value).strip()
+    if not text:
+        return util.now().astimezone(ET).date().isoformat()
+    try:
+        parsed = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        # Legacy ET ledger rows use YYYY-MM-DD HH:MM without an offset.
+        try:
+            parsed = dt.datetime.strptime(text[:16], "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+        except ValueError:
+            return text[:10]
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=ET)
+    return parsed.astimezone(ET).date().isoformat()
+
+
+def _is_reply(item: dict) -> bool:
+    return bool(item.get("reply") or item.get("thread_id") or
+                re.match(r"(?i)^\s*re:", str(item.get("subject", ""))))
 
 
 class ApprovalLedger:
@@ -43,14 +91,61 @@ class ApprovalLedger:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
-        item_id = "O-%s" % secrets.token_hex(4)
-        rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
-        util.write_json(self.items / ("%s.json" % item_id), rec)
-        util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
-                                        "ticket": ticket_id, "at": rec["staged"],
-                                        "blocked": bool(block_reasons)})
+        with util.locked(self.dir / "stage"):
+            item_id = "O-%s" % secrets.token_hex(4)
+            staged = util.iso()
+            reasons = list(block_reasons or [])
+            duplicate = self._duplicate_reason(item, item_id=item_id,
+                                               day=_day_key(item.get("send_at_et") or staged))
+            if duplicate:
+                reasons.append(duplicate)
+            rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
+                   "staged": staged, "block_reasons": reasons}
+            util.write_json(self.items / ("%s.json" % item_id), rec)
+            util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
+                                            "ticket": ticket_id, "at": rec["staged"],
+                                            "blocked": bool(reasons)})
         return rec
+
+    def _duplicate_reason(self, item: dict, item_id: str = "", day: str = "") -> str:
+        """Match the legacy per-recipient, per-ET-day outgoing guard."""
+        recipients = _recipients(item.get("to"))
+        if not recipients:
+            return ""
+        day = day or _day_key()
+        events = util.read_jsonl(self.ledger)
+        by_item: dict[str, list[dict]] = {}
+        for event in events:
+            key = str(event.get("item") or "")
+            if key:
+                by_item.setdefault(key, []).append(event)
+        for other_id, history in by_item.items():
+            if other_id == item_id:
+                continue
+            sent = next((event for event in reversed(history) if event.get("event") == "sent"), None)
+            rejected = any(event.get("event") == "rejected" for event in history)
+            staged = next((event for event in history if event.get("event") == "staged"), None)
+            if rejected or staged is None:
+                continue
+            rec = util.read_json(self.items / ("%s.json" % other_id), default={})
+            if not rec or rec.get("block_reasons"):
+                continue
+            other_item = rec.get("item") or {}
+            overlap = recipients & _recipients(other_item.get("to"))
+            if not overlap:
+                continue
+            if sent and _is_reply(item):
+                continue
+            event = sent or staged
+            timestamp = str(event.get("at") or rec.get("staged") or "")
+            if _day_key(timestamp) != day:
+                continue
+            source = "ledger" if sent else "queue"
+            recipient = sorted(overlap)[0]
+            subject = str(other_item.get("subject") or "")
+            return ("same-person second email the same day: %s %s %s %s" %
+                    (source, timestamp, recipient, subject))[:180]
+        return ""
 
     def get(self, item_id: str) -> dict:
         rec = util.read_json(self.items / ("%s.json" % item_id))
@@ -77,6 +172,9 @@ class ApprovalLedger:
         rec = self.get(item_id)
         if rec.get("block_reasons"):
             raise ApprovalError("item is blocked by guards: %s" % "; ".join(rec["block_reasons"]))
+        duplicate = self._duplicate_reason(rec["item"], item_id=item_id)
+        if duplicate:
+            raise ApprovalError("item is blocked by guards: %s" % duplicate)
         if self.status(item_id) in ("sent", "rejected"):
             raise ApprovalError("item %s is already %s" % (item_id, self.status(item_id)))
         aid = "A-%s" % secrets.token_hex(6)
@@ -122,6 +220,9 @@ class ApprovalLedger:
         rec = self.get(item_id)
         with util.locked(self.dir / "send"):  # one send at a time, so an id cannot be used twice
             self.check(item_id, approval_id)
+            duplicate = self._duplicate_reason(rec["item"], item_id=item_id)
+            if duplicate:
+                raise ApprovalError("item is blocked by guards: %s" % duplicate)
             reasons = pack.check_outbound(rec["item"])
             if reasons:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
