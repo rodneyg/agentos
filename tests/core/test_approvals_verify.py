@@ -20,9 +20,30 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider", "provider": "example",
+                                 "message_id": "example-%s" % rec["id"]})
+        sent = [event for event in util.read_jsonl(self.led.ledger)
+                if event.get("event") == "sent"]
+        self.assertEqual(sent[-1]["proof"]["message_id"], proof["message_id"])
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_file_path_is_not_provider_proof(self):
+        with self.assertRaises(ApprovalError):
+            self.led.record_sent("O-test", "A-test", {"type": "file", "path": "out.eml"})
+
+    def test_provider_proof_requires_message_id(self):
+        with self.assertRaises(ApprovalError):
+            self.led.record_sent("O-test", "A-test", {"type": "provider", "provider": "gmail"})
+
+    def test_pack_rejects_file_only_action_result(self):
+        original_send = self.pack.actions.send
+        self.pack.actions.send = lambda item, pack, approval: {"type": "file", "path": "out.eml"}
+        try:
+            with self.assertRaisesRegex(ValueError, "provider proof"):
+                self.pack.send(ITEM, {"approval_id": "A-test", "item_id": "O-test"})
+        finally:
+            self.pack.actions.send = original_send
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
