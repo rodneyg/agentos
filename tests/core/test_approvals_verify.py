@@ -1,5 +1,7 @@
+import datetime as dt
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from _base import CoreCase
@@ -61,6 +63,45 @@ class ApprovalTests(CoreCase):
         with open(self.led.ledger, "a") as f:
             f.write("{not json\n")
         self.assertEqual(self.led.status(rec["id"]), "pending")
+
+    def test_same_recipient_is_blocked_after_a_send_on_the_same_day(self):
+        first = self.led.stage("T-1", ITEM)
+        first_approval = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_approval, self.pack)
+        second = self.led.stage("T-2", dict(ITEM, to="ME@example.com", subject="Another note"))
+        second_approval = self.led.approve(second["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "recipient already sent to today"):
+            self.led.send(second["id"], second_approval, self.pack)
+
+    def test_daily_guard_allows_the_same_recipient_on_a_later_local_day(self):
+        first = self.led.stage("T-1", ITEM)
+        first_approval = self.led.approve(first["id"], "tester")
+        self.led.send(first["id"], first_approval, self.pack)
+        second = self.led.stage("T-2", dict(ITEM, subject="Tomorrow"))
+        second_approval = self.led.approve(second["id"], "tester", ttl_sec=3 * 24 * 3600)
+        tomorrow = util.now() + dt.timedelta(days=1)
+        with patch("core.approvals.util.now", return_value=tomorrow):
+            proof = self.led.send(second["id"], second_approval, self.pack)
+        self.assertTrue(Path(proof["path"]).exists())
+
+    def test_legacy_sent_event_uses_staged_item_to_check_recipient(self):
+        first = self.led.stage("T-1", ITEM)
+        util.append_jsonl(self.led.ledger, {
+            "event": "sent", "item": first["id"], "approval_id": "A-legacy",
+            "proof": {"legacy": True}, "at": util.iso(),
+        })
+        second = self.led.stage("T-2", dict(ITEM, subject="Another note"))
+        second_approval = self.led.approve(second["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "recipient already sent to today"):
+            self.led.send(second["id"], second_approval, self.pack)
+
+    def test_daily_guard_fails_closed_on_malformed_ledger_history(self):
+        rec = self.led.stage("T-1", ITEM)
+        approval = self.led.approve(rec["id"], "tester")
+        with open(self.led.ledger, "a") as f:
+            f.write("{not json\n")
+        with self.assertRaisesRegex(ApprovalError, "approval ledger is unreadable"):
+            self.led.send(rec["id"], approval, self.pack)
 
 
 class VerifyTests(CoreCase):
