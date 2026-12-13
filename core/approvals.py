@@ -112,7 +112,7 @@ class ApprovalLedger:
         recipients = _recipients(item.get("to"))
         if not recipients:
             return ""
-        day = day or _day_key()
+        day = day or _day_key(item.get("send_at_et"))
         events = util.read_jsonl(self.ledger)
         by_item: dict[str, list[dict]] = {}
         for event in events:
@@ -125,7 +125,7 @@ class ApprovalLedger:
             sent = next((event for event in reversed(history) if event.get("event") == "sent"), None)
             rejected = any(event.get("event") == "rejected" for event in history)
             staged = next((event for event in history if event.get("event") == "staged"), None)
-            if rejected or staged is None:
+            if (rejected and not sent) or staged is None:
                 continue
             rec = util.read_json(self.items / ("%s.json" % other_id), default={})
             if not rec or rec.get("block_reasons"):
@@ -138,6 +138,8 @@ class ApprovalLedger:
                 continue
             event = sent or staged
             timestamp = str(event.get("at") or rec.get("staged") or "")
+            if not sent:
+                timestamp = str(other_item.get("send_at_et") or timestamp)
             if _day_key(timestamp) != day:
                 continue
             source = "ledger" if sent else "queue"
@@ -220,7 +222,7 @@ class ApprovalLedger:
         rec = self.get(item_id)
         with util.locked(self.dir / "send"):  # one send at a time, so an id cannot be used twice
             self.check(item_id, approval_id)
-            duplicate = self._duplicate_reason(rec["item"], item_id=item_id)
+            duplicate = self._duplicate_reason(rec["item"], item_id=item_id, day=_day_key())
             if duplicate:
                 raise ApprovalError("item is blocked by guards: %s" % duplicate)
             reasons = pack.check_outbound(rec["item"])

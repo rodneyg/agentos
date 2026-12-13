@@ -86,6 +86,20 @@ class ApprovalTests(CoreCase):
         self.assertEqual(next_day["block_reasons"], [])
         self.assertEqual(other_person["block_reasons"], [])
 
+    def test_scheduled_recipients_share_the_same_et_day_across_utc_midnight(self):
+        with patch("core.approvals.util.now", return_value=datetime(2026, 12, 13, 20, 0, tzinfo=ET)):
+            first = self.led.stage("T-1", dict(ITEM, send_at_et="2026-12-14T02:00:00Z"))
+            later = self.led.stage("T-2", dict(ITEM, subject="Later", send_at_et="2026-12-14T04:00:00Z"))
+        self.assertEqual(first["block_reasons"], [])
+        self.assertIn("same-person second email the same day", later["block_reasons"][0])
+
+    def test_rejected_item_does_not_reserve_the_recipient_day(self):
+        with patch("core.approvals.util.now", return_value=datetime(2026, 12, 13, 8, 0, tzinfo=ET)):
+            first = self.led.stage("T-1", ITEM)
+            self.led.reject(first["id"], "tester")
+            next_item = self.led.stage("T-2", dict(ITEM, subject="Replacement"))
+        self.assertEqual(next_item["block_reasons"], [])
+
     def test_send_rechecks_daily_duplicate_after_midnight(self):
         with patch("core.approvals.util.now", return_value=datetime(2026, 12, 12, 23, 50, tzinfo=ET)):
             first = self.led.stage("T-1", ITEM)
