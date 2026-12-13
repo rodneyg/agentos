@@ -78,7 +78,9 @@ def render(s: dict) -> str:
     L += ["", "## Rules every orchestrator follows", "",
           "- Never send, post, buy or delete without a fresh approval id from the ledger.",
           "- Done means proof. A ticket without verified proof is not done.",
-          "- Respect lane caps, the breaker and the resource hold."]
+          "- Respect lane caps, the breaker and the resource hold.",
+          "- BLOCKED is not a terminal state. Human escalation requires path_a, path_b and path_c, each executed and recorded.",
+          "- User alerts are only VERIFIED_DONE and NEEDS_HUMAN_KEY, and each needs a verified artifact."]
     L += ["- %s" % r for r in s["rules"]]
     return "\n".join(L) + "\n"
 

@@ -22,6 +22,8 @@ class CoreCase(unittest.TestCase):
                                                      "AGENTOS_PACK_DIR", "AGENTOS_STATE_DIR", "AGENTOS_PACK",
                                                      "AGENTOS_CONFIG", "AGENTOS_FAKE_PRESSURE",
                                                      "AGENTOS_FAKE_LOAD", "AGENTOS_FAKE_DISK_GB",
+                                                     "AGENTOS_FAKE_RAM_MB", "AGENTOS_FAKE_SWAP_FREE_MB",
+                                                     "AGENTOS_FAKE_SWAP_TOTAL_MB",
                                                      "AGENTOS_IGNORE_RESOURCE_HOLD")}
         for k in self._env:
             os.environ.pop(k, None)
