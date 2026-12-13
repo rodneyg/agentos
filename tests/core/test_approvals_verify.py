@@ -20,7 +20,12 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider")
+        self.assertEqual(proof["provider"], "example")
+        self.assertTrue(proof["message_id"].startswith("example-"))
+        self.assertNotIn("path", proof)
+        sent = [json.loads(line) for line in self.led.ledger.read_text().splitlines()]
+        self.assertEqual(sent[-1]["proof"], proof)
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 

@@ -1,16 +1,13 @@
-"""Pack actions: the only code allowed to make something leave the box.
+"""Pack actions used by the offline example.
 
-The example 'send' is fake. It writes the message to <state_dir>/outbox/<item>.eml and returns
-that path as proof. Swap this for a real Gmail or Slack call in your own pack.
+The fake provider never contacts anyone. It returns provider-style proof with an
+opaque message id, matching the contract a real provider adapter must satisfy.
 """
-import json
-from pathlib import Path
+import hashlib
 
 
 def send(item, pack, approval):
-    out = Path(approval["state_dir"]) / "outbox"
-    out.mkdir(parents=True, exist_ok=True)
-    f = out / ("%s.eml" % approval["item_id"])
-    f.write_text("To: %s\nSubject: %s\nX-AgentOS-Approval: %s\n\n%s\n" % (
-        item.get("to"), item.get("subject"), approval["approval_id"], item.get("body", "")))
-    return {"type": "file", "path": str(f), "bytes": f.stat().st_size}
+    """Return provider receipt metadata, not a local file path."""
+    seed = "\0".join((str(approval["approval_id"]), str(approval["item_id"])))
+    message_id = "example-" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
+    return {"type": "provider", "provider": "example", "message_id": message_id}
