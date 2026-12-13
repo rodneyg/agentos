@@ -36,6 +36,10 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
 6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
 
+## Duplicate send guard status
+
+`core/approvals.py` blocks a send when the recipient already has a successful send recorded on the current local calendar day. Recipient matching ignores case and surrounding whitespace. New sent ledger events retain the recipient for reliable checks; older sent events are checked through their staged item record. Missing or malformed history fails closed. A focused regression suite covers same-day blocks, next-day allowance, and legacy rows.
+
 ## Side-by-side check (required before any switch)
 
 Run the new core in **shadow mode** on the Mini for at least 7 days, with these limits:

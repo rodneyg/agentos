@@ -42,6 +42,20 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    def _read_events_strict(self) -> list[dict]:
+        events = []
+        try:
+            for line in self.ledger.read_text().splitlines():
+                if not line.strip():
+                    continue
+                event = json.loads(line)
+                if not isinstance(event, dict):
+                    raise ValueError("ledger row is not an object")
+                events.append(event)
+        except (OSError, ValueError) as exc:
+            raise ApprovalError("approval ledger is unreadable; cannot check daily duplicate") from exc
+        return events
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
         item_id = "O-%s" % secrets.token_hex(4)
         rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
@@ -94,7 +108,7 @@ class ApprovalLedger:
         """Raise ApprovalError unless this exact item may be sent with this approval id now."""
         rec = self.get(item_id)
         item = current_item if current_item is not None else rec["item"]
-        events = util.read_jsonl(self.ledger)
+        events = self._read_events_strict()
         grants = [e for e in events if e.get("event") == "approved" and e.get("approval_id") == approval_id]
         if len(grants) != 1:
             raise ApprovalError("approval id not found (or duplicated) in ledger")
@@ -109,13 +123,48 @@ class ApprovalLedger:
             raise ApprovalError("approval expired; get a fresh one")
         if content_hash(item) != g["hash"]:
             raise ApprovalError("content changed after approval")
+        self._check_daily_recipient_duplicate(item, events)
         return g
 
-    def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
+    def _check_daily_recipient_duplicate(self, item: dict, events: list[dict]) -> None:
+        recipient = item.get("to")
+        if not isinstance(recipient, str) or not recipient.strip():
+            raise ApprovalError("recipient missing; cannot check daily duplicate")
+        recipient_key = recipient.strip().casefold()
+        today = util.now().date()
+        for event in events:
+            if event.get("event") != "sent":
+                continue
+            sent_at = event.get("at")
+            try:
+                sent_day = util.parse_iso(sent_at).astimezone().date()
+            except (TypeError, ValueError):
+                raise ApprovalError("sent ledger timestamp is invalid; cannot check daily duplicate")
+            if sent_day != today:
+                continue
+            prior_recipient = event.get("to")
+            if prior_recipient is None:
+                prior_id = event.get("item")
+                try:
+                    prior = util.read_json(self.items / ("%s.json" % prior_id)) if prior_id else None
+                except (OSError, ValueError):
+                    prior = None
+                if not isinstance(prior, dict) or not isinstance(prior.get("item"), dict):
+                    raise ApprovalError("sent ledger item is missing; cannot check daily duplicate")
+                prior_recipient = prior["item"].get("to")
+            if not isinstance(prior_recipient, str) or not prior_recipient.strip():
+                raise ApprovalError("sent ledger recipient is missing; cannot check daily duplicate")
+            if prior_recipient.strip().casefold() == recipient_key:
+                raise ApprovalError("recipient already sent to today")
+
+    def record_sent(self, item_id: str, approval_id: str, proof: dict, recipient: str | None = None) -> None:
         if not proof:
             raise ApprovalError("send returned no proof; not recording as sent")
+        if recipient is None:
+            rec = self.get(item_id)
+            recipient = rec["item"].get("to")
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
-                                        "proof": proof, "at": util.iso()})
+                                        "to": recipient, "proof": proof, "at": util.iso()})
 
     def send(self, item_id: str, approval_id: str, pack) -> dict:
         """Gate, send through the pack's action, and record proof. Fail closed at every step."""
@@ -127,5 +176,5 @@ class ApprovalLedger:
                 raise ApprovalError("guards block send: %s" % "; ".join(reasons))
             proof = pack.send(rec["item"], {"approval_id": approval_id, "item_id": item_id,
                                              "state_dir": str(self.dir.parent)})
-            self.record_sent(item_id, approval_id, proof)
+            self.record_sent(item_id, approval_id, proof, rec["item"].get("to"))
         return proof
