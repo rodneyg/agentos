@@ -94,6 +94,20 @@ class ApprovalTests(CoreCase):
         with self.assertRaisesRegex(ApprovalError, "unreadable item"):
             self.led.check(rec["id"], aid)
 
+    def test_corrupt_sent_timestamp_fails_closed(self):
+        self.led.ledger.write_text(json.dumps({"event": "sent", "item": "O-prior", "at": "not-a-time"}) + "\n")
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "unreadable timestamp"):
+            self.led.check(rec["id"], aid)
+
+    def test_naive_sent_timestamp_fails_closed(self):
+        self.led.ledger.write_text(json.dumps({"event": "sent", "item": "O-prior", "at": "2026-12-13T10:00:00"}) + "\n")
+        rec = self.led.stage("T-1", ITEM)
+        aid = self.led.approve(rec["id"], "tester")
+        with self.assertRaisesRegex(ApprovalError, "unreadable timestamp"):
+            self.led.check(rec["id"], aid)
+
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
         with open(self.led.ledger, "a") as f:

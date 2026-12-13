@@ -134,8 +134,10 @@ class ApprovalLedger:
                 continue
             try:
                 sent_at = dt.datetime.fromisoformat(event["at"])
-            except (KeyError, TypeError, ValueError):
-                continue
+                if sent_at.tzinfo is None:
+                    raise ValueError("sent timestamp has no timezone")
+            except (KeyError, TypeError, ValueError, OverflowError) as exc:
+                raise ApprovalError("sent ledger has an unreadable timestamp; refusing duplicate check") from exc
             if sent_at.astimezone(ET).date() != current_day:
                 continue
             try:
