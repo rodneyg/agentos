@@ -89,7 +89,14 @@ class Pack:
     def send(self, item: dict, approval: dict) -> dict:
         if not self.actions or not hasattr(self.actions, "send"):
             raise RuntimeError("pack %s has no actions.send; nothing can leave the box" % self.name)
-        return self.actions.send(item, self, approval)
+        proof = self.actions.send(item, self, approval)
+        if not isinstance(proof, dict) or proof.get("type") != "provider":
+            raise ValueError("pack action proof must have type 'provider'")
+        if not str(proof.get("provider", "")).strip():
+            raise ValueError("provider proof needs a provider name")
+        if not str(proof.get("message_id", "")).strip():
+            raise ValueError("provider proof needs a message_id")
+        return proof
 
 
 def _load_module(path: Path, name: str) -> ModuleType | None:

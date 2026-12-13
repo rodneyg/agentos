@@ -20,7 +20,9 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["type"], "provider")
+        self.assertEqual(proof["provider"], "example-mock")
+        self.assertTrue(proof["message_id"].startswith("mock-"))
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
@@ -61,6 +63,23 @@ class ApprovalTests(CoreCase):
         with open(self.led.ledger, "a") as f:
             f.write("{not json\n")
         self.assertEqual(self.led.status(rec["id"]), "pending")
+
+    def test_pack_action_requires_provider_message_id(self):
+        class BadActions:
+            @staticmethod
+            def send(*args):
+                return {"type": "file", "path": "sent.eml"}
+
+        original = self.pack.actions
+        self.pack.actions = BadActions
+        try:
+            with self.assertRaisesRegex(ValueError, "type 'provider'"):
+                self.pack.send(ITEM, {"approval_id": "A-1", "item_id": "O-1"})
+            BadActions.send = staticmethod(lambda *args: {"type": "provider", "provider": "mail"})
+            with self.assertRaisesRegex(ValueError, "message_id"):
+                self.pack.send(ITEM, {"approval_id": "A-1", "item_id": "O-1"})
+        finally:
+            self.pack.actions = original
 
 
 class VerifyTests(CoreCase):
