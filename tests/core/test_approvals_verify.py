@@ -20,9 +20,20 @@ class ApprovalTests(CoreCase):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof["provider"], "example")
+        self.assertEqual(proof["message_id"], "example-%s" % rec["id"])
+        sent = [row for row in util.read_jsonl(self.led.ledger) if row.get("event") == "sent"]
+        self.assertEqual(sent[-1]["proof"], proof)
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
+
+    def test_sent_record_requires_provider_message_id(self):
+        with self.assertRaisesRegex(ApprovalError, "message_id"):
+            self.led.record_sent("O-test", "A-test", {"provider": "gmail"})
+        with self.assertRaisesRegex(ApprovalError, "provider"):
+            self.led.record_sent("O-test", "A-test", {"message_id": "m-123"})
+        with self.assertRaises(ApprovalError):
+            self.led.record_sent("O-test", "A-test", {"type": "file", "path": "/tmp/message.eml"})
 
     def test_approval_bound_to_item_and_content(self):
         r1 = self.led.stage("T-1", ITEM)
