@@ -82,6 +82,21 @@ def test_unreadable_source_is_not_silently_treated_as_empty():
         Path.open = original_open
 
 
+def test_csv_parse_error_includes_source_path_and_cause():
+    q = Path(tempfile.mkdtemp())
+    source_path = q / wb.BANK_REL
+    source_path.parent.mkdir(parents=True)
+    source_path.write_text("key\tdescription\nexample\t" + ("x" * 150_000) + "\n")
+
+    try:
+        wb.items(q)
+    except RuntimeError as error:
+        assert str(source_path) in str(error)
+        assert isinstance(error.__cause__, __import__("csv").Error)
+    else:
+        raise AssertionError("CSV parse failure escaped without work bank source context")
+
+
 def test_missing_attempt_history_is_valid_for_a_fresh_queue():
     q = Path(tempfile.mkdtemp())
     assert wb._attempts_by_key(q) == {}
@@ -121,6 +136,7 @@ if __name__ == "__main__":
     test_non_object_json_is_rejected()
     test_missing_source_is_not_silently_treated_as_empty()
     test_unreadable_source_is_not_silently_treated_as_empty()
+    test_csv_parse_error_includes_source_path_and_cause()
     test_missing_attempt_history_is_valid_for_a_fresh_queue()
     test_unreadable_attempt_history_is_not_silently_ignored()
     print("PASS")

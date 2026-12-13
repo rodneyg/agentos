@@ -221,7 +221,7 @@ def items(q: Path) -> list[dict]:
     try:
         with path.open() as fh:
             return list(csv.DictReader(fh, delimiter="\t"))
-    except OSError as error:
+    except (OSError, csv.Error) as error:
         raise RuntimeError(f"cannot read work bank source from {path}: {error}") from error
 
 
