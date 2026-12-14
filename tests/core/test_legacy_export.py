@@ -23,8 +23,11 @@ class LegacyExportTests(unittest.TestCase):
     def test_golden_and_private_fields(self):
         paths = export_legacy(self.src, self.dst)
         golden = ROOT / "tests" / "fixtures" / "legacy-export"
-        for rel in ("tickets/T-1.json", "outcomes.jsonl", "breaker/default.json"):
+        for rel in ("tickets/T-1.json", "breaker/default.json"):
             self.assertEqual((self.dst / rel).read_bytes(), (golden / rel).read_bytes())
+        expected = json.loads((golden / "outcomes.json").read_text())
+        expected_bytes = "".join(json.dumps(row, sort_keys=True) + "\n" for row in expected).encode()
+        self.assertEqual((self.dst / "outcomes.jsonl").read_bytes(), expected_bytes)
         data = "".join(p.read_text() for p in paths)
         for secret in ("PRIVATE PROMPT", "PRIVATE", "PRIVATE REASON", "PRIVATE BODY"):
             self.assertNotIn(secret, data)

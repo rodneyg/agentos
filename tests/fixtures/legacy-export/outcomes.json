@@ -1,0 +1,10 @@
+[
+  {
+    "at": "2026-12-14T05:01:00-05:00",
+    "lane": "default",
+    "runner": "mock",
+    "state": "done",
+    "ticket": "T-1",
+    "verdict": "PASS"
+  }
+]
