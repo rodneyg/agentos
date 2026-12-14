@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 
-from . import config, dispatch, orchestrator, routines
+from . import config, dispatch, orchestrator, routines, compat
 from .approvals import ApprovalError, ApprovalLedger
 from .breaker import Breaker
 from .lanes import resource_hold, swap_used_mb
@@ -155,6 +155,12 @@ def cmd_routines(a):
     return 0
 
 
+def cmd_export_legacy(a):
+    cfg, _ = _ctx()
+    print(json.dumps(compat.export_legacy(cfg.state_dir, cfg.root / a.output), sort_keys=True))
+    return 0
+
+
 def cmd_breaker(a):
     cfg, pack = _ctx()
     br = Breaker(cfg.state_dir)
@@ -204,6 +210,9 @@ def main(argv=None) -> int:
     sub.add_parser("handoff", help="write the orchestrator handoff file").set_defaults(f=cmd_handoff)
     sub.add_parser("routines", help="create tickets for due routines").set_defaults(f=cmd_routines)
     sub.add_parser("breaker", help="show breaker state per lane").set_defaults(f=cmd_breaker)
+    p = sub.add_parser("export-legacy", help="export Dashboard-compatible state files")
+    p.add_argument("--output", default="state")
+    p.set_defaults(f=cmd_export_legacy)
     a = ap.parse_args(argv)
     return a.f(a)
 
