@@ -71,7 +71,7 @@ class CompatibilityExportTest(unittest.TestCase):
         self.assertIsInstance(caught.exception.__cause__, PermissionError)
 
     def test_unreadable_state_file_raises_with_path_and_original_cause(self):
-        source_file = self.source / "tickets" / "T-1.json"
+        source_file = (self.source / "tickets" / "T-1.json").resolve()
         original_read_text = Path.read_text
 
         def read_text(path, *args, **kwargs):
