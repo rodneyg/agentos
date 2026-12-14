@@ -1,6 +1,8 @@
+import datetime as dt
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from _base import CoreCase
 from core import util, verify
@@ -48,6 +50,27 @@ class ApprovalTests(CoreCase):
         rec = self.led.stage("T-1", bad, reasons)
         with self.assertRaises(ApprovalError):
             self.led.approve(rec["id"], "tester")
+
+    def test_duplicate_recipient_same_day_reproduces_legacy_block_reason(self):
+        first = self.led.stage("T-1", ITEM)
+        second = self.led.stage("T-2", dict(ITEM, subject="A different subject"))
+        self.assertEqual(first["block_reasons"], [])
+        self.assertEqual(second["block_reasons"], [
+            "same-person second email the same day: ledger %s %s %s" % (
+                first["staged"], ITEM["to"], ITEM["subject"])
+        ])
+        with self.assertRaisesRegex(ApprovalError, "blocked by guards"):
+            self.led.approve(second["id"], "tester")
+
+    def test_duplicate_guard_allows_other_recipients_and_other_et_days(self):
+        first = self.led.stage("T-1", ITEM)
+        other_recipient = self.led.stage("T-2", dict(ITEM, to="other@example.com"))
+        self.assertEqual(other_recipient["block_reasons"], [])
+
+        next_day = util.parse_iso(first["staged"]) + dt.timedelta(days=1)
+        with patch.object(util, "now", return_value=next_day):
+            next_day_item = self.led.stage("T-3", ITEM)
+        self.assertEqual(next_day_item["block_reasons"], [])
 
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)

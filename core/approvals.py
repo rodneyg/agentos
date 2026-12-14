@@ -13,12 +13,17 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
+RECIPIENT_RE = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
+TERMINAL_EVENTS = {"rejected"}
 
 
 class ApprovalError(Exception):
@@ -42,14 +47,59 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    @staticmethod
+    def _recipients(item: dict) -> set[str]:
+        return {address.casefold() for address in RECIPIENT_RE.findall(str(item.get("to") or ""))}
+
+    def _duplicate_reason(self, item: dict, staged_at: str) -> str | None:
+        """Return the legacy per-person, per-ET-day block reason, if any."""
+        recipients = self._recipients(item)
+        if not recipients or item.get("channel") not in {"email", "gmail", "fake-email"}:
+            return None
+        day = util.parse_iso(staged_at).astimezone(ET).date()
+        events = util.read_jsonl(self.ledger)
+        for path in self.items.glob("O-*.json"):
+            prior = util.read_json(path, default={}) or {}
+            prior_item = prior.get("item") or {}
+            if prior_item.get("channel") not in {"email", "gmail", "fake-email"}:
+                continue
+            prior_recipients = self._recipients(prior_item)
+            if recipients.isdisjoint(prior_recipients):
+                continue
+            prior_at = prior.get("staged")
+            try:
+                same_day = util.parse_iso(prior_at).astimezone(ET).date() == day
+            except (TypeError, ValueError):
+                same_day = False
+            if not same_day:
+                continue
+            prior_events = [event for event in events if event.get("item") == prior.get("id")]
+            if any(event.get("event") in TERMINAL_EVENTS for event in prior_events):
+                continue
+            # Legacy permits a threaded follow-up after a completed send. It still
+            # blocks a second unsent item for the same person on that day.
+            is_followup = bool(item.get("reply") or item.get("thread_id"))
+            if is_followup and any(event.get("event") == "sent" for event in prior_events):
+                continue
+            address = sorted(recipients & prior_recipients)[0]
+            return "same-person second email the same day: ledger %s %s %s" % (
+                prior_at or "", prior_item.get("to") or address, prior_item.get("subject") or "")
+        return None
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
-        item_id = "O-%s" % secrets.token_hex(4)
-        rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
-        util.write_json(self.items / ("%s.json" % item_id), rec)
-        util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
-                                        "ticket": ticket_id, "at": rec["staged"],
-                                        "blocked": bool(block_reasons)})
+        with util.locked(self.dir / "stage"):
+            item_id = "O-%s" % secrets.token_hex(4)
+            staged = util.iso()
+            reasons = list(block_reasons or [])
+            duplicate = self._duplicate_reason(item, staged)
+            if duplicate and duplicate not in reasons:
+                reasons.append(duplicate)
+            rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
+                   "staged": staged, "block_reasons": reasons}
+            util.write_json(self.items / ("%s.json" % item_id), rec)
+            util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
+                                            "ticket": ticket_id, "at": rec["staged"],
+                                            "blocked": bool(reasons)})
         return rec
 
     def get(self, item_id: str) -> dict:
