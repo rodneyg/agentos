@@ -16,4 +16,4 @@ sed "s#__AGENTOS_DIR__#$agentos_dir#g" launchd/org.agentos.routines.plist.templa
 launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/org.agentos.routines.plist"
 ```
 
-The template is opt-in. Do not install it during migration shadow checks; keep the core clone, state directory, and launchd label separate from any existing AgentOS or queue installation.
+The template is opt-in. The offline core test suite parses the plist and checks its schedule, command chain, generic paths, and log paths. Do not install it during migration shadow checks; keep the core clone, state directory, and launchd label separate from any existing AgentOS or queue installation.

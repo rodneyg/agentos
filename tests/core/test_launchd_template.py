@@ -17,11 +17,11 @@ class LaunchdTemplateTests(unittest.TestCase):
         self.assertTrue(data["RunAtLoad"])
         self.assertEqual(data["ProgramArguments"][:2], ["/bin/sh", "-c"])
         command = data["ProgramArguments"][2]
-        self.assertIn("./agentos routines", command)
-        self.assertIn("./agentos run --once", command)
-        self.assertIn("&&", command)
+        self.assertEqual(command, "./agentos routines && ./agentos run --once")
         self.assertIn("__AGENTOS_DIR__/.agentos/logs/", data["StandardOutPath"])
         self.assertIn("__AGENTOS_DIR__/.agentos/logs/", data["StandardErrorPath"])
+        self.assertEqual(data["StandardOutPath"], "__AGENTOS_DIR__/.agentos/logs/routines.out.log")
+        self.assertEqual(data["StandardErrorPath"], "__AGENTOS_DIR__/.agentos/logs/routines.err.log")
 
         raw = TEMPLATE.read_text()
         for personal_path in ("/Users/", "/home/", "agent-queue", "rodney"):
