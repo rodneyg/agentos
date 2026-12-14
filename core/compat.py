@@ -1,17 +1,28 @@
-"""Compatibility exports for consumers that still read legacy state files."""
+"""Compatibility exports for the Dashboard's legacy state-file readers."""
 from __future__ import annotations
 
 import json
 import os
 from pathlib import Path
 
+TICKET_FIELDS = ("id", "title", "kind", "lane", "state", "created", "updated", "attempts")
+BREAKER_FIELDS = ("state", "consecutive_failures", "trips", "retry_after", "updated")
+
+
+def _read_object(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise RuntimeError("cannot read AgentOS state file %s" % path) from exc
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("invalid JSON in AgentOS state file %s" % path) from exc
+    if not isinstance(value, dict):
+        raise RuntimeError("expected JSON object in AgentOS state file %s" % path)
+    return value
+
 
 def export_legacy(state_dir: Path, output_dir: Path) -> dict[str, str]:
-    """Copy public JSON state into the legacy state-file layout.
-
-    The export is intentionally limited to JSON files and never reads pack data.
-    It refuses output inside the source tree.
-    """
+    """Export display-only ticket and breaker JSON, excluding prompts and approvals."""
     source = Path(state_dir).resolve()
     output = Path(output_dir).resolve()
     if output == source or source in output.parents:
@@ -19,31 +30,29 @@ def export_legacy(state_dir: Path, output_dir: Path) -> dict[str, str]:
     try:
         list(source.iterdir())
     except OSError as exc:
-        raise RuntimeError(f"cannot read AgentOS state directory {source}") from exc
+        raise RuntimeError("cannot read AgentOS state directory %s" % source) from exc
 
-    output.mkdir(parents=True, exist_ok=True)
     exported: dict[str, str] = {}
-    source_errors: list[OSError] = []
-
-    def raise_walk_error(error: OSError) -> None:
-        source_errors.append(error)
-
-    for root, _, names in os.walk(source, onerror=raise_walk_error):
-        for name in sorted(names):
-            path = Path(root) / name
-            if path.is_symlink() or path.suffix != ".json" or not path.is_file():
+    sources = (
+        ("tickets", "T-*.json", TICKET_FIELDS, ("id", "title", "state")),
+        ("breaker", "*.json", BREAKER_FIELDS, ()),
+    )
+    for folder, pattern, fields, required in sources:
+        source_dir = source / folder
+        if not source_dir.exists():
+            continue
+        if not source_dir.is_dir():
+            raise RuntimeError("AgentOS state path is not a directory: %s" % source_dir)
+        for path in sorted(source_dir.glob(pattern)):
+            if path.is_symlink() or not path.is_file():
                 continue
+            record = _read_object(path)
+            if any(key not in record for key in required):
+                raise RuntimeError("state file is missing dashboard fields: %s" % path)
+            safe = {key: record[key] for key in fields if key in record}
             relative = path.relative_to(source)
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                # Parse and rewrite to ensure a deterministic, complete JSON export.
-                payload = json.loads(path.read_text(encoding="utf-8"))
-            except OSError as exc:
-                raise RuntimeError(f"cannot read AgentOS state file {path}") from exc
-            target.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            target.write_text(json.dumps(safe, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             exported[relative.as_posix()] = str(target)
-    if source_errors:
-        error = source_errors[0]
-        raise RuntimeError(f"cannot read AgentOS state directory {source}") from error
     return exported

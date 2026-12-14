@@ -34,7 +34,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
 4. A runner for Gemini (Antigravity) and Codex Cloud.
 5. A launchd template that runs `./agentos routines` and `./agentos run` on a schedule.
-6. Dashboard read path from `.agentos/` (or a compatibility export to the legacy state files).
+6. Dashboard read path from `.agentos/` (or the opt-in `./agentos export-legacy` compatibility export). The export preserves the legacy ticket and breaker paths while copying only dashboard display fields. It excludes prompts, metadata, approvals, and private configuration. The live Dashboard and migration steps remain unchanged.
 
 ## Side-by-side check (required before any switch)
 
