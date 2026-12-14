@@ -15,10 +15,12 @@ import hashlib
 import json
 import secrets
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import util
 
 DEFAULT_TTL_SEC = 24 * 3600
+ET = ZoneInfo("America/Detroit")
 
 
 class ApprovalError(Exception):
@@ -42,14 +44,54 @@ class ApprovalLedger:
     def _events(self, item_id: str) -> list[dict]:
         return [r for r in util.read_jsonl(self.ledger) if r.get("item") == item_id]
 
+    @staticmethod
+    def _recipients(item: dict) -> set[str]:
+        """Normalize email recipients, including comma/semicolon separated lists."""
+        raw = item.get("to") or ""
+        if isinstance(raw, (list, tuple, set)):
+            parts = raw
+        else:
+            parts = str(raw).replace(";", ",").split(",")
+        return {part.strip().strip("<>").lower() for part in parts if "@" in part}
+
+    def _same_day_duplicate(self, item: dict, staged_at: str) -> str:
+        """Return the legacy per-person/day block reason when a recipient repeats."""
+        recipients = self._recipients(item)
+        if not recipients:
+            return ""
+        day = util.parse_iso(staged_at).astimezone(ET).date()
+        events = util.read_jsonl(self.ledger)
+        prior = {e.get("item"): e for e in events if e.get("event") in {"staged", "sent"}}
+        for item_id, event in prior.items():
+            stamp = event.get("at") or ""
+            try:
+                if util.parse_iso(stamp).astimezone(ET).date() != day:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            try:
+                rec = self.get(item_id)
+            except ApprovalError:
+                continue
+            if recipients & self._recipients(rec.get("item") or {}):
+                return "same-person second email the same day: %s %s %s" % (
+                    stamp, rec.get("item", {}).get("to", ""), rec.get("item", {}).get("subject", ""))
+        return ""
+
     def stage(self, ticket_id: str, item: dict, block_reasons: list[str] | None = None) -> dict:
-        item_id = "O-%s" % secrets.token_hex(4)
-        rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
-               "staged": util.iso(), "block_reasons": block_reasons or []}
-        util.write_json(self.items / ("%s.json" % item_id), rec)
-        util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
-                                        "ticket": ticket_id, "at": rec["staged"],
-                                        "blocked": bool(block_reasons)})
+        with util.locked(self.dir / "stage"):
+            staged_at = util.iso()
+            reasons = list(block_reasons or [])
+            duplicate = self._same_day_duplicate(item, staged_at)
+            if duplicate and duplicate not in reasons:
+                reasons.append(duplicate)
+            item_id = "O-%s" % secrets.token_hex(4)
+            rec = {"id": item_id, "ticket": ticket_id, "item": item, "hash": content_hash(item),
+                   "staged": staged_at, "block_reasons": reasons}
+            util.write_json(self.items / ("%s.json" % item_id), rec)
+            util.append_jsonl(self.ledger, {"event": "staged", "item": item_id, "hash": rec["hash"],
+                                            "ticket": ticket_id, "at": rec["staged"],
+                                            "blocked": bool(reasons)})
         return rec
 
     def get(self, item_id: str) -> dict:

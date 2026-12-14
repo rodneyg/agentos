@@ -49,6 +49,20 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.approve(rec["id"], "tester")
 
+    def test_same_recipient_same_et_day_gets_legacy_duplicate_block(self):
+        first = self.led.stage("T-1", ITEM)
+        second = self.led.stage("T-2", dict(ITEM, subject="A different subject"))
+        self.assertEqual(first["block_reasons"], [])
+        self.assertTrue(any(r.startswith("same-person second email the same day:")
+                            for r in second["block_reasons"]))
+        with self.assertRaisesRegex(ApprovalError, "blocked by guards"):
+            self.led.approve(second["id"], "tester")
+
+    def test_duplicate_guard_matches_recipient_case_and_list_overlap(self):
+        self.led.stage("T-1", dict(ITEM, to="One@example.com, two@example.com"))
+        second = self.led.stage("T-2", dict(ITEM, to="TWO@example.com"))
+        self.assertTrue(second["block_reasons"])
+
     def test_rejected_item_cannot_send(self):
         rec = self.led.stage("T-1", ITEM)
         aid = self.led.approve(rec["id"], "tester")
