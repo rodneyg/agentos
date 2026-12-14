@@ -184,3 +184,6 @@ contacts/
 !/packs/example/**/*.py
 !/packs/example/**/*.json
 !/packs/example/**/*.md
+
+# Synthetic core test fixtures may include JSONL inputs for privacy and migration cases.
+!tests/core/fixtures/**/*.jsonl

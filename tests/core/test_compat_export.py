@@ -28,6 +28,8 @@ class CompatibilityExportTest(unittest.TestCase):
         (self.source / "approvals" / "items" / "O-secret.json").write_text(
             '{"to":"private@example.com","body":"PRIVATE APPROVAL"}')
         (self.source / "private.json").write_text('{"secret":"PRIVATE CONFIG"}')
+        fixture = Path(__file__).parent / "fixtures" / "legacy_dashboard" / "excluded-outcomes.jsonl"
+        (self.source / "outcomes.jsonl").write_bytes(fixture.read_bytes())
         (self.source / "notes.txt").write_text("not exported")
         self.output = self.root / "state"
 
@@ -46,6 +48,7 @@ class CompatibilityExportTest(unittest.TestCase):
             self.assertNotIn(secret, output)
         self.assertFalse((self.output / "approvals").exists())
         self.assertFalse((self.output / "private.json").exists())
+        self.assertFalse((self.output / "outcomes.jsonl").exists())
         self.assertFalse((self.output / "notes.txt").exists())
 
     def test_skips_symlinked_state_files(self):
