@@ -90,6 +90,20 @@ class BreakerTests(CoreCase):
         br.record("l", "failed")
         self.assertEqual(br.state("l")["state"], "closed")
 
+    def test_neutral_outcome_while_open_preserves_retry_window(self):
+        br = Breaker(self.cfg.state_dir, fails_to_open=1, base_cooldown=60)
+        opened_at = dt.datetime(2026, 1, 1, 9, 0).astimezone()
+        br.record("codex", "failed", opened_at)
+        before = br.state("codex")
+
+        observed_at = opened_at + dt.timedelta(seconds=20)
+        after = br.record("codex", "neutral", observed_at)
+
+        self.assertEqual(after["state"], "open")
+        self.assertEqual(after["retry_after"], before["retry_after"])
+        self.assertEqual(after["trips"], before["trips"])
+        self.assertFalse(br.allow("codex", observed_at)[0])
+
     def test_disabled_switch(self):
         br = Breaker(self.cfg.state_dir)
         for _ in range(3):
