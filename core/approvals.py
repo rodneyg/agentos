@@ -17,6 +17,7 @@ import secrets
 from pathlib import Path
 
 from . import util
+from .pack import is_provider_proof
 
 DEFAULT_TTL_SEC = 24 * 3600
 
@@ -112,8 +113,8 @@ class ApprovalLedger:
         return g
 
     def record_sent(self, item_id: str, approval_id: str, proof: dict) -> None:
-        if not proof:
-            raise ApprovalError("send returned no proof; not recording as sent")
+        if not is_provider_proof(proof):
+            raise ApprovalError("send returned no provider message id; not recording as sent")
         util.append_jsonl(self.ledger, {"event": "sent", "item": item_id, "approval_id": approval_id,
                                         "proof": proof, "at": util.iso()})
 
