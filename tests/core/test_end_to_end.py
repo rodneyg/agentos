@@ -18,12 +18,14 @@ class EndToEndTests(CoreCase):
         self.assertEqual(r["state"], "awaiting_approval")
         led = ApprovalLedger(self.cfg.state_dir)
         [item] = led.pending()
-        self.assertEqual(list((self.cfg.state_dir / "outbox").glob("*")) if (self.cfg.state_dir / "outbox").exists() else [], [])
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
         aid = led.approve(item["id"], "tester")
-        led.send(item["id"], aid, self.pack)
+        proof = led.send(item["id"], aid, self.pack)
+        self.assertEqual(proof["provider"], "example")
+        self.assertTrue(proof["message_id"])
         dispatch.settle_ticket(self.cfg, t["id"])
         self.assertEqual(TicketQueue(self.cfg.state_dir).get(t["id"])["state"], "done")
-        self.assertEqual(len(list((self.cfg.state_dir / "outbox").glob("*.eml"))), 1)
+        self.assertFalse((self.cfg.state_dir / "outbox").exists())
 
     def test_resource_hold_prevents_launch(self):
         routines.new_from_template(self.cfg, self.pack, "github-digest")
@@ -71,7 +73,8 @@ class EndToEndTests(CoreCase):
         item = out["outbound"][0]["id"]
         aid = run("approve", item, "--by", "tester").strip()
         sent = json.loads(run("send", item, aid))
-        self.assertTrue(sent["proof"]["path"].endswith(".eml"))
+        self.assertEqual(sent["proof"]["provider"], "example")
+        self.assertTrue(sent["proof"]["message_id"])
         self.assertIn('"state": "done"', run("show", tid))
 
 
