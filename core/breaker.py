@@ -51,6 +51,8 @@ class Breaker:
             if s["state"] == "closed":
                 return True, "closed"
             if s["state"] == "open":
+                if not s.get("retry_after"):
+                    return False, "open state missing retry_after"
                 if now < util.parse_iso(s["retry_after"]):
                     return False, "open until %s" % s["retry_after"]
                 s["state"] = "half_open"
