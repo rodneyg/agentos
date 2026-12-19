@@ -10,6 +10,7 @@ import os
 import platform
 import re
 import subprocess
+from pathlib import Path
 
 
 def swap_used_mb() -> float | None:
@@ -93,6 +94,96 @@ def free_disk_gb(path: str = "/") -> float | None:
         return None
 
 
+def _meminfo() -> dict[str, int]:
+    info = {}
+    with open("/proc/meminfo") as f:
+        for line in f:
+            k, v = line.split(":", 1)
+            info[k] = int(v.strip().split()[0])
+    return info
+
+
+def ram_available_mb() -> float | None:
+    """Free RAM in MB. AGENTOS_FAKE_RAM_MB overrides the live reading."""
+    fake = os.environ.get("AGENTOS_FAKE_RAM_MB")
+    if fake is not None:
+        return float(fake)
+    try:
+        if platform.system() == "Darwin":
+            # sysctl exposes installed RAM, not free RAM. Unknown free RAM is not a hold.
+            return None
+        return _meminfo().get("MemAvailable", 0) / 1024.0
+    except Exception:
+        return None
+
+
+def swap_total_mb() -> float | None:
+    """Swap installed, in MB. Zero means the machine has no swap device."""
+    fake = os.environ.get("AGENTOS_FAKE_SWAP_TOTAL_MB")
+    if fake is not None:
+        return float(fake)
+    try:
+        if platform.system() == "Darwin":
+            return None
+        return _meminfo().get("SwapTotal", 0) / 1024.0
+    except Exception:
+        return None
+
+
+def swap_free_mb() -> float | None:
+    """Swap still free, in MB. None if unknown."""
+    fake = os.environ.get("AGENTOS_FAKE_SWAP_FREE_MB")
+    if fake is not None:
+        return float(fake)
+    used = os.environ.get("AGENTOS_FAKE_SWAP_MB")
+    total = os.environ.get("AGENTOS_FAKE_SWAP_TOTAL_MB")
+    if used is not None and total is not None:
+        return max(0.0, float(total) - float(used))
+    try:
+        if platform.system() == "Darwin":
+            return None
+        return _meminfo().get("SwapFree", 0) / 1024.0
+    except Exception:
+        return None
+
+
+def hold_is_load_or_swap(reason: str | None) -> bool:
+    """True when a resource hold is the load average or the swap cap, which preemption can clear."""
+    if not reason:
+        return False
+    text = reason.lower()
+    return text.startswith("load ") or text.startswith("swap ")
+
+
+def lane_priority(lanes_cfg: dict, name: str) -> int:
+    """Higher runs first. An explicit priority wins; a high-RAM lane otherwise outranks a normal one."""
+    cfg = (lanes_cfg or {}).get(name) or {}
+    if "priority" in cfg:
+        return int(cfg["priority"])
+    if cfg.get("high_ram"):
+        return 100
+    return 0
+
+
+def pause_dir(state_dir) -> Path:
+    return Path(state_dir) / "lane_holds"
+
+
+def paused_lane_names(state_dir) -> set[str]:
+    d = pause_dir(state_dir)
+    if not d.exists():
+        return set()
+    return {p.name[:-7] for p in d.glob("*.paused") if p.name.endswith(".paused")}
+
+
+def clear_lane_pauses(state_dir) -> None:
+    d = pause_dir(state_dir)
+    if not d.exists():
+        return
+    for p in d.glob("*.paused"):
+        p.unlink()
+
+
 def resource_hold(cfg_hold: dict) -> str | None:
     """Return a reason string when new launches must wait, else None.
 
@@ -124,16 +215,23 @@ def resource_hold(cfg_hold: dict) -> str | None:
     return None
 
 
-def open_lanes(lanes_cfg: dict, running: list[dict], max_total: int | None) -> set[str]:
-    """Lanes that still have a free slot. Lanes not in config get cap 1."""
+def open_lanes(lanes_cfg: dict, running: list[dict], max_total: int | None,
+               paused: set[str] | None = None) -> set[str]:
+    """Lanes that still have a free slot. Lanes not in config get cap 1.
+
+    Paused lanes (preempted for a higher-priority job) are closed until the pause is cleared.
+    """
     if max_total is not None and len(running) >= int(max_total):
         return set()
     counts: dict[str, int] = {}
     for t in running:
         counts[t["lane"]] = counts.get(t["lane"], 0) + 1
     names = set(lanes_cfg) | {"default"}
+    held = paused or set()
     out = set()
     for name in names:
+        if name in held:
+            continue
         cap = int((lanes_cfg.get(name) or {}).get("cap", 1))
         if counts.get(name, 0) < cap:
             out.add(name)
