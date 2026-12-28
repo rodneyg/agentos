@@ -98,6 +98,42 @@ flowchart LR
   click REC "docs/RECOVERY.md" "recovery"
 ```
 
+### How it runs today
+
+The Chief of Staff is the orchestration layer. It takes the owner's goals, routes work to the queue or specialist agents, makes routing decisions, escalates blockers and decisions, and prepares user-facing review and approval requests.
+
+The Mac Mini runs the queue and dispatcher continuously. Tickets move from `ready/` to `dispatch/claimed/` while running, then to `completed/` when complete, or to `held/` when a guard blocks them. A launchd dispatcher runs passes that launch local Codex and Claude Code, plus other eligible lanes. Concurrency caps and template mix caps keep one kind of work from crowding out the rest. A no-LLM, revenue-first auto-refill stages fresh, net-new deliverable tickets into `ready/` when runnable work drops below 3, topping it back up to 6. Every staged ticket must pass stage lint and the ready gate.
+
+Every 30 minutes, a no-LLM launchd heartbeat records memory, swap, load, free disk, live jobs, ready count, last launch, last verified finish and its result path, and board-drift status. It writes one snapshot to a private status document. If runnable work is waiting with no live jobs, it restarts a stalled dispatcher, limited to one restart per 30 minutes.
+
+Stage lint checks each ticket before dispatch. Offline tests and CI run on changes. A ticket closes only with a verified artifact such as a link, screenshot, receipt or tracker row. Queued, claimed or an open pull request is not done.
+
+Instinct owns job applications, contract and revenue leads, and outreach drafts. Work moves to and from Instinct through a structured shared handoff document and approved handoff messaging. The Mac Mini queue excludes those lanes.
+
+External sends start as drafts and wait for approval. Spending, destructive actions and sensitive personal data have hard stops. Deterministic pre-flight guards check binaries, credits, memory and policy before a job launches.
+
+```mermaid
+flowchart TD
+  OWNER[The owner] --> COS[Chief of Staff]
+  COS -->|route eligible work| READY[ready/]
+  COS -->|review or approval request| APPROVE{Approval gate}
+  APPROVE -->|approved| READY
+  READY --> DISP[Mac Mini launchd dispatcher]
+  DISP --> CLAIMED[dispatch/claimed/]
+  DISP --> CODEX[Local Codex]
+  DISP --> CLAUDE[Claude Code]
+  DISP --> OTHER[Other eligible lanes]
+  CODEX --> VERIFY{Verification gate}
+  CLAUDE --> VERIFY
+  OTHER --> VERIFY
+  VERIFY -->|verified artifact| DONE[completed/]
+  VERIFY -->|blocked or held| HELD[held/]
+  HEART[30-minute no-LLM heartbeat] --> DISP
+  HEART --> STATUS[Private status document]
+  COS <-->|structured handoff and approved messages| INST[Instinct]
+  INST -. job, contract, revenue and outreach lanes excluded from Mini queue .-> COS
+```
+
 ## Task lifecycle and recovery
 
 ```mermaid
@@ -188,6 +224,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-28 docs(architecture): update the system design to the current Chief of Staff, queue, heartbeat, verification, Instinct handoff and approval flow
 - 2026-12-13 feat(core): reject terminal BLOCKED, gate user alerts on a verified artifact, and preempt lower lanes for high-RAM jobs
 - 2026-12-08 feat(launchd): schedule routines and one run pass
 - 2026-12-08 fix(core): hold launches on memory pressure, load and free disk instead of static swap, and find the Codex CLI bundled in the ChatGPT macOS app
