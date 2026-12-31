@@ -11,7 +11,7 @@ Covers the seven incidents Rodney named in t1807u:
   1 Mark calendar invite missing its attendee        5 previously authorized emails left held
   2 BTO YouTube failing under Instinct (Codex path)   6 stale Needs Rodney entries resurfacing
   3 Vouch escalated instead of regular Chrome         7 completed work missing from the live Task Board
-  4 CA EDD escalated without checking Instinct
+  4 Government portal task escalated without checking Instinct
 """
 from __future__ import annotations
 
@@ -276,17 +276,17 @@ class SevenIncidents(_Live):
         self.assertNotIn("No everyday Chrome", body)  # the legacy contradiction at this decision point is gone
         self.assertEqual(stage_lint.lint(staged, self.q), [])
 
-    def test_4_ca_edd_is_checked_with_instinct_before_any_escalation(self):
-        self._asks([{"task": "EDD", "question": "Sign in to CA EDD with ID.me, confirm the claim is verified, and certify any weeks due.",
-                     "context": "https://uionline.edd.ca.gov/"}])
-        self.assertEqual(nrg.classify(self._q_text(), "https://uionline.edd.ca.gov/", self.q).reason, "instinct_unqueried")
+    def test_4_government_portal_is_checked_with_instinct_before_any_escalation(self):
+        self._asks([{"task": "government portal", "question": "Sign in to the government portal and confirm the account is verified.",
+                     "context": "https://example.com/government-portal"}])
+        self.assertEqual(nrg.classify(self._q_text(), "https://example.com/government-portal", self.q).reason, "instinct_unqueried")
         nrg.sweep_tsv(self.q, stage=True)
         self.assertTrue(nrg.read_rows(self.q)[0]["status"].startswith("resolved"))
         staged = next((self.q / "next-queue").glob("T-*"))
         self.assertIn("Instinct", (staged / "TASK.md").read_text())
 
     def _q_text(self):
-        return "Sign in to CA EDD with ID.me, confirm the claim is verified, and certify any weeks due."
+        return "Sign in to the government portal and confirm the account is verified."
 
     def test_5_authorized_held_email_is_released_not_reapproved(self):
         import send_queue

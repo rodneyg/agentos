@@ -382,7 +382,7 @@ def stalled_handoffs(queue: Path, now: dt.datetime | None = None, stall_hours: f
         except OSError:
             pass
         # Dec 4 2026 (L-0042 follow-up): a handoff whose conversation was LIVE-resolved after the task was created (our reply is the latest
-        # message, or no reply is needed) is closed work, not a stalled send. Ingrid Green was resolved Dec 2 11:31 AM ET and still counted
+        # message, or no reply is needed) is closed work, not a stalled send. Person-29 was resolved Dec 2 11:31 AM ET and still counted
         # as stalled 58 h later because this function never read the resolutions.
         rec = resolutions.get(key) if key else None
         if rec and (rec.get("verdict") or "").strip() in RESOLVED_VERDICTS:

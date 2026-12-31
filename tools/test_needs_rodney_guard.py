@@ -126,7 +126,7 @@ class ClassifyAllowedTests(unittest.TestCase):
     def test_send_in_his_name(self):
         d = guard.classify(
             "investor reply draft ready",
-            f"Andrea Mitchell. Review the draft and approve sending. {MAIL}",
+            f"Person-31. Review the draft and approve sending. {MAIL}",
         )
         self.assertEqual(d.action, "ALLOW")
         self.assertEqual(d.reason, "send_in_his_name")

@@ -8,7 +8,7 @@ Filters: US remote under the Nov 20 5:46 ET rule (eligible if Remote, Remote US/
 or a US city plus remote/hybrid-optional; skip onsite-only, required on-site in a specific US city, or a required
 non-US location), posted within the job_campaign window (3 months, tools/job_rules.py), mobile/AI/full-stack titles, no Kotlin/Android, max 2 per
 company (apply_guard.py), apply-exclusions.txt, active-interview companies, not already in handoffs/sent.tsv,
-not already in the newest Jobs export (~/agent-queue/verify/jobs-all*.csv). Listed base pay must reach $170k when shown (Rodney t1140u, Nov 22 2026).
+not already in the newest Jobs export (~/agent-queue/verify/jobs-all*.csv). Listed base pay must reach $170k when shown.
 Never skip or drop a role for ZIP code, how the candidate heard about the role (Google), accommodations, or legal name.
 Prints JSON with roles and the default estimate_min for this type of batch task; the handoff task writes the message."""
 import argparse, csv, datetime as dt, fcntl, glob, json, os, random, re, subprocess, sys, time, urllib.request
@@ -47,7 +47,7 @@ SYNDICATORS = {"jobgether"}
 LEVER_API_HOST = {"jobs.lever.co": "api.lever.co", "jobs.eu.lever.co": "api.eu.lever.co"}
 LEVER_PATH = re.compile(r"/([a-z0-9_-]+)/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?:/apply)?/?", re.I)
 HELD_HANDOFF = "Check prior submit before handoff: "
-# Salary floor (Rodney t1140u, Nov 22 2026): $170K minimum at the top of a listed range. Replaces $200k.
+# Salary floor: $170K minimum at the top of a listed range. Replaces $200k.
 import job_rules  # noqa: E402  single source for job filters (t1459u)
 SALARY_FLOOR = job_rules.salary_floor()
 SALARY_FLOOR_K = SALARY_FLOOR // 1000

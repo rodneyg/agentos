@@ -359,11 +359,7 @@ JOB_TITLE_RE = re.compile(
 )
 QUICK_ACK_MINUTES = 5
 
-# t1818u (Dec 1 2026): Perpay offered a financial hardship program on Nov 27 ("confirm acceptance within 48 hours",
-# ticket #159841461) and it lapsed. The subject ("...welcome to Perpay...") matched TRANSACTIONAL_SUBJ, the sender is a
-# role inbox (hello@), and the snapshot only kept the Company-01 "Waiting on you" status card, so the thread was dropped
-# before any SLA check. Rodney: "next time, don't drop the ball." Time-sensitive creditor / hardship offers and support
-# tickets waiting on Rodney now bypass the transactional and role-inbox filters and escalate to Rodney immediately.
+# Regression context: a time-sensitive financial support offer matched a transactional subject and role inbox, so it was dropped before an SLA check. Such offers and support tickets now bypass those filters and escalate immediately.
 FINANCIAL_RE = re.compile(
     r"\b(hardship|forbearance|deferment|deferral|payment (pause|plan|arrangement|relief)|reduced payment|"
     r"settlement offer|past due|delinquen\w*|collections?|card (has been )?suspended|minimum payment|"

@@ -10,7 +10,7 @@ Causes covered here, each with a check that fails on the old code or template:
    builder never read. Only one Instinct batch went out Nov 21 (T-10013, 4 of 4 confirmed).
 4. The T-2413 apply VERIFY asserted >= 5 rows, so T-11578 (4 candidates, Stitch Fix and Company-14
    confirmed) was marked BLOCKED.
-5. The salary floor is $170K (Rodney t1140u). Old filters used $180K and $200K.
+5. The configured salary floor is $170K. Old filters used $180K and $200K.
 """
 import csv
 import datetime as dt

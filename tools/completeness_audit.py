@@ -709,10 +709,7 @@ def det_event_triggers(q: Path, now: float, deep: bool = False) -> list[dict]:
 
 
 # ---------------------------------------------------------------- t1820u: external state + open outcomes + coverage
-# Rodney t1820u (Dec 1 2026): "A declined invitation, canceled event, unanswered hardship request, or pending
-# application should never silently become a completed responsibility." and "Don't report channels as fully
-# audited when only a heartbeat, message list, or local artifact was checked. Track actual coverage separately
-# from freshness." No new daemon: outcomes live in state/open_outcomes.json, coverage claims ride on the existing
+# External outcomes and coverage must be verified against authoritative sources, not inferred from local artifacts. No new daemon: outcomes live in state/open_outcomes.json, coverage claims ride on the existing
 # per-channel entries in state/source-freshness.json, and det_external_state / det_coverage run inside scan().
 OUTCOMES_REL = "state/open_outcomes.json"
 OPEN_STATUSES = {"awaiting_external", "action_required"}

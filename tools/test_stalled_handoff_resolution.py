@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dec 4 2026: a handoff whose conversation was live-resolved after creation is not 'stalled' (Ingrid Green, Person-26)."""
+"""Dec 4 2026: a handoff whose conversation was live-resolved after creation is not 'stalled' (Person-29, Person-26)."""
 from __future__ import annotations
 
 import datetime as dt

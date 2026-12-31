@@ -4,7 +4,7 @@
 set -u
 Q0="${AQ_ROOT:-$HOME/agent-queue}"
 T="$(mktemp -d)"; mkdir -p "$T/tools" "$T/state"; cp "$Q0/tools/meeting_classify.py" "$Q0/tools/meeting_guard.sh" "$Q0/tools/desktop_guard.py" "$T/tools/"
-printf '2026-12-04T15:30:00-05:00\t2026-12-04T16:00:00-05:00\tCompany-13 AI Platform Engineer interview with Donald Bauer Jr. (Zoom https://company-13.zoom.us/j/88105452228?pwd=x; video, pause Mini computer use)\n2026-12-04T18:00:00-05:00\t2026-12-04T18:30:00-05:00\tCall with Bob (phone only, +13135550100)\n' > "$T/MEETINGS.tsv"
+printf '2026-12-04T15:30:00-05:00\t2026-12-04T16:00:00-05:00\tCompany-13 AI Platform Engineer interview with Person-28 Jr. (Zoom https://company-13.zoom.us/j/88105452228?pwd=x; video, pause Mini computer use)\n2026-12-04T18:00:00-05:00\t2026-12-04T18:30:00-05:00\tCall with Bob (phone only, +13135550100)\n' > "$T/MEETINGS.tsv"
 fail=0
 g() { /bin/bash "$T/tools/meeting_guard.sh" --dry-run --queue "$T" --meetings "$T/MEETINGS.tsv" --now "$1" 2>&1; }
 t() { if echo "$2" | grep -q "$3"; then echo "PASS $1"; else echo "FAIL $1: $2"; fail=1; fi; }
