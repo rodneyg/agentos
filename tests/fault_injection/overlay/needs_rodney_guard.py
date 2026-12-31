@@ -385,7 +385,7 @@ def recorded_answer(question: str, context: str, queue: Path | None) -> str | No
     if re.search(r"\b(legal name|full name)\b", text) and "confirm" in text:
         return "Use Example Owner Jr (first Rodney, last Example, suffix Jr). Do not ask Rodney."
     if re.search(r"\bzip(?: code)?\b", text) and not has_shareable_link(text):
-        return "ZIP code is 90038, from application_answers.md. Do not ask Rodney."
+        return "ZIP code is 00000, from application_answers.md. Do not ask Rodney."
     return None
 
 

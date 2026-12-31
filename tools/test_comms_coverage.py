@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comms coverage: a live unanswered LinkedIn thread with no NEWER handling record is a gap (Dec 4 2026: Spradlin and Sen Sim
+"""Comms coverage: a live unanswered LinkedIn thread with no NEWER handling record is a gap (Dec 4 2026: Spradlin and Person-30
 looked handled because of Dec 2 staging and resolutions that predate today's messages)."""
 import datetime as dt, json, sys, tempfile, unittest
 from pathlib import Path

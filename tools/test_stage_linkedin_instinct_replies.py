@@ -130,7 +130,7 @@ class StageLinkedInInstinctTests(unittest.TestCase):
         write_seen(
             self.queue,
             [
-                li_row("Karin Schafer", "Company-01", "needs-rodney"),
+                li_row("Person-32", "Company-01", "needs-rodney"),
                 li_row("Person-63", "Company-04", "unanswered"),
                 li_row("Person-01", "", "needs-rodney"),
                 li_row("Person-02", "SomeCo", "open"),
@@ -175,7 +175,7 @@ class StageLinkedInInstinctTests(unittest.TestCase):
             self.queue,
             [
                 li_row("Person-60", "ExampleCo", "needs-rodney"),
-                li_row("Karin Schafer", "Company-01", "needs-rodney"),
+                li_row("Person-32", "Company-01", "needs-rodney"),
                 [
                     "2026-11-20 12:00 ET",
                     "T-1",

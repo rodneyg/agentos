@@ -677,7 +677,7 @@ spending and security changes still need his approval. Shared infrastructure cha
 ## Estimate learning
 Every estimate gets checked against actual time, with the reason for the gap recorded.
 
-- LOCATION PRIVACY (Rodney, Dec 1, 2026): NEVER tell people where Rodney is based (never mention Detroit, Michigan, or his city/location) in outreach, replies, intros, or drafts. Location is strictly need-to-know; mention remote preference without naming his city.
+- Do not disclose personal information.
 
 ## Context-First Deliverable Rule (Rodney t2012u, Dec 3 2026; permanent, mandatory, every agent)
 Applies to every agent and every future agent. Canonical text: rules/CONTEXT_FIRST_AND_RELIABILITY_RULE.md.

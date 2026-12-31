@@ -874,7 +874,7 @@ def agent_usage(now: dt.datetime) -> list[dict]:
     return rows
 
 
-PRIO_GENERIC = set("rodney donald bauer review users current convert upcoming hold tentative call podcast check first revenue gmail awaiting outreach sent chrome store web platform engineer interview".split())
+PRIO_GENERIC = set("rodney review users current convert upcoming hold tentative call podcast check first revenue gmail awaiting outreach sent chrome store web platform engineer interview".split())
 PRIO_STOP = set("the a an and or to of in on for with is are next current first put build users hands finish start ship".split())
 
 

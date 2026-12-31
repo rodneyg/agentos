@@ -12,8 +12,8 @@ import headless_guard as hg
 LABELS = [
     "1:30pm to 2pm, Person-07 / Example Owner, Example Owner Jr, Accepted, Location: Phone call, November 29, 2026",
     "8am to 9am, Gym, Example Owner Jr, Location: Somewhere, November 29, 2026",
-    "11am to 11:15am, Call: Jim Beiermeister (Michigan IT recruiting), Example Owner Jr, Accepted, No location, November 25, 2026",
-    "11 to 1pm, EDD phone interview (unemployment), Example Owner Jr, No location, November 23, 2026",
+    "11am to 11:15am, Call: Person-27 (IT recruiting), Example Owner Jr, Accepted, No location, November 25, 2026",
+    "11 to 1pm, Private appointment, Example Owner Jr, No location, November 23, 2026",
     "3pm to 3:30pm, Something declined, Example Owner Jr, Declined, No location, December 2, 2026",
     "Thanksgiving Day",
     "1:30pm to 2pm, Person-07 / Example Owner, Example Owner Jr, Accepted, Location: Phone call, November 29, 2026",
@@ -37,8 +37,8 @@ class CalendarSelfRefresh(Base):
         self.assertEqual(len(busy), 4)  # duplicate, declined and all-day dropped
         k = [b for b in busy if b["summary"].startswith("Person-07")][0]
         self.assertEqual((k["start"][:16], k["end"][11:16]), ("2026-11-29T13:30", "14:00"))
-        edd = [b for b in busy if b["summary"].startswith("EDD")][0]
-        self.assertEqual(edd["start"][11:16], "11:00")
+        private = [b for b in busy if b["summary"].startswith("Private")][0]
+        self.assertEqual(private["start"][11:16], "11:00")
         self.assertNotIn("Location", json.dumps(busy))
         self.assertNotIn("Example Owner Jr", json.dumps(busy))
         self.assertLess(cr.age_h(Path(self.queue), NOW), 0.01)

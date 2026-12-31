@@ -636,12 +636,12 @@ def salary_floor_answer(text: str) -> str | None:
     top = max(rng) if rng else None
     if top is not None and top < 170:
         return ("Skip this role: the top of the posted range is below the $170k minimum base "
-                "(Rodney t1140u, application_answers.md). Do not ask Rodney.")
+                "(configured application profile). Do not ask for the salary threshold.")
     mid = (min(rng) + max(rng)) / 2 if len(rng) >= 2 else None
     ask = 200 if not mid or mid <= 200 else int(round(mid))
-    return ("Apply. Rule t1140u (application_answers.md): skip only when the top of the posted "
+    return ("Apply under the configured salary rule: skip only when the top of the posted "
             f"range is below $170k; this range tops out at ${top}k." if top else
-            "Apply. Rule t1140u (application_answers.md): skip only when the top of the posted range is below $170k.") + \
+            "Apply under the configured salary rule: skip only when the top of the posted range is below $170k.") + \
            (f" Salary field: ${ask}k (records: $200k, or the range midpoint when higher). Do not ask Rodney.")
 
 def _one_line_ask(question: str, context: str) -> str:
