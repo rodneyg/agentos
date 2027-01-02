@@ -29,7 +29,7 @@ The **mixed** files in `docs/CORE_VS_PACK.md` (about 122k lines) are the real wo
 
 ## Gaps to close in core before a switch
 
-1. Gmail and other real senders as pack actions that return provider proof (message id), not a file.
+1. ~~Gmail and other real senders as pack actions that return provider proof (message id), not a file.~~ Core and the example pack now enforce a non-empty provider message id as send proof; no live provider is configured in the example.
 2. A per-recipient and per-day duplicate guard in `core/approvals.py` (the legacy ledger has it).
 3. Provider-outage breaker by log text (legacy `tools/lane_breaker.py`) next to the outcome breaker.
 4. A runner for Gemini (Antigravity) and Codex Cloud.

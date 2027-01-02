@@ -19,8 +19,9 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], "A-made-up", self.pack)
         aid = self.led.approve(rec["id"], "tester")
+        self.pack.actions.send = lambda item, pack, approval: {"type": "provider_message", "message_id": "msg-123"}
         proof = self.led.send(rec["id"], aid, self.pack)
-        self.assertTrue(Path(proof["path"]).exists())
+        self.assertEqual(proof, {"type": "provider_message", "message_id": "msg-123"})
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
@@ -56,6 +57,17 @@ class ApprovalTests(CoreCase):
         with self.assertRaises(ApprovalError):
             self.led.send(rec["id"], aid, self.pack)
 
+    def test_send_rejects_file_and_missing_provider_message_id(self):
+        for proof in ({"type": "file", "path": "out.eml"},
+                      {"type": "provider_message", "message_id": "  "},
+                      {"type": "provider_message", "message_id": 7}):
+            rec = self.led.stage("T-1", ITEM)
+            aid = self.led.approve(rec["id"], "tester")
+            self.pack.actions.send = lambda item, pack, approval, proof=proof: proof
+            with self.assertRaises(ApprovalError):
+                self.led.send(rec["id"], aid, self.pack)
+            self.assertEqual(self.led.status(rec["id"]), "approved")
+
     def test_corrupt_ledger_line_is_skipped_not_trusted(self):
         rec = self.led.stage("T-1", ITEM)
         with open(self.led.ledger, "a") as f:
@@ -82,8 +94,30 @@ class VerifyTests(CoreCase):
         self.assertEqual(verify.assess(self.wd({"status": "SUCCESS", "proof": [{"type": "file", "path": "../../x"}]}))["verdict"], verify.FAIL)
         ok = self.wd({"status": "SUCCESS", "proof": [{"type": "file", "path": "out.md"}]}, {"out.md": "hi"})
         self.assertEqual(verify.assess(ok)["verdict"], verify.PASS)
+        provider_ok = self.wd({"status": "SUCCESS", "proof": [{"type": "provider_message", "message_id": "m-1"}]})
+        self.assertEqual(verify.assess(provider_ok)["verdict"], verify.PASS)
+        for bad_proof in ({"type": "provider_message", "message_id": " "},
+                          {"type": "provider_message", "message_id": 3}):
+            bad = self.wd({"status": "SUCCESS", "proof": [bad_proof]})
+            self.assertEqual(verify.assess(bad)["verdict"], verify.FAIL)
         self.assertEqual(verify.assess(self.wd({"status": "SUCCESS", "outbound": [ITEM]}))["verdict"], verify.FAIL)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExampleActionTests(CoreCase):
+    def test_provider_callback_receipt_becomes_message_proof(self):
+        from packs.example import actions
+        proof = actions.send_with_provider(ITEM, self.pack, {"approval_id": "a"},
+                                           lambda item, approval: {"message_id": " provider-9 "})
+        self.assertEqual(proof, {"type": "provider_message", "message_id": "provider-9"})
+
+    def test_example_action_refuses_without_provider_integration(self):
+        from packs.example import actions
+        with self.assertRaisesRegex(RuntimeError, "nothing was sent"):
+            actions.send(ITEM, self.pack, {"approval_id": "a"})
+        for result in (None, {}, {"message_id": " "}, {"message_id": 4}):
+            with self.assertRaises(RuntimeError):
+                actions.validate_provider_result(result)

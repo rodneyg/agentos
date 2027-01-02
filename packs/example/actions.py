@@ -1,16 +1,27 @@
-"""Pack actions: the only code allowed to make something leave the box.
+"""Provider action adapter for the example pack.
 
-The example 'send' is fake. It writes the message to <state_dir>/outbox/<item>.eml and returns
-that path as proof. Swap this for a real Gmail or Slack call in your own pack.
+A provider integration must be supplied by the pack. The example has none, so it fails closed
+and never represents a local file as evidence that a message was sent.
 """
-import json
-from pathlib import Path
+
+
+def validate_provider_result(result):
+    """Return normalized proof only for a provider response with a real message id."""
+    if not isinstance(result, dict):
+        raise RuntimeError("provider returned no message receipt")
+    message_id = result.get("message_id")
+    if not isinstance(message_id, str) or not message_id.strip():
+        raise RuntimeError("provider response has no usable message_id")
+    return {"type": "provider_message", "message_id": message_id.strip()}
+
+
+def send_with_provider(item, pack, approval, provider_send):
+    """Call an injected provider adapter and return provider receipt proof."""
+    if not callable(provider_send):
+        raise RuntimeError("provider integration is not configured; nothing was sent")
+    return validate_provider_result(provider_send(item, approval))
 
 
 def send(item, pack, approval):
-    out = Path(approval["state_dir"]) / "outbox"
-    out.mkdir(parents=True, exist_ok=True)
-    f = out / ("%s.eml" % approval["item_id"])
-    f.write_text("To: %s\nSubject: %s\nX-AgentOS-Approval: %s\n\n%s\n" % (
-        item.get("to"), item.get("subject"), approval["approval_id"], item.get("body", "")))
-    return {"type": "file", "path": str(f), "bytes": f.stat().st_size}
+    """Default example action: no provider configured, so no send is attempted."""
+    raise RuntimeError("provider integration is not configured; nothing was sent")
